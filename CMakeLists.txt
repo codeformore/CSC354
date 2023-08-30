@@ -4,5 +4,12 @@ project(SIC-XE-Assembler LANGUAGES CXX C VERSION 0.1)
 
 set(CMAKE_CXX_STANDARD 11)
 
-#Test Programs
-add_executable(bst_test src/data_structures/bst.cpp test/data_structures/bst_test.cpp)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+
+add_subdirectory(src)
+
+#Testing
+enable_testing()
+add_subdirectory(test)
