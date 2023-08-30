@@ -7,7 +7,7 @@ using namespace std;
  * @param root The root of the tree.
  * @param key The data to insert into the tree
  */
-void insertNode(node*& root, int key)
+template <typename T> void BST<T>::insertNode(node*& root, T key)
 {
     if (!root)
     {
@@ -28,7 +28,7 @@ void insertNode(node*& root, int key)
  * @param root The root of the tree.
  * @param key The data to remove from the tree.
  */
-void removeNode(node*& root, int key)
+template <typename T> void BST<T>::removeNode(node*& root, T key)
 {
     if (!root)
         return;
@@ -71,7 +71,7 @@ void removeNode(node*& root, int key)
  * Prints the contents of the Binary Search Tree in ascending order.
  * @param root The root of the tree.
  */
-void printAscending(node* root)
+template <typename T> void BST<T>::printAscending(node* root)
 {
     if(root != nullptr)
     { 
@@ -85,7 +85,7 @@ void printAscending(node* root)
  * Prints the Binary Search Tree in parenthetical format.
  * @param root The pointer to the root node.
  */
-void printParenthetical(node* root)
+template <typename T> void BST<T>::printParenthetical(node* root)
 {
     if (root != nullptr)
     {
@@ -106,7 +106,7 @@ void printParenthetical(node* root)
  * @param key The value to search for.
  * @return A pointer to the node containing key or nullptr if not found.
  */
-node* searchNode(node* root, int key)
+template <typename T> BST<T>::node* BST<T>::searchNode(node* root, T key)
 {
     if (!root)
         return nullptr;
@@ -123,7 +123,7 @@ node* searchNode(node* root, int key)
  * @param root The pointer to the root node.
  * @return The smallest value in the Binary Search Tree.
  */
-int findSmallest(node* root)
+template <typename T> T BST<T>::findSmallest(node* root)
 {
     if (!root->left)
         return root->data;
@@ -135,7 +135,7 @@ int findSmallest(node* root)
  * @param root The pointer to the root node.
  * @return The largest value in the Binary Search Tree.
  */
-int findLargest(node* root)
+template <typename T> T BST<T>::findLargest(node* root)
 {
     if (!root->right)
         return root->data;
