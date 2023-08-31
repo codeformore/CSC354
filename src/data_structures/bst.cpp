@@ -106,7 +106,7 @@ template <typename T> void BST<T>::printParenthetical(node* root)
  * @param key The value to search for.
  * @return A pointer to the node containing key or nullptr if not found.
  */
-template <typename T> BST<T>::node* BST<T>::searchNode(node* root, T key)
+template <typename T> typename BST<T>::node* BST<T>::searchNode(node* root, T key)
 {
     if (!root)
         return nullptr;
@@ -140,4 +140,75 @@ template <typename T> T BST<T>::findLargest(node* root)
     if (!root->right)
         return root->data;
     return findLargest(root->right);
+}
+
+/**
+ * Inserts a node with the given data into the Binary Search Tree.
+ * @param key The data to insert into the tree.
+ */
+template <typename T> void BST<T>::InsertNode(T key)
+{
+    insertNode(root, key);
+}
+
+/**
+ * Removes a node from the Binary Search Tree.
+ * @param key The data to remove from the tree.
+ */
+template <typename T> void BST<T>::RemoveNode(T key)
+{
+    removeNode(root, key);
+}
+
+/**
+ * Replaces a node from the Binary Search Tree.
+ * @param insert_value The data to insert into the tree.
+ * @param delete_value The data to delete from the tree.
+*/
+template <typename T> void BST<T>::ReplaceNode(T insert_value, T delete_value)
+{
+    removeNode(root, delete_value);
+    insertNode(root, insert_value);
+}
+
+/**
+ * Prints the contents of the Binary Search Tree in ascending order or in parenthetical format.
+ * @param parenthetical A bool that deicides if to print parenthetical or print ascending.
+ */
+template <typename T> void BST<T>::Print(bool parenthetical)
+{
+    if (parenthetical == true) printParenthetical(root);
+    else printAscending(root);
+}
+
+/**
+ * Finds the given node in the Binary Search Tree.
+ * @param root The pointer to the root node.
+ * @param key The value to search for.
+ * @return A pointer to the node containing key or nullptr if not found.
+ */
+template <typename T> T BST<T>::SearchNode(T key)
+{
+    node* node_found = searchNode(root, key);
+    T data = NULL;
+    if (node_found != nullptr) data = node_found->data;
+    return data;
+}
+
+/**
+ * Returns the smallest value in the Binary Search Tree.
+ * @return The smallest value in the Binary Search Tree.
+ */
+template <typename T> T BST<T>::FindSmallest()
+{
+    return findSmallest(root);
+}
+
+/**
+ * Returns the largest value in the Binary Search Tree.
+ * @return The largest value in the Binary Search Tree.
+ */
+template <typename T> T BST<T>::FindLargest()
+{
+    return findLargest(root);
 }

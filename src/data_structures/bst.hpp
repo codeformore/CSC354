@@ -65,42 +65,45 @@ public:
      * Inserts a node with the given data into the Binary Search Tree.
      * @param key The data to insert into the tree.
      */
-    void insertNode(T key);
+    void InsertNode(T key);
 
     /**
      * Removes a node from the Binary Search Tree.
      * @param key The data to remove from the tree.
      */
-    void removeNode(T key);
+    void RemoveNode(T key);
 
     /**
-     * Prints the contents of the Binary Search Tree in ascending order.
-     */
-    void printAscending();
+     * Replaces a node from the Binary Search Tree.
+     * @param insert_value The data to insert into the tree.
+     * @param delete_value The data to delete from the tree.
+    */
+    void ReplaceNode(T insert_value, T delete_value);
 
     /**
-     * Prints the Binary Search Tree in parenthetical format.
+     * Prints the contents of the Binary Search Tree in ascending order or in parenthetical format.
+     * @param parenthetical A bool that deicides if to print parenthetical or print ascending.
      */
-    void printParenthetical();
+    void Print(bool parenthetical);
 
-    // /**
-    //  * Finds the given node in the Binary Search Tree.
-    //  * @param root The pointer to the root node.
-    //  * @param key The value to search for.
-    //  * @return A pointer to the node containing key or nullptr if not found.
-    //  */
-    // node* searchNode(T key);
+    /**
+     * Finds the given node in the Binary Search Tree.
+     * @param root The pointer to the root node.
+     * @param key The value to search for.
+     * @return A pointer to the node containing key or nullptr if not found.
+     */
+    T SearchNode(T key);
 
     /**
      * Returns the smallest value in the Binary Search Tree.
      * @return The smallest value in the Binary Search Tree.
      */
-    T findSmallest();
+    T FindSmallest();
 
     /**
      * Returns the largest value in the Binary Search Tree.
      * @return The largest value in the Binary Search Tree.
      */
-    T findLargest();
+    T FindLargest();
 };
 #endif
