@@ -107,4 +107,7 @@ public:
     T FindLargest();
 };
 
+//Explicit Installation of Template
+typedef BST<int> BST_int;
+
 #endif
