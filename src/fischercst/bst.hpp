@@ -20,6 +20,7 @@ data type to be used must have the following operators available:
 
 #ifndef BST_H
 #define BST_H
+#include "st.hpp"
 
 template <typename T> class BST 
 {
@@ -123,5 +124,6 @@ public:
 
 //Explicit Installation of Template
 typedef BST<int> BST_int;
+typedef BST<st_entry> BST_st_entry;
 
 #endif

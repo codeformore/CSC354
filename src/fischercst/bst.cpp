@@ -301,3 +301,4 @@ template <typename T> T BST<T>::FindLargest()
 
 //Explicit Installation of BST
 template class BST<int>;
+template class BST<st_entry>;
