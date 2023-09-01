@@ -30,24 +30,28 @@ int main()
     cout << "The smallest value in the tree is: " << testBST.FindSmallest() << endl;
     cout << "The largest value in the tree is: " << testBST.FindLargest() << endl << endl;
 
-    // cout << "Testing searchNode function" << endl;
-    // //Find 25 in the tree and print its parenthetical notation.
-    // printParenthetical(searchNode(testBST, 25)); cout << endl;
-    // //Attempt to find 13 in the tree and print if we get nullptr
-    // if (!searchNode(testBST, 13))
-    //     cout << "We got nullptr";
-    // else
-    //     cout << "We didn't get nullptr";
-    // cout << endl << endl;
+    //Attempt to find 13 in the tree and print if we get NULL
+    cout << "Testing searchNode function" << endl;
+    if (testBST.SearchNode(13))
+        cout << "We found 13";
+    else
+        cout << "We got NULL";
+    cout << endl;
+    //Attempt to find 10 in the tree and print if we get NULL
+    if (testBST.SearchNode(10))
+        cout << "We found 10";
+    else
+        cout << "We got NULL";
+    cout << endl << endl;
 
-    // //Delete some nodes from the tree testing each case of deletion.
-    // cout << "Testing deleteNode function" << endl;
-    // removeNode(testBST, 80); //no subtrees
-    // removeNode(testBST, 75); //left subtree
-    // removeNode(testBST, 10); //no subtrees
-    // removeNode(testBST, 25); //right subtree
-    // removeNode(testBST, 50); //both subtrees
-    // printAscending(testBST); cout << endl;
+    //Delete some nodes from the tree testing each case of deletion.
+    cout << "Testing deleteNode function" << endl;
+    testBST.RemoveNode(80); //no subtrees
+    testBST.RemoveNode(75); //left subtree
+    testBST.RemoveNode(10); //no subtrees
+    testBST.RemoveNode(25); //right subtree
+    testBST.RemoveNode(50); //both subtrees
+    testBST.Print(false); cout << endl;
 
     cout << "--------------------------------" << endl;
     cout << "\tTESTING COMPLETE\n\n";
