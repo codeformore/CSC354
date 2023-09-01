@@ -212,3 +212,6 @@ template <typename T> T BST<T>::FindLargest()
 {
     return findLargest(root);
 }
+
+//Explicit Installation of Template
+typedef BST<int> BST_int;
