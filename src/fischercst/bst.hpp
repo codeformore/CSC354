@@ -1,3 +1,23 @@
+/********************************************************************
+*** NAME : Caden Fischer ***
+*** CLASS : CSC 354 ***
+*** ASSIGNMENT : 1 ***
+*** DUE DATE : 9/6/2023 ***
+*** INSTRUCTOR : Dr. George Hamer ***
+*********************************************************************
+*** DESCRIPTION : Declares a Binary Search Tree template class. The
+data type to be used must have the following operators available:
+=, <, >, ==. ***
+*** EXPORTED FUNCTIONALITY : 
+    * Insert Node
+    * Remove Node
+    * Replace Node
+    * Print
+    * Search
+    * Find Smallest
+    * Find Largest
+********************************************************************/
+
 #ifndef BST_H
 #define BST_H
 
@@ -12,98 +32,92 @@ private:
     };
     node* root = nullptr;
 
-    /**
-     * Inserts a node with the given data into the Binary Search Tree.
-     * @param root The root of the tree.
-     * @param key The data to insert into the tree.
-     */
     void insertNode(node*& root, T key);
-
-    /**
-     * Removes a node from the Binary Search Tree.
-     * @param root The root of the tree.
-     * @param key The data to remove from the tree.
-     */
     void removeNode(node*& root, T key);
-
-    /**
-     * Prints the contents of the Binary Search Tree in ascending order.
-     * @param root The root of the tree.
-     */
     void printAscending(node* root);
-
-    /**
-     * Prints the Binary Search Tree in parenthetical format.
-     * @param root The pointer to the root node.
-     */
     void printParenthetical(node* root);
-
-    /**
-     * Finds the given node in the Binary Search Tree.
-     * @param root The pointer to the root node.
-     * @param key The value to search for.
-     * @return A pointer to the node containing key or nullptr if not found.
-     */
     node* searchNode(node* root, T key);
-
-    /**
-     * Returns the smallest value in the Binary Search Tree.
-     * @param root The pointer to the root node.
-     * @return The smallest value in the Binary Search Tree.
-     */
     T findSmallest(node* root);
-
-    /**
-     * Returns the largest value in the Binary Search Tree.
-     * @param root The pointer to the root node.
-     * @return The largest value in the Binary Search Tree.
-     */
     T findLargest(node* root);
 
 public:
-    /**
-     * Inserts a node with the given data into the Binary Search Tree.
-     * @param key The data to insert into the tree.
-     */
+    /********************************************************************
+    *** FUNCTION InsertNode ***
+    *********************************************************************
+    *** DESCRIPTION : Inserts a node with the given data into the Binary Search Tree. ***
+    *** INPUT ARGS : @param key The data to insert into the tree. ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
     void InsertNode(T key);
 
-    /**
-     * Removes a node from the Binary Search Tree.
-     * @param key The data to remove from the tree.
-     */
+    /********************************************************************
+    *** FUNCTION RemoveNode ***
+    *********************************************************************
+    *** DESCRIPTION : Removes a node from the Binary Search Tree. ***
+    *** INPUT ARGS : @param key The data to remove into the tree. ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
     void RemoveNode(T key);
 
-    /**
-     * Replaces a node from the Binary Search Tree.
-     * @param insert_value The data to insert into the tree.
-     * @param delete_value The data to delete from the tree.
-    */
+    /********************************************************************
+    *** FUNCTION ReplaceNode ***
+    *********************************************************************
+    *** DESCRIPTION : Replaces a node from the Binary Search Tree. ***
+    *** INPUT ARGS : @param insert_value The data to insert into the tree.
+                    @param delete_value The data to delete from the tree. ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
     void ReplaceNode(T insert_value, T delete_value);
 
-    /**
-     * Prints the contents of the Binary Search Tree in ascending order or in parenthetical format.
-     * @param parenthetical A bool that deicides if to print parenthetical or print ascending.
-     */
+    /********************************************************************
+    *** FUNCTION Print ***
+    *********************************************************************
+    *** DESCRIPTION : Prints the contents of the Binary Search Tree in 
+                    ascending order or in parenthetical format. ***
+    *** INPUT ARGS : @param parenthetical A bool that deicides if to print parenthetical or print ascending. ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
     void Print(bool parenthetical);
 
-    /**
-     * Finds the given node in the Binary Search Tree.
-     * @param root The pointer to the root node.
-     * @param key The value to search for.
-     * @return A pointer to the node containing key or nullptr if not found.
-     */
+    /********************************************************************
+    *** FUNCTION SearchNode ***
+    *********************************************************************
+    *** DESCRIPTION : Finds the given node in the Binary Search Tree. ***
+    *** INPUT ARGS : @param key The value to search for. ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : @return The data at the node or NULL if not found. ***
+    ********************************************************************/
     T SearchNode(T key);
 
-    /**
-     * Returns the smallest value in the Binary Search Tree.
-     * @return The smallest value in the Binary Search Tree.
-     */
+    /********************************************************************
+    *** FUNCTION FindSmallest ***
+    *********************************************************************
+    *** DESCRIPTION : Returns the smallest value in the Binary Search Tree. ***
+    *** INPUT ARGS : NA ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : @return The smallest value in the Binary Search Tree. ***
+    ********************************************************************/
     T FindSmallest();
 
-    /**
-     * Returns the largest value in the Binary Search Tree.
-     * @return The largest value in the Binary Search Tree.
-     */
+    /********************************************************************
+    *** FUNCTION FindLargest ***
+    *********************************************************************
+    *** DESCRIPTION : Returns the largest value in the Binary Search Tree. ***
+    *** INPUT ARGS : NA ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : @return The largest value in the Binary Search Tree. ***
+    ********************************************************************/
     T FindLargest();
 };
 

@@ -1,3 +1,13 @@
+/********************************************************************
+*** NAME : Caden Fischer ***
+*** CLASS : CSC 354 ***
+*** ASSIGNMENT : 1 ***
+*** DUE DATE : 9/6/2023 ***
+*** INSTRUCTOR : Dr. George Hamer ***
+*********************************************************************
+*** DESCRIPTION : A simple test program for the binary search tree. ***
+********************************************************************/
+
 #include "bst.hpp"
 #include <iostream>
 using namespace std;
