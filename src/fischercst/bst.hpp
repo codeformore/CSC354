@@ -93,11 +93,11 @@ public:
     *********************************************************************
     *** DESCRIPTION : Finds the given node in the Binary Search Tree. ***
     *** INPUT ARGS : @param key The value to search for. ***
-    *** OUTPUT ARGS : NA ***
+    *** OUTPUT ARGS : @param out The data found ***
     *** IN/OUT ARGS : NA ***
-    *** RETURN : @return The data at the node or NULL if not found. ***
+    *** RETURN : @return A bool determining if key found. ***
     ********************************************************************/
-    T SearchNode(T key);
+    bool SearchNode(T key, T& out);
 
     /********************************************************************
     *** FUNCTION FindSmallest ***
@@ -124,6 +124,6 @@ public:
 
 //Explicit Installation of Template
 typedef BST<int> BST_int;
-typedef BST<st_entry> BST_st_entry;
+typedef BST<st_entry> BST_st;
 
 #endif

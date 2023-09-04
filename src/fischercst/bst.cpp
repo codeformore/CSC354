@@ -111,7 +111,7 @@ template <typename T> void BST<T>::printAscending(node* root)
     if(root != nullptr)
     { 
         printAscending(root->left);
-        cout << root->data << "  ";
+        cout << to_string(root->data) << "  ";
         printAscending(root->right);
     }
 }
@@ -129,7 +129,7 @@ template <typename T> void BST<T>::printParenthetical(node* root)
 {
     if (root != nullptr)
     {
-        cout << root->data << " ";
+        cout << to_string(root->data) << " ";
         if (root->left || root->right)
         {
             cout << "( ";
@@ -259,16 +259,16 @@ template <typename T> void BST<T>::Print(bool parenthetical)
 *********************************************************************
 *** DESCRIPTION : Finds the given node in the Binary Search Tree. ***
 *** INPUT ARGS : @param key The value to search for. ***
-*** OUTPUT ARGS : NA ***
+*** OUTPUT ARGS : @param out The data found ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : @return The data at the node or NULL if not found. ***
+*** RETURN : @return A bool determining if key found. ***
 ********************************************************************/
-template <typename T> T BST<T>::SearchNode(T key)
+template <typename T> bool BST<T>::SearchNode(T key, T& out)
 {
     node* node_found = searchNode(root, key);
-    T data = NULL;
-    if (node_found != nullptr) data = node_found->data;
-    return data;
+    bool found = node_found != nullptr;
+    if (found) out = node_found->data;
+    return found;
 }
 
 /********************************************************************
