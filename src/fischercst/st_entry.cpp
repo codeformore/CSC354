@@ -24,7 +24,7 @@ using namespace std;
 ********************************************************************/
 string to_string(st_entry entry)
 {
-    return entry.symbol + "\t" + to_string(entry.value) + "\t" + to_string(entry.mFlag);
+    return entry.symbol + "\t| " + to_string(entry.rflag) + "\t| " + to_string(entry.value) + "\t| " + to_string(entry.mFlag) + "\n";
 }
 
 /********************************************************************
@@ -39,7 +39,7 @@ string to_string(st_entry entry)
 ********************************************************************/
 bool operator<(st_entry const& left, st_entry const& right)
 {
-    return left.value < right.value;
+    return left.symbol < right.symbol;
 }
 
 /********************************************************************
@@ -54,7 +54,7 @@ bool operator<(st_entry const& left, st_entry const& right)
 ********************************************************************/
 bool operator>(st_entry const& left, st_entry const& right)
 {
-    return left.value > right.value;
+    return left.symbol > right.symbol;
 }
 
 /********************************************************************
@@ -69,5 +69,5 @@ bool operator>(st_entry const& left, st_entry const& right)
 ********************************************************************/
 bool operator==(st_entry const& left, st_entry const& right)
 {
-    return left.value == right.value;
+    return left.symbol == right.symbol;
 }

@@ -9,6 +9,9 @@
 *** EXPORTED FUNCTIONALITY : 
 ********************************************************************/
 
+#ifndef ST_ENTRY_H
+#define ST_ENTRY_H
+
 #include <string>
 using namespace std;
 
@@ -16,6 +19,7 @@ using namespace std;
 struct st_entry
 {
     string symbol;
+    bool rflag;
     int value;
     bool mFlag = false;
 };
@@ -66,3 +70,5 @@ bool operator>(st_entry const& left, st_entry const& right);
 *** RETURN : @return true if left == right and false if left != right. ***
 ********************************************************************/
 bool operator==(st_entry const& left, st_entry const& right);
+
+#endif
