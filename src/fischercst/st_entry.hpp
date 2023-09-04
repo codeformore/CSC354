@@ -1,0 +1,68 @@
+/********************************************************************
+*** NAME : Caden Fischer ***
+*** CLASS : CSC 354 ***
+*** ASSIGNMENT : 1 ***
+*** DUE DATE : 9/6/2023 ***
+*** INSTRUCTOR : Dr. George Hamer ***
+*********************************************************************
+*** DESCRIPTION : Declares a symbol table ***
+*** EXPORTED FUNCTIONALITY : 
+********************************************************************/
+
+#include <string>
+using namespace std;
+
+//Define Symbol Table Entry Struct
+struct st_entry
+{
+    string symbol;
+    int value;
+    bool mFlag = false;
+};
+
+/********************************************************************
+*** FUNCTION to_string ***
+*********************************************************************
+*** DESCRIPTION : Overloads the to_string function for st_entry. ***
+*** INPUT ARGS : @param entry The st_entry to make a string from. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return A string representing the st_entry ***
+********************************************************************/
+string to_string(st_entry entry);
+
+/********************************************************************
+*** FUNCTION operator< ***
+*********************************************************************
+*** DESCRIPTION : Overloads the operator < for st_entry structs. ***
+*** INPUT ARGS : @param left The left side of the <
+                 @param right The right side of the < ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return true if left < right and false if left >= right. ***
+********************************************************************/
+bool operator<(st_entry const& left, st_entry const& right);
+
+/********************************************************************
+*** FUNCTION operator> ***
+*********************************************************************
+*** DESCRIPTION : Overloads the operator > for st_entry structs. ***
+*** INPUT ARGS : @param left The left side of the >
+                 @param right The right side of the > ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return true if left > right and false if left <= right. ***
+********************************************************************/
+bool operator>(st_entry const& left, st_entry const& right);
+
+/********************************************************************
+*** FUNCTION operator== ***
+*********************************************************************
+*** DESCRIPTION : Overloads the operator == for st_entry structs. ***
+*** INPUT ARGS : @param left The left side of the ==
+                 @param right The right side of the == ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return true if left == right and false if left != right. ***
+********************************************************************/
+bool operator==(st_entry const& left, st_entry const& right);

@@ -20,7 +20,7 @@ data type to be used must have the following operators available:
 
 #ifndef BST_H
 #define BST_H
-#include "st.hpp"
+#include "st_entry.hpp"
 
 template <typename T> class BST 
 {
@@ -122,7 +122,7 @@ public:
     T FindLargest();
 };
 
-//Explicit Installation of Template
+//Type definitions for template installations
 typedef BST<int> BST_int;
 typedef BST<st_entry> BST_st;
 
