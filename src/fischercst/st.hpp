@@ -25,6 +25,15 @@ struct st_entry
     bool mFlag = false;
 };
 
+/********************************************************************
+*** FUNCTION to_string ***
+*********************************************************************
+*** DESCRIPTION : Overloads the to_string function for st_entry. ***
+*** INPUT ARGS : @param entry The st_entry to make a string from. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return A string representing the st_entry ***
+********************************************************************/
 string to_string(st_entry entry);
 
 /********************************************************************
