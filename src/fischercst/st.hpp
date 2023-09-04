@@ -21,7 +21,7 @@ const unsigned int NUM_OF_CHAR_IN_SYMBOL = 5;
 class ST
 {
 private:
-    BST_int bst;
+    BST_st bst;
 
 public:
     /********************************************************************
@@ -44,7 +44,18 @@ public:
     *** IN/OUT ARGS : NA ***
     *** RETURN : @return A bool determining if symbol was found. ***
     ********************************************************************/
-    bool Lookup(char symbol[5], st_entry& entry);
+    bool Lookup(string symbol, st_entry* entry);
+
+    /********************************************************************
+    *** FUNCTION Traverse ***
+    *********************************************************************
+    *** DESCRIPTION : Traverses and prints the symbol table. ***
+    *** INPUT ARGS : NA ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
+    void Traverse();
 };
 
 #endif
