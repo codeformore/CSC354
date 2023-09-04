@@ -14,17 +14,17 @@ st.o : st.hpp st.cpp buildDir
 bst_test : bst_test.cpp st_entry.o bst.o st.o buildDir
 	g++ -g -o build/bst_test.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o bst_test.cpp
 
-st_test : st_test.cpp st_entry.o bst.o st.o buildDir
-	g++ -g -o build/st_test.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o st_test.cpp
+st_entry_test : st_entry_test.cpp st_entry.o bst.o st.o buildDir
+	g++ -g -o build/st_entry_test.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o st_entry_test.cpp
 
-test : bst_test st_test
+test : bst_test st_entry_test
 	@echo "\nBEGIN TESTING\n"
 	@echo "Testing BST"
 	./build/bst_test.exe
 	@echo "Finished Testing BST"
-	@echo "Testing ST"
-	./build/st_test.exe
-	@echo "Finished Testing ST"
+	@echo "Testing ST_entry BST"
+	./build/st_entry_test.exe
+	@echo "Finished Testing ST_entry BST"
 	@echo "TESTING COMPLETE\n"
 
 clean : 
