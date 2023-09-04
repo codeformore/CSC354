@@ -157,9 +157,10 @@ template <typename T> typename BST<T>::node* BST<T>::searchNode(node* root, T ke
     else if (root->data == key)
         return root;
     else if (key < root->data)
-        searchNode(root->left, key);
+        return searchNode(root->left, key);
     else if (key > root->data)
-        searchNode(root->right, key);
+        return searchNode(root->right, key);
+    return nullptr;
 }
 
 /********************************************************************
@@ -263,11 +264,11 @@ template <typename T> void BST<T>::Print(bool parenthetical)
 *** IN/OUT ARGS : NA ***
 *** RETURN : @return A bool determining if key found. ***
 ********************************************************************/
-template <typename T> bool BST<T>::SearchNode(T key, T& out)
+template <typename T> bool BST<T>::SearchNode(T key, T* out)
 {
     node* node_found = searchNode(root, key);
     bool found = node_found != nullptr;
-    if (found) out = node_found->data;
+    if (found) *out = node_found->data;
     return found;
 }
 

@@ -97,7 +97,7 @@ public:
     *** IN/OUT ARGS : NA ***
     *** RETURN : @return A bool determining if key found. ***
     ********************************************************************/
-    bool SearchNode(T key, T& out);
+    bool SearchNode(T key, T* out);
 
     /********************************************************************
     *** FUNCTION FindSmallest ***
