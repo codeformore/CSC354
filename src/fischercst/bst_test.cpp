@@ -42,13 +42,14 @@ int main()
 
     //Attempt to find 13 in the tree and print if we get NULL
     cout << "Testing searchNode function" << endl;
-    if (testBST.SearchNode(13))
+    int data = 0;
+    if (testBST.SearchNode(13, data))
         cout << "We found 13";
     else
-        cout << "We got NULL";
+        cout << "We got nothing";
     cout << endl;
     //Attempt to find 10 in the tree and print if we get NULL
-    if (testBST.SearchNode(10))
+    if (testBST.SearchNode(10, data))
         cout << "We found 10";
     else
         cout << "We got NULL";
