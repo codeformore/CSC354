@@ -1,5 +1,8 @@
-all : st_entry.o bst.o st.o
+all : st_entry.o bst.o st.o 
 	g++ -g -o fischercst.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o fischercst.cpp
+
+run : all
+	./fischercst.exe
 
 test : bst_test st_entry_test st_test
 	@echo "\nBEGIN TESTING\n"
