@@ -20,10 +20,12 @@ lookups of these symbols by reading TEST.DAT file. ***
 using namespace std;
 
 const unsigned int MAX_CHARS_PER_LINE = 200;
+const string SYMBOL_FILE = "SYMBOLS.DAT";
+const string TEST_FILE = "TEST.DAT";
 
-bool isValidSymbol(string symbolStr, string* symbol, int line_num);
-bool isValidRFlag(string rflagStr, bool* rflag, int line_num);
-bool isValidValue(string valueStr, int* value, int line_num);
+bool isValidSymbol(string symbolStr, string* symbol, int line_num, string fileName);
+bool isValidRFlag(string rflagStr, bool* rflag, int line_num, string fileName);
+bool isValidValue(string valueStr, int* value, int line_num, string fileName);
 
 int main()
 {
@@ -35,10 +37,10 @@ int main()
 
     //Read SYMBOLS.DAT
     ifstream symbolsFile;
-    symbolsFile.open("SYMBOLS.DAT");
+    symbolsFile.open(SYMBOL_FILE);
     if (!symbolsFile.is_open())
     {
-        cout << "SYMBOLS.DAT was not found." << endl;
+        cout << SYMBOL_FILE << " was not found." << endl;
     }
 
     //While not EOF
@@ -55,9 +57,9 @@ int main()
 
         //Validate Syntax
         string symbol; bool rflag; int value;
-        if (!isValidSymbol(symbolStr, &symbol, line_num)) continue;
-        else if (!isValidRFlag(rflagStr, &rflag, line_num)) continue;
-        else if (!isValidValue(valueStr, &value, line_num)) continue;
+        if (!isValidSymbol(symbolStr, &symbol, line_num, SYMBOL_FILE)) continue;
+        else if (!isValidRFlag(rflagStr, &rflag, line_num, SYMBOL_FILE)) continue;
+        else if (!isValidValue(valueStr, &value, line_num, SYMBOL_FILE)) continue;
 
         //Insert into Symbol Table
         st_entry new_entry = { symbol, rflag, value };
@@ -74,10 +76,10 @@ int main()
 
     //Read TEST.DAT
     ifstream testFile;
-    testFile.open("TEST.DAT");
+    testFile.open(TEST_FILE);
     if (!testFile.is_open())
     {
-        cout << "TEST.DAT was not found." << endl;
+        cout << TEST_FILE << " was not found." << endl;
     }
 
     //While not EOF
@@ -93,7 +95,7 @@ int main()
 
         //Validate Syntax
         string symbol;
-        if (!isValidSymbol(symbolStr, &symbol, line_num)) continue;
+        if (!isValidSymbol(symbolStr, &symbol, line_num, TEST_FILE)) continue;
 
         //Perform Lookup
         st_entry data = {symbol};
@@ -107,7 +109,6 @@ int main()
 
     cout << "\n\tPERFORMING TRAVERSAL\n";
 
-    //Perform Traversal
     st.Traverse();
 
 }
@@ -118,33 +119,34 @@ int main()
 *** DESCRIPTION : Determines if the symbol parsed is valid or not,
     and truncates symbol to significant portion. ***
 *** INPUT ARGS : @param symbolStr The symbol to parse.
-                 @param line_num The current line number. ***
+                 @param line_num The current line number.
+                 @param fileName The path to the current file. ***
 *** OUTPUT ARGS : @param symbol The significant part of the symbol. ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : @return A bool that says if the symbol was valid or not. ***
 ********************************************************************/
-bool isValidSymbol(string symbolStr, string* symbol, int line_num)
+bool isValidSymbol(string symbolStr, string* symbol, int line_num, string fileName)
 {
     bool valid = true;
 
     //Check if the symbol is too long
     if (symbolStr.length() > 27) 
     {
-        cerr << "SYMBOLS.DAT:" << line_num << ": ERROR: Symbol exceeds 27 characters.\n";
+        cerr << fileName << ":" << line_num << ": ERROR: Symbol exceeds 27 characters.\n";
         valid = false;
     }
 
     //Check if symbolStr is empty
     if (symbolStr.length() == 0)
     {
-        cerr << "SYMBOLS.DAT:" << line_num << ": ERROR: No symbol found.\n";
+        cerr << fileName << ":" << line_num << ": ERROR: No symbol found.\n";
         valid = false;
     }
 
     //Check if the first character is alphabetic
     if (valid && !isalpha(symbolStr.at(0)))
     {
-        cerr << "SYMBOLS.DAT:" << line_num << ": ERROR: Symbol does not start with alphabetic character.\n";
+        cerr << fileName << ":" << line_num << ": ERROR: Symbol does not start with alphabetic character.\n";
         valid = false;
     }
 
@@ -154,7 +156,7 @@ bool isValidSymbol(string symbolStr, string* symbol, int line_num)
         char currentChar = symbolStr[i];
         if (!isalnum(currentChar) && currentChar != '_')
         {
-            cerr << "SYMBOLS.DAT:" << line_num << ":" << i+1 << ": ERROR: Invalid character in symbol (Valid Characters: a..z,A..Z,0..9,_).\n";
+            cerr << fileName << ":" << line_num << ":" << i+1 << ": ERROR: Invalid character in symbol (Valid Characters: a..z,A..Z,0..9,_).\n";
             valid = false;
         }
     }
@@ -175,12 +177,13 @@ bool isValidSymbol(string symbolStr, string* symbol, int line_num)
 *** DESCRIPTION : Determines if the rflag parsed is valid or not,
     and outputs the parsed value. ***
 *** INPUT ARGS : @param rflagStr The rflag to parse.
-                 @param line_num The current line number. ***
+                 @param line_num The current line number. 
+                 @param fileName The path to the current file.***
 *** OUTPUT ARGS : @param rflag The parsed rflag as a bool. ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : @return A bool that says if the rflag was valid or not. ***
 ********************************************************************/
-bool isValidRFlag(string rflagStr, bool* rflag, int line_num)
+bool isValidRFlag(string rflagStr, bool* rflag, int line_num, string fileName)
 {
     bool valid = true;
     //Make rflagStr lower case
@@ -196,7 +199,7 @@ bool isValidRFlag(string rflagStr, bool* rflag, int line_num)
     }
     else
     {
-        cerr << "SYMBOLS.DAT:" << line_num << ": ERROR: Invalid rflag. Must be false (0,f,F,false,False,FALSE) or true (1,t,T,true,True,TRUE)\n";
+        cerr << fileName << ":" << line_num << ": ERROR: Invalid rflag. Must be false (0,f,F,false,False,FALSE) or true (1,t,T,true,True,TRUE)\n";
         valid = false;
     }
 
@@ -209,12 +212,13 @@ bool isValidRFlag(string rflagStr, bool* rflag, int line_num)
 *** DESCRIPTION : Determines if the value parsed is valid or not,
     and outputs the parsed value. ***
 *** INPUT ARGS : @param valueStr The value to parse.
-                 @param line_num The current line number. ***
+                 @param line_num The current line number. 
+                 @param fileName The path to the current file.***
 *** OUTPUT ARGS : @param rflag The parsed value as a bool. ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : @return A bool that says if the value was valid or not. ***
 ********************************************************************/
-bool isValidValue(string valueStr, int* value, int line_num)
+bool isValidValue(string valueStr, int* value, int line_num, string fileName)
 {
     bool valid = true;
 
@@ -224,7 +228,7 @@ bool isValidValue(string valueStr, int* value, int line_num)
     }
     catch(const invalid_argument& e)
     {
-        cerr << "SYMBOLS.DAT:" << line_num << ": ERROR: Invalid value. Must be a signed integer.\n";
+        cerr << fileName << ":" << line_num << ": ERROR: Invalid value. Must be a signed integer.\n";
         valid = false;
     }
     
