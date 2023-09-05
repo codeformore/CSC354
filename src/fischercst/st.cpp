@@ -55,7 +55,8 @@ bool ST::Lookup(string symbol, st_entry* entry)
 {
     if (symbol.length() > 5)
         symbol = symbol.substr(0,5);
-    st_entry key = {symbol};
+    st_entry key;
+    key.symbol = symbol;
     return bst.SearchNode(key, entry);
 }
 

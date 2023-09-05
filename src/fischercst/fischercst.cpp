@@ -62,7 +62,10 @@ int main()
         else if (!isValidValue(valueStr, &value, line_num, SYMBOL_FILE)) continue;
 
         //Insert into Symbol Table
-        st_entry new_entry = { symbol, rflag, value };
+        st_entry new_entry;
+        new_entry.symbol = symbol;
+        new_entry.rflag = rflag;
+        new_entry.value = value;
         st.Insert(new_entry);
 
         //Print New Entry
@@ -98,7 +101,8 @@ int main()
         if (!isValidSymbol(symbolStr, &symbol, line_num, TEST_FILE)) continue;
 
         //Perform Lookup
-        st_entry data = {symbol};
+        st_entry data;
+        data.symbol = symbol;
         if (st.Lookup(symbol, &data))
             cout << "Symbol Found: " << to_string(data) << endl;
         else

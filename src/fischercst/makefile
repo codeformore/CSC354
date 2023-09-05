@@ -1,4 +1,4 @@
-GPP_OPTIONS=-std=c++20 -g
+GPP_OPTIONS=-std=c++11 -g
 
 all : st_entry.o bst.o st.o 
 	g++ ${GPP_OPTIONS} -o fischercst.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o fischercst.cpp
