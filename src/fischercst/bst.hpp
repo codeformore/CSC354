@@ -9,13 +9,14 @@
 data type to be used must have the following operators available:
 =, <, >, ==. ***
 *** EXPORTED FUNCTIONALITY : 
-    * Insert Node
-    * Remove Node
-    * Replace Node
-    * Print
-    * Search
-    * Find Smallest
-    * Find Largest
+* Insert Node - Inserts a node with the given data into the Binary Search Tree.
+* Remove Node - Removes a node from the Binary Search Tree.
+* Replace Node - Replaces a node from the Binary Search Tree.
+* Print - Prints the contents of the Binary Search Tree in 
+          ascending order or in parenthetical format.
+* SearchNode - Finds the given node in the Binary Search Tree.
+* Find Smallest - Returns the smallest value in the Binary Search Tree.
+* Find Largest - Returns the largest value in the Binary Search Tree.
 ********************************************************************/
 
 #ifndef BST_H

@@ -7,6 +7,9 @@
 *********************************************************************
 *** DESCRIPTION : Declares a symbol table ***
 *** EXPORTED FUNCTIONALITY : 
+* Insert - Inserts a symbol into the Symbol Table
+* Lookup - Looks up a symbol in the Symbol Table
+* Traverse - Prints an in-order traversal of the Symbol Table
 ********************************************************************/
 
 #ifndef ST_HPP
@@ -20,10 +23,9 @@ const unsigned int NUM_OF_CHAR_IN_SYMBOL = 5;
 
 class ST
 {
-private:
+public:
     BST_st bst;
 
-public:
     /********************************************************************
     *** FUNCTION Insert ***
     *********************************************************************

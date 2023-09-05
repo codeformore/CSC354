@@ -5,8 +5,10 @@
 *** DUE DATE : 9/6/2023 ***
 *** INSTRUCTOR : Dr. George Hamer ***
 *********************************************************************
-*** DESCRIPTION : Declares a symbol table ***
+*** DESCRIPTION : Declares a symbol table entry ***
 *** EXPORTED FUNCTIONALITY : 
+* to_string - An overload of the to_string method for st_entry
+* Overloaded operators: <, >, ==, and !=
 ********************************************************************/
 
 #ifndef ST_ENTRY_H
@@ -68,6 +70,18 @@ bool operator>(st_entry const& left, st_entry const& right);
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : @return true if left == right and false if left != right. ***
+********************************************************************/
+bool operator==(st_entry const& left, st_entry const& right);
+
+/********************************************************************
+*** FUNCTION operator!= ***
+*********************************************************************
+*** DESCRIPTION : Overloads the operator != for st_entry structs. ***
+*** INPUT ARGS : @param left The left side of the !=
+                 @param right The right side of the != ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return true if left != right and false if left == right. ***
 ********************************************************************/
 bool operator==(st_entry const& left, st_entry const& right);
 

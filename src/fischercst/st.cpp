@@ -7,6 +7,9 @@
 *********************************************************************
 *** DESCRIPTION : Declares a symbol table ***
 *** EXPORTED FUNCTIONALITY : 
+* Insert - Inserts a symbol into the Symbol Table
+* Lookup - Looks up a symbol in the Symbol Table
+* Traverse - Prints an in-order traversal of the Symbol Table
 ********************************************************************/
 
 #include "st.hpp"

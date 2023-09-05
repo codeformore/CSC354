@@ -7,6 +7,8 @@
 *********************************************************************
 *** DESCRIPTION : Declares a symbol table entry ***
 *** EXPORTED FUNCTIONALITY : 
+* to_string - An overload of the to_string method for st_entry
+* Overloaded operators: <, >, ==, and !=
 ********************************************************************/
 
 #include "st_entry.hpp"
@@ -70,4 +72,19 @@ bool operator>(st_entry const& left, st_entry const& right)
 bool operator==(st_entry const& left, st_entry const& right)
 {
     return left.symbol == right.symbol;
+}
+
+/********************************************************************
+*** FUNCTION operator!= ***
+*********************************************************************
+*** DESCRIPTION : Overloads the operator != for st_entry structs. ***
+*** INPUT ARGS : @param left The left side of the !=
+                 @param right The right side of the != ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : @return true if left != right and false if left == right. ***
+********************************************************************/
+bool operator!=(st_entry const& left, st_entry const& right)
+{
+    return left.symbol != right.symbol;
 }
