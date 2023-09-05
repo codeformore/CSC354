@@ -14,6 +14,7 @@ lookups of these symbols by reading TEST.DAT file. ***
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
 #include <cctype>
 #include <algorithm>
 #include <string>
@@ -230,7 +231,7 @@ bool isValidValue(string valueStr, int* value, int line_num, string fileName)
     {
         *value = stoi(valueStr);
     }
-    catch(const invalid_argument& e)
+    catch(invalid_argument const& e)
     {
         cerr << fileName << ":" << line_num << ": ERROR: Invalid value. Must be a signed integer.\n";
         valid = false;
