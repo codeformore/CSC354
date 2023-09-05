@@ -19,8 +19,8 @@ data type to be used must have the following operators available:
 * Find Largest - Returns the largest value in the Binary Search Tree.
 ********************************************************************/
 
-#ifndef BST_H
-#define BST_H
+#ifndef _BST_H
+#define _BST_H
 #include "st_entry.hpp"
 
 template <typename T> class BST 

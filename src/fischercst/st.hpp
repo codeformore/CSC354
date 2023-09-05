@@ -12,8 +12,8 @@
 * Traverse - Prints an in-order traversal of the Symbol Table
 ********************************************************************/
 
-#ifndef ST_HPP
-#define ST_HPP
+#ifndef _ST_HPP
+#define _ST_HPP
 #include "st_entry.hpp"
 #include "bst.hpp"
 #include <string>

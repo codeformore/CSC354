@@ -11,8 +11,8 @@
 * Overloaded operators: <, >, ==, and !=
 ********************************************************************/
 
-#ifndef ST_ENTRY_H
-#define ST_ENTRY_H
+#ifndef _ST_ENTRY_H
+#define _ST_ENTRY_H
 
 #include <string>
 using namespace std;
