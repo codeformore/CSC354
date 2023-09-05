@@ -40,4 +40,5 @@ buildDir:
 	@if [ ! -d "build/obj" ]; then mkdir build/obj; fi;
 
 clean : 
-	rm -rf build/*
+	rm -rf build
+	if [ -d "fischercst.exe" ]; then rm fischercst.exe; fi;
