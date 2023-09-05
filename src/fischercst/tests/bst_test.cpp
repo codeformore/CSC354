@@ -8,7 +8,7 @@
 *** DESCRIPTION : A simple test program for the binary search tree. ***
 ********************************************************************/
 
-#include "bst.hpp"
+#include "fischerc-bst.hpp"
 #include <iostream>
 using namespace std;
 

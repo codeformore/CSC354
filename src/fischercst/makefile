@@ -25,7 +25,7 @@ bst_test : tests/bst_test.cpp fischerc-st-entry.o fischerc-bst.o buildDir
 st_entry_test : tests/st_entry_test.cpp fischerc-st-entry.o fischerc-bst.o buildDir
 	g++ ${GPP_OPTIONS} -o build/st_entry_test.exe -I. build/obj/fischerc-st-entry.o build/obj/fischerc-bst.o tests/st_entry_test.cpp
 
-st_test : tests/st_test.cpp fischerc-st-entry.o fischerc-bst.ofischerc-st.o buildDir
+st_test : tests/st_test.cpp fischerc-st-entry.o fischerc-bst.o fischerc-st.o buildDir
 	g++ ${GPP_OPTIONS} -o build/st_test.exe -I. build/obj/fischerc-st.o build/obj/fischerc-st-entry.o build/obj/fischerc-bst.o tests/st_test.cpp
 
 fischerc-st-entry.o : fischerc-st-entry.cpp buildDir
@@ -43,4 +43,4 @@ buildDir:
 
 clean : 
 	rm -rf build
-	if [ -d "fischercst.exe" ]; then rm fischercst.exe; fi;
+	if [ -d "fischerc1.exe" ]; then rm fischerc1.exe; fi;

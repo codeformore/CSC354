@@ -8,7 +8,7 @@
 *** DESCRIPTION : A simple test program for the symbol table. ***
 ********************************************************************/
 
-#include "st.hpp"
+#include "fischerc-st.hpp"
 #include <iostream>
 using namespace std;
 
@@ -20,18 +20,44 @@ int main()
     ST testST;
 
     //Insert some symbols into the tree.
-    testST.Insert({"ABCDEFG", true, 30});
-    testST.Insert({"A111111", false, 60});
-    testST.Insert({"A2222", false, 20});
-    testST.Insert({"A444", true, 40});
-    testST.Insert({"A000", false, 90});
-    testST.Insert({"A333", true, 80});
+    st_entry entry;
+    
+    entry.symbol = "ABCDEFG";
+    entry.rflag = true;
+    entry.value = 30;
+    testST.Insert(entry);
+
+    entry.symbol = "A111111";
+    entry.rflag = false;
+    entry.value = 60;
+    testST.Insert(entry);
+
+    entry.symbol = "A2222";
+    entry.rflag = false;
+    entry.value = 20;
+    testST.Insert(entry);
+
+    entry.symbol = "A444";
+    entry.rflag = true;
+    entry.value = 40;
+    testST.Insert(entry);
+
+    entry.symbol = "A000";
+    entry.rflag = false;
+    entry.value = 90;
+    testST.Insert(entry);
+
+    entry.symbol = "A333";
+    entry.rflag = true;
+    entry.value = 80;
+    testST.Insert(entry);
 
     //Traverse the tree
     testST.Traverse(); cout << endl << endl;
 
     //Test the lookup
-    st_entry data = {"NNNNN"};
+    st_entry data;
+    data.symbol = "NNNNN";
 
     if (testST.Lookup("ABCDE", &data))
         cout << "Found: " << to_string(data) << endl;

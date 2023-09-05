@@ -8,8 +8,8 @@
 *** DESCRIPTION : A simple test program for the binary search tree. ***
 ********************************************************************/
 
-#include "bst.hpp"
-#include "st_entry.hpp"
+#include "fischerc-bst.hpp"
+#include "fischerc-st-entry.hpp"
 #include <iostream>
 using namespace std;
 
@@ -23,13 +23,41 @@ int main()
 
     //Insert some nodes into the tree.
     cout << "Inserting some nodes into the tree" << endl;
-    testBST.InsertNode({"ABCDE", true, 50});
-    testBST.InsertNode({"A1111", false, 25});
-    testBST.InsertNode({"C1111", true, 10});
-    testBST.InsertNode({"B1111", false, 75});
-    testBST.InsertNode({"E1111", true, 60});
-    testBST.InsertNode({"F1111", true, 80});
-    testBST.InsertNode({"D1111", true, 30});
+    st_entry entry;
+    entry.symbol = "ABCDE";
+    entry.rflag = true;
+    entry.value = 50;
+    testBST.InsertNode(entry);
+
+    entry.symbol = "A1111";
+    entry.rflag = false;
+    entry.value = 25;
+    testBST.InsertNode(entry);
+
+    entry.symbol = "C1111";
+    entry.rflag = true;
+    entry.value = 10;
+    testBST.InsertNode(entry);
+
+    entry.symbol = "B1111";
+    entry.rflag = false;
+    entry.value = 75;
+    testBST.InsertNode(entry);
+
+    entry.symbol = "E1111";
+    entry.rflag = true;
+    entry.value = 60;
+    testBST.InsertNode(entry);
+
+    entry.symbol = "F1111";
+    entry.rflag = true;
+    entry.value = 80;
+    testBST.InsertNode(entry);
+
+    entry.symbol = "D1111";
+    entry.rflag = true;
+    entry.value = 30;
+    testBST.InsertNode(entry);
     testBST.Print(false); cout << endl << endl;
 
     //Test the printParenthetical function
@@ -41,21 +69,31 @@ int main()
     cout << "The smallest value in the tree is: " << to_string(testBST.FindSmallest()) << endl;
     cout << "The largest value in the tree is: " << to_string(testBST.FindLargest()) << endl << endl;
 
-    //Attempt to find 13 in the tree and print if we get NULL
+    //Attempt to find C1111 and B1111
     cout << "Testing searchNode function" << endl;
-    st_entry data = {"NNNNN", false, 0};
-    if (testBST.SearchNode({"C1111", false, 70}, &data))
+    st_entry data;
+    data.symbol = "NNNNN";
+    data.rflag = false;
+    data.value = 0;
+
+    entry.symbol = "C1111";
+    entry.rflag = false;
+    entry.value = 70;
+    if (testBST.SearchNode(entry, &data))
     {
-        cout << "We found 13" << endl;
+        cout << "We found C1111" << endl;
         cout << to_string(data);
     }
     else
         cout << "We got nothing";
     cout << endl;
-    //Attempt to find 10 in the tree and print if we get NULL
-    if (testBST.SearchNode({"B1111", false, 70}, &data))
+
+    entry.symbol = "B1111";
+    entry.rflag = false;
+    entry.value = 70;
+    if (testBST.SearchNode(entry, &data))
     {
-        cout << "We found 10" << endl;
+        cout << "We found B1111" << endl;
         cout << to_string(data);
     }
     else
@@ -64,11 +102,31 @@ int main()
 
     //Delete some nodes from the tree testing each case of deletion.
     cout << "Testing deleteNode function" << endl;
-    testBST.RemoveNode({"D1111", true, 30});
-    testBST.RemoveNode({"C1111", true, 10});
-    testBST.RemoveNode({"B1111", false, 75});
-    testBST.RemoveNode({"A1111", false, 25});
-    testBST.RemoveNode({"ABCDE", true, 50});
+
+    entry.symbol = "D1111";
+    entry.rflag = true;
+    entry.value = 30;
+    testBST.RemoveNode(entry);
+
+    entry.symbol = "B1111";
+    entry.rflag = false;
+    entry.value = 75;
+    testBST.RemoveNode(entry);
+
+    entry.symbol = "B1111";
+    entry.rflag = false;
+    entry.value = 75;
+    testBST.RemoveNode(entry);
+
+    entry.symbol = "A1111";
+    entry.rflag = false;
+    entry.value = 25;
+    testBST.RemoveNode(entry);
+
+    entry.symbol = "ABCDE";
+    entry.rflag = true;
+    entry.value = 50;
+    testBST.RemoveNode(entry);
     testBST.Print(false); cout << endl;
 
     cout << "--------------------------------" << endl;
