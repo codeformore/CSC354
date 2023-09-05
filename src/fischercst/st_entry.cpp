@@ -24,7 +24,7 @@ using namespace std;
 ********************************************************************/
 string to_string(st_entry entry)
 {
-    return entry.symbol + "\t| " + to_string(entry.rflag) + "\t| " + to_string(entry.value) + "\t| " + to_string(entry.mFlag) + "\n";
+    return entry.symbol + "\t| " + to_string(entry.rflag) + "\t| " + to_string(entry.value) + "\t| " + to_string(entry.mFlag);
 }
 
 /********************************************************************

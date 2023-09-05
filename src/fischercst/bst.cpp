@@ -111,7 +111,7 @@ template <typename T> void BST<T>::printAscending(node* root)
     if(root != nullptr)
     { 
         printAscending(root->left);
-        cout << to_string(root->data) << "  ";
+        cout << to_string(root->data) << endl;
         printAscending(root->right);
     }
 }
@@ -129,7 +129,7 @@ template <typename T> void BST<T>::printParenthetical(node* root)
 {
     if (root != nullptr)
     {
-        cout << to_string(root->data) << " ";
+        cout << to_string(root->data) << endl;
         if (root->left || root->right)
         {
             cout << "( ";

@@ -34,17 +34,17 @@ int main()
     st_entry data = {"NNNNN"};
 
     if (testST.Lookup("ABCDE", &data))
-        cout << "Found: " << to_string(data);
+        cout << "Found: " << to_string(data) << endl;
     else
         cout << "NOT FOUND" << endl;
     
     if (testST.Lookup("A444", &data))
-        cout << "Found: " << to_string(data);
+        cout << "Found: " << to_string(data) << endl;
     else
         cout << "NOT FOUND" << endl;
     
     if (testST.Lookup("NNNNN", &data))
-        cout << "Found: " << to_string(data);
+        cout << "Found: " << to_string(data) << endl;
     else
         cout << "NOT FOUND" << endl;
     

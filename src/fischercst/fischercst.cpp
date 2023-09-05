@@ -65,7 +65,7 @@ int main()
 
         //Print New Entry
         st.Lookup(new_entry.symbol, &new_entry);
-        cout << "INSERTED: " << to_string(new_entry);
+        cout << "INSERTED: " << to_string(new_entry) << endl;
     }
     
     symbolsFile.close();
@@ -98,7 +98,7 @@ int main()
         //Perform Lookup
         st_entry data = {symbol};
         if (st.Lookup(symbol, &data))
-            cout << "Symbol Found: " << to_string(data);
+            cout << "Symbol Found: " << to_string(data) << endl;
         else
             cout << "Symbol Not Found: " << symbol << endl;
     }
