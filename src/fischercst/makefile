@@ -1,5 +1,7 @@
+GPP_OPTIONS=-std=c++20 -g
+
 all : st_entry.o bst.o st.o 
-	g++ -g -o fischercst.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o fischercst.cpp
+	g++ ${GPP_OPTIONS} -o fischercst.exe build/obj/st_entry.o build/obj/bst.o build/obj/st.o fischercst.cpp
 
 run : all
 	./fischercst.exe
@@ -18,22 +20,22 @@ test : bst_test st_entry_test st_test
 	@echo "TESTING COMPLETE\n"
 
 bst_test : tests/bst_test.cpp st_entry.o bst.o buildDir
-	g++ -g -o build/bst_test.exe -I. build/obj/st_entry.o build/obj/bst.o tests/bst_test.cpp
+	g++ ${GPP_OPTIONS} -o build/bst_test.exe -I. build/obj/st_entry.o build/obj/bst.o tests/bst_test.cpp
 
 st_entry_test : tests/st_entry_test.cpp st_entry.o bst.o buildDir
-	g++ -g -o build/st_entry_test.exe -I. build/obj/st_entry.o build/obj/bst.o tests/st_entry_test.cpp
+	g++ ${GPP_OPTIONS} -o build/st_entry_test.exe -I. build/obj/st_entry.o build/obj/bst.o tests/st_entry_test.cpp
 
 st_test : tests/st_entry_test.cpp st_entry.o bst.o st.o buildDir
-	g++ -g -o build/st_test.exe -I. build/obj/st.o build/obj/st_entry.o build/obj/bst.o tests/st_test.cpp
+	g++ ${GPP_OPTIONS} -o build/st_test.exe -I. build/obj/st.o build/obj/st_entry.o build/obj/bst.o tests/st_test.cpp
 
 st_entry.o : st_entry.cpp buildDir
-	g++ -g -c st_entry.cpp -o build/obj/st_entry.o
+	g++ ${GPP_OPTIONS} -c st_entry.cpp -o build/obj/st_entry.o
 
 bst.o : bst.cpp bst.hpp buildDir
-	g++ -g -c bst.cpp -o build/obj/bst.o
+	g++ ${GPP_OPTIONS} -c bst.cpp -o build/obj/bst.o
 
 st.o : st.hpp st.cpp buildDir
-	g++ -g -c st.cpp -o build/obj/st.o
+	g++ ${GPP_OPTIONS} -c st.cpp -o build/obj/st.o
 
 buildDir:
 	@if [ ! -d "build" ]; then mkdir build; fi;
