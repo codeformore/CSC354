@@ -24,6 +24,34 @@ data type to be used must have the following operators available:
 using namespace std;
 
 /********************************************************************
+*** FUNCTION BST ***
+*********************************************************************
+*** DESCRIPTION : Creates a new binary search tree. ***
+*** INPUT ARGS : NA ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : NA ***
+********************************************************************/
+template <typename T> BST<T>::BST()
+{
+    root = nullptr;
+}
+
+/********************************************************************
+*** FUNCTION ~BST ***
+*********************************************************************
+*** DESCRIPTION : Deallocates the current object ***
+*** INPUT ARGS : NA ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : NA ***
+********************************************************************/
+template <typename T> BST<T>::~BST()
+{
+    destroy(root);
+}
+
+/********************************************************************
 *** FUNCTION insertNode ***
 *********************************************************************
 *** DESCRIPTION : Inserts a node with the given data into the Binary Search Tree. ***
@@ -194,6 +222,26 @@ template <typename T> T BST<T>::findLargest(node* root)
     if (!root->right)
         return root->data;
     return findLargest(root->right);
+}
+
+/********************************************************************
+*** FUNCTION destroy ***
+*********************************************************************
+*** DESCRIPTION : Deallocates the Binary Search Tree. ***
+*** INPUT ARGS : @param root The root of the tree. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : NA ***
+********************************************************************/
+template <typename T> void BST<T>::destroy(node*& root)
+{
+    if (root != nullptr)
+    {
+        destroy(root->left);
+        destroy(root->right);
+        delete root;
+        root = nullptr;
+    }
 }
 
 /********************************************************************

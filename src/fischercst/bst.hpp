@@ -32,7 +32,7 @@ private:
         node* left = nullptr;
         node* right = nullptr;
     };
-    node* root = nullptr;
+    node* root;
 
     void insertNode(node*& root, T key);
     void removeNode(node*& root, T key);
@@ -41,8 +41,31 @@ private:
     node* searchNode(node* root, T key);
     T findSmallest(node* root);
     T findLargest(node* root);
+    void destroy(node*& root);
 
 public:
+    /********************************************************************
+    *** FUNCTION BST ***
+    *********************************************************************
+    *** DESCRIPTION : Creates a new binary search tree. ***
+    *** INPUT ARGS : NA ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
+    BST();
+
+    /********************************************************************
+    *** FUNCTION ~BST ***
+    *********************************************************************
+    *** DESCRIPTION : Deallocates the current object ***
+    *** INPUT ARGS : NA ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
+    ~BST();
+
     /********************************************************************
     *** FUNCTION InsertNode ***
     *********************************************************************
