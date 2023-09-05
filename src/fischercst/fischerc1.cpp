@@ -10,7 +10,7 @@ inserts all symbols in the file to a symbol table. Then, we perform
 lookups of these symbols by reading TEST.DAT file. ***
 ********************************************************************/
 
-#include "st.hpp"
+#include "fischerc-st.hpp"
 #include <iostream>
 #include <fstream>
 #include <sstream>

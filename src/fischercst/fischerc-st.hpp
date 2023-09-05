@@ -14,8 +14,8 @@
 
 #ifndef _ST_HPP
 #define _ST_HPP
-#include "st_entry.hpp"
-#include "bst.hpp"
+#include "fischerc-st-entry.hpp"
+#include "fischerc-bst.hpp"
 #include <string>
 using namespace std;
 

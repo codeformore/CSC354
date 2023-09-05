@@ -11,7 +11,7 @@
 * Overloaded operators: <, >, ==, and !=
 ********************************************************************/
 
-#include "st_entry.hpp"
+#include "fischerc-st-entry.hpp"
 #include <iostream>
 using namespace std;
 

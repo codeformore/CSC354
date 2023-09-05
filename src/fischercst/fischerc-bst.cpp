@@ -19,7 +19,7 @@ data type to be used must have the following operators available:
 * Find Largest - Returns the largest value in the Binary Search Tree.
 ********************************************************************/
 
-#include "bst.hpp"
+#include "fischerc-bst.hpp"
 #include <iostream>
 using namespace std;
 

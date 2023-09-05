@@ -21,7 +21,7 @@ data type to be used must have the following operators available:
 
 #ifndef _BST_H
 #define _BST_H
-#include "st_entry.hpp"
+#include "fischerc-st-entry.hpp"
 
 template <typename T> class BST 
 {

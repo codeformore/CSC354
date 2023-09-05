@@ -12,9 +12,9 @@
 * Traverse - Prints an in-order traversal of the Symbol Table
 ********************************************************************/
 
-#include "st.hpp"
-#include "st_entry.hpp"
-#include "bst.hpp"
+#include "fischerc-st.hpp"
+#include "fischerc-st-entry.hpp"
+#include "fischerc-bst.hpp"
 #include <string>
 #include <iostream>
 using namespace std;
