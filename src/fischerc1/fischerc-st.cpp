@@ -17,6 +17,7 @@
 #include "fischerc-bst.hpp"
 #include <string>
 #include <iostream>
+#include <algorithm>
 using namespace std;
 
 /********************************************************************
@@ -32,6 +33,7 @@ void ST::Insert(st_entry entry)
 {
     if (entry.symbol.length() > 5)
         entry.symbol = entry.symbol.substr(0,5);
+    transform(entry.symbol.begin(), entry.symbol.end(), entry.symbol.begin(), [](unsigned char c){ return std::tolower(c); });
     st_entry data;
     if (bst.SearchNode(entry, &data))
     {
@@ -55,6 +57,7 @@ bool ST::Lookup(string symbol, st_entry* entry)
 {
     if (symbol.length() > 5)
         symbol = symbol.substr(0,5);
+    transform(symbol.begin(), symbol.end(), symbol.begin(), [](unsigned char c){ return std::tolower(c); });
     st_entry key;
     key.symbol = symbol;
     return bst.SearchNode(key, entry);
