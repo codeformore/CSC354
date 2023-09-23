@@ -10,6 +10,9 @@
 * ReadSymbolFile - Reads the symbols from symbols file.
 ********************************************************************/
 
+#ifndef _STIO_H
+#define _STIO_H
+
 #include "fischerc-st.hpp"
 #include <string>
 using namespace std;
@@ -66,3 +69,5 @@ bool isValidRFlag(string rflagStr, bool* rflag, int line_num, string fileName);
 *** RETURN : @return A bool that says if the value was valid or not. ***
 ********************************************************************/
 bool isValidValue(string valueStr, int* value, int line_num, string fileName);
+
+#endif
