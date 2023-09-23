@@ -2,38 +2,38 @@ BUILD_DIR=build
 OBJ_DIR=${BUILD_DIR}/obj
 MKDIR=@mkdir -p ${OBJ_DIR}
 
-BST_DIR=bst
-BST_OBJ_DIR=${BST_DIR}/${OBJ_DIR}
+st_DIR=st
+st_OBJ_DIR=${st_DIR}/${OBJ_DIR}
 
-INCLUDES=${BST_DIR}
-GPP_OPTIONS=-std=c++11 -g -I${BST_DIR}
+INCLUDES=${st_DIR}
+GPP_OPTIONS=-std=c++11 -g -I${st_DIR}
 
 .PHONY: run
 run : all
-	./fischerc1.exe
+	./fischerc2.exe
 
 .PHONY: all
-all : fischerc1.exe
+all : fischerc2.exe
 
 .PHONY: test
-test : test_bst
+test : test_st
 	@echo "TESTING COMPLETE"
 
-fischerc1.exe : bst fischerc1.cpp
-	g++ ${GPP_OPTIONS} -o $@ ${BST_OBJ_DIR}/* fischerc1.cpp
+fischerc2.exe : st fischerc2.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${st_OBJ_DIR}/* fischerc2.cpp
 
 .PHONY: clean
-clean : clean_bst
+clean : clean_st
 	rm -rf build
-	rm fischerc1.exe
+	rm fischerc2.exe
 
-#BST MODULE MAKE
-.PHONY: bst clean_bst test_bst
-bst :
-	${MAKE} -C ${BST_DIR} all
-clean_bst:
-	${MAKE} -C ${BST_DIR} clean
-test_bst :
-	@echo "\n\tTESTING BST\n\n"
-	${MAKE} -C ${BST_DIR} test
-	@echo "\n\tFINISH TESTING BST\n\n"
+#st MODULE MAKE
+.PHONY: st clean_st test_st
+st :
+	${MAKE} -C ${st_DIR} all
+clean_st:
+	${MAKE} -C ${st_DIR} clean
+test_st :
+	@echo "\n\tTESTING st\n\n"
+	${MAKE} -C ${st_DIR} test
+	@echo "\n\tFINISH TESTING st\n\n"
