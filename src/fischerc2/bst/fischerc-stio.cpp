@@ -2,12 +2,15 @@
 *** NAME : Caden Fischer ***
 *** CLASS : CSC 354 ***
 *** ASSIGNMENT : 2 ***
-*** DUE DATE : 10/4/2023 ***
+*** DUE DATE : 10/04/2023 ***
 *** INSTRUCTOR : Dr. George Hamer ***
 *********************************************************************
-*** DESCRIPTION : This program does something ***
+*** DESCRIPTION : File IO Functions for SYMBOLS.DAT file ***
+*** EXPORTED FUNCTIONALITY : 
+* ReadSymbolFile - Reads the symbols from symbols file.
 ********************************************************************/
 
+#include "fischerc-stio.hpp"
 #include "fischerc-st.hpp"
 #include <iostream>
 #include <fstream>
@@ -18,27 +21,26 @@
 #include <string>
 using namespace std;
 
-const unsigned int MAX_CHARS_PER_LINE = 200;
-const string SYMBOL_FILE = "SYMBOLS.DAT";
-const string TEST_FILE = "TEST.DAT";
-
-bool isValidSymbol(string symbolStr, string* symbol, int line_num, string fileName);
-bool isValidRFlag(string rflagStr, bool* rflag, int line_num, string fileName);
-bool isValidValue(string valueStr, int* value, int line_num, string fileName);
-
-int main()
+/********************************************************************
+*** FUNCTION ReadSymbolFile ***
+*********************************************************************
+*** DESCRIPTION : Reads the symbols from symbols file. ***
+*** INPUT ARGS : string SYMBOL_FILE - file path for symbols file ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : ST* st - The symbol table to populate. ***
+*** RETURN : bool - true if an error occurred ***
+********************************************************************/
+bool ReadSymbolFile(ST* st, string SYMBOL_FILE)
 {
-
-    //Create symbol table
-    ST st;
-
-    cout << "\n\tREADING SYMBOLS.DAT\n";
+    //Error Flag
+    bool err_flag = false;
 
     //Read SYMBOLS.DAT
     ifstream symbolsFile;
     symbolsFile.open(SYMBOL_FILE);
     if (!symbolsFile.is_open())
     {
+        err_flag = true;
         cout << SYMBOL_FILE << " was not found." << endl;
     }
 
@@ -56,64 +58,37 @@ int main()
 
         //Validate Syntax
         string symbol; bool rflag; int value;
-        if (!isValidSymbol(symbolStr, &symbol, line_num, SYMBOL_FILE)) continue;
-        else if (!isValidRFlag(rflagStr, &rflag, line_num, SYMBOL_FILE)) continue;
-        else if (!isValidValue(valueStr, &value, line_num, SYMBOL_FILE)) continue;
+        if (!isValidSymbol(symbolStr, &symbol, line_num, SYMBOL_FILE))
+        {
+            err_flag = true;
+            continue;
+        }
+        else if (!isValidRFlag(rflagStr, &rflag, line_num, SYMBOL_FILE))
+        {
+            err_flag = true;
+            continue;
+        }
+        else if (!isValidValue(valueStr, &value, line_num, SYMBOL_FILE))
+        {
+            err_flag = true;
+            continue;
+        }
 
         //Insert into Symbol Table
         st_entry new_entry;
         new_entry.symbol = symbol;
         new_entry.rflag = rflag;
         new_entry.value = value;
-        st.Insert(new_entry);
+        (*st).Insert(new_entry);
 
         //Print New Entry
-        st.Lookup(new_entry.symbol, &new_entry);
+        (*st).Lookup(new_entry.symbol, &new_entry);
         cout << "INSERTED: " << to_string(new_entry) << endl;
     }
     
     symbolsFile.close();
 
-    cout << "\n\tREADING TEST.DAT\n";
-
-    //Read TEST.DAT
-    ifstream testFile;
-    testFile.open(TEST_FILE);
-    if (!testFile.is_open())
-    {
-        cout << TEST_FILE << " was not found." << endl;
-    }
-
-    //While not EOF
-    line_num = 0;
-    while (getline(testFile, line))
-    {
-        //Parse Line
-        line_num++;
-        istringstream iss;
-        iss.str(line);
-        string symbolStr;
-        iss >> symbolStr;
-
-        //Validate Syntax
-        string symbol;
-        if (!isValidSymbol(symbolStr, &symbol, line_num, TEST_FILE)) continue;
-
-        //Perform Lookup
-        st_entry data;
-        data.symbol = symbol;
-        if (st.Lookup(symbol, &data))
-            cout << "Symbol Found: " << to_string(data) << endl;
-        else
-            cout << "Symbol Not Found: " << symbol << endl;
-    }
-    
-    testFile.close();
-
-    cout << "\n\tPERFORMING TRAVERSAL\n";
-
-    st.Traverse();
-
+    return err_flag;
 }
 
 /********************************************************************
