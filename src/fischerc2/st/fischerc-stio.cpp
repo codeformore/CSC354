@@ -167,11 +167,11 @@ bool isValidRFlag(string rflagStr, bool* rflag, int line_num, string fileName)
     //Make rflagStr lower case
     transform(rflagStr.begin(), rflagStr.end(), rflagStr.begin(), [](unsigned char c){ return std::tolower(c); });
 
-    if (rflagStr == "0" || rflagStr == "t" || rflagStr == "true")
+    if (rflagStr == "1" || rflagStr == "t" || rflagStr == "true")
     {
         *rflag = true;
     }
-    else if (rflagStr == "1" || rflagStr == "f" || rflagStr == "false")
+    else if (rflagStr == "0" || rflagStr == "f" || rflagStr == "false")
     {
         *rflag = false;
     }
