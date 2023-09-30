@@ -28,7 +28,7 @@ string to_string(lt_entry entry)
     output += entry.literal_name + "\t";
     output += to_string(entry.value) + "\t";
     output += to_string(entry.byte_length) + "\t";
-    output += to_string(entry.address) + "\n"; 
+    output += to_string(entry.address); 
     return output;
 }
 
