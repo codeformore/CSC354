@@ -5,8 +5,11 @@ MKDIR=@mkdir -p ${OBJ_DIR}
 st_DIR=st
 st_OBJ_DIR=${st_DIR}/${OBJ_DIR}
 
-INCLUDES=${st_DIR}
-GPP_OPTIONS=-std=c++11 -g -I${st_DIR}
+lt_DIR=lt
+lt_OBJ_DIR=${lt_DIR}/${OBJ_DIR}
+
+INCLUDES=-I${st_DIR} -I${lt_DIR}
+GPP_OPTIONS=-std=c++11 -g ${INCLUDES}
 
 .PHONY: run
 run : all
@@ -19,8 +22,12 @@ all : fischerc2.exe
 test : test_st
 	@echo "TESTING COMPLETE"
 
-fischerc2.exe : st fischerc2.cpp
-	g++ ${GPP_OPTIONS} -o $@ ${st_OBJ_DIR}/* fischerc2.cpp
+fischerc2.exe : lt st ${OBJ_DIR}/fischerc-exp-parse.o fischerc2.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-exp-parse.o ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* fischerc2.cpp
+
+${OBJ_DIR}/fischerc-exp-parse.o : fischerc-exp-parse.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
 
 .PHONY: clean
 clean : clean_st
@@ -37,3 +44,14 @@ test_st :
 	@echo "\n\tTESTING st\n\n"
 	${MAKE} -C ${st_DIR} test
 	@echo "\n\tFINISH TESTING st\n\n"
+
+#lt MODULE MAKE
+.PHONY: lt clean_lt test_lt
+lt :
+	${MAKE} -C ${lt_DIR} all
+clean_lt:
+	${MAKE} -C ${lt_DIR} clean
+test_lt :
+	@echo "\n\tTESTING lt\n\n"
+	${MAKE} -C ${lt_DIR} test
+	@echo "\n\tFINISH TESTING lt\n\n"
