@@ -8,7 +8,6 @@
 *** DESCRIPTION : A Literal Expression Linked List ***
 *** EXPORTED FUNCTIONALITY : 
 * AppendNode - Appends a node to the end of the list.
-* DeleteNode - Deletes a node in the list whose value is the given value.
 * DisplayList - Displays the values of the list in normal order. Separates each value with the specified delimiter.
 ********************************************************************/
 
@@ -84,55 +83,6 @@ void LT::AppendNode(lt_entry new_value)
         //Attach new node
         current_node->next = new_node;
     }
-
-}
-
-/********************************************************************
-*** FUNCTION DeleteNode ***
-*********************************************************************
-*** DESCRIPTION : Deletes a node in the list whose value is the given value. ***
-*** INPUT ARGS : @param delete_value The value to delete from the list. ***
-*** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : @return True if a node was deleted, false otherwise. ***
-********************************************************************/
-bool LT::DeleteNode(lt_entry delete_value)
-{
-
-    bool found = false;
-
-    if (head == nullptr) return found;
-
-    LTNode* current_node = head;
-    LTNode* prev_node = head;
-
-    if (head->value == delete_value)
-    {
-    
-        current_node = head->next;
-        delete head;
-        head = current_node;
-    
-    }
-    else
-    {
-        while (current_node && current_node->value != delete_value)
-        {
-        
-            prev_node = current_node;
-            current_node = current_node->next;
-        
-        }
-
-        if (current_node)
-        { 
-            prev_node->next = current_node->next;
-            delete current_node;
-            found = true;
-        }
-    }
-
-    return found;
 
 }
 

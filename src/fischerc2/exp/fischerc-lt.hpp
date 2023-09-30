@@ -8,7 +8,6 @@
 *** DESCRIPTION : A Literal Expression Linked List ***
 *** EXPORTED FUNCTIONALITY : 
 * AppendNode - Appends a node to the end of the list.
-* DeleteNode - Deletes a node in the list whose value is the given value.
 * DisplayList - Displays the values of the list in normal order. Separates each value with the specified delimiter.
 ********************************************************************/
 
@@ -65,17 +64,6 @@ public:
     *** RETURN : NA ***
     ********************************************************************/
 	void AppendNode(lt_entry new_value);
-
-    /********************************************************************
-    *** FUNCTION DeleteNode ***
-    *********************************************************************
-    *** DESCRIPTION : Deletes a node in the list whose value is the given value. ***
-    *** INPUT ARGS : @param delete_value The value to delete from the list. ***
-    *** OUTPUT ARGS : NA ***
-    *** IN/OUT ARGS : NA ***
-    *** RETURN : @return True if a node was deleted, false otherwise. ***
-    ********************************************************************/
-	bool DeleteNode(lt_entry delete_value);
 
     /********************************************************************
     *** FUNCTION DisplayList ***
