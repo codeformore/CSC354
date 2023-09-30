@@ -26,10 +26,9 @@ int main()
 
     //Evaluate Expression
     LT dummy;
-    string exp = "a111+5"; //Expected value: 25
+    string exp = "#ABCDEF-a11";
     exp_eval output;
-    exp_parse(exp, st, &output, &dummy);
-    cout << to_string(output) << endl;
+    cout << exp_parse(exp, st, &output, &dummy) << endl << to_string(output) << endl;
 
     //Print Literal Table
 

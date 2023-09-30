@@ -59,7 +59,7 @@ exp_eval operator+(const exp_eval &a, const exp_eval &b)
     ret_val.indirect = a.indirect;
     ret_val.value = a.value + b.value;
 
-    if (a.rflag || b.rflag) ret_val.rflag = true;
+    if ((a.rflag && !b.rflag) || (!a.rflag && b.rflag)) ret_val.rflag = true;
     else if (!a.rflag && !b.rflag) ret_val.rflag = false;
     else
     {
@@ -91,7 +91,7 @@ exp_eval operator-(const exp_eval &a, const exp_eval &b)
 
     if (a.rflag && b.rflag) ret_val.rflag = false;
     else if (a.rflag && !b.rflag) ret_val.rflag = true;
-    else if (!a.rflag && !a.rflag) ret_val.rflag = false;
+    else if (!a.rflag && !b.rflag) ret_val.rflag = false;
     else
     {
         cerr << "It is not possible to do absolute - relative." << endl;
