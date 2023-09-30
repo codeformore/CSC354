@@ -6,7 +6,7 @@ TEST_DIR=tests
 GPP_OPTIONS=-std=c++11 -g -I.
 
 .PHONY: all
-all : ${OBJ_DIR}/fischerc-st-entry.o ${OBJ_DIR}/fischerc-bst.o ${OBJ_DIR}/fischerc-st.o ${BUILD_DIR}/bst_test.exe ${BUILD_DIR}/st_entry_test.exe ${BUILD_DIR}/st_test.exe
+all : ${OBJ_DIR}/fischerc-st-entry.o ${OBJ_DIR}/fischerc-bst.o ${OBJ_DIR}/fischerc-st.o ${OBJ_DIR}/fischerc-stio.o ${BUILD_DIR}/bst_test.exe ${BUILD_DIR}/st_entry_test.exe ${BUILD_DIR}/st_test.exe
 
 .PHONY: test
 test : ${BUILD_DIR}/bst_test.exe ${BUILD_DIR}/st_entry_test.exe ${BUILD_DIR}/st_test.exe ${BUILD_DIR}/stio_test.exe
