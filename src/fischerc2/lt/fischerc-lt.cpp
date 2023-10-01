@@ -104,6 +104,8 @@ void LT::DisplayList(string delimiter)
 
     LTNode* current_node = head;
 
+    cout << "Literal Name\t\tSize\tAddress\tValue" << endl;
+
     while (current_node != nullptr)
     {
 
