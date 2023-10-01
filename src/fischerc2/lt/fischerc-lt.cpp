@@ -77,8 +77,12 @@ void LT::AppendNode(lt_entry new_value)
     else
     {
         //Find End of the List
+        new_node->value.address += 1; //Temp for assign 2
         while (current_node->next != nullptr)
+        {
+            new_node->value.address += 1; //Temp for assign 2
             current_node = current_node->next;
+        }
 
         //Attach new node
         current_node->next = new_node;
