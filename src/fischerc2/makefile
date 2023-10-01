@@ -22,10 +22,14 @@ all : fischerc2.exe
 test : test_st
 	@echo "TESTING COMPLETE"
 
-fischerc2.exe : lt st ${OBJ_DIR}/fischerc-exp-parse.o fischerc2.cpp
-	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-exp-parse.o ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* fischerc2.cpp
+fischerc2.exe : lt st ${OBJ_DIR}/fischerc-exp-parse.o ${OBJ_DIR}/fischerc-exp-io.o fischerc2.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-exp-parse.o ${OBJ_DIR}/fischerc-exp-io.o ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* fischerc2.cpp
 
 ${OBJ_DIR}/fischerc-exp-parse.o : fischerc-exp-parse.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
+
+${OBJ_DIR}/fischerc-exp-io.o : fischerc-exp-io.cpp
 	${MKDIR}
 	g++ ${GPP_OPTIONS} -c -o $@ $^
 
