@@ -26,7 +26,12 @@ string to_string(lt_entry entry)
 {
     string output = "";
     output += entry.literal_name + "\t";
-    output += to_string(entry.value) + "\t";
+    for (int i = 0; i < entry.byte_length; i++)
+    {
+        output += hexmap[(entry.value[i] & 0xF0) >> 4];
+        output += hexmap[(entry.value[i] & 0x0F)];
+    }
+    output += "\t";
     output += to_string(entry.byte_length) + "\t";
     output += to_string(entry.address); 
     return output;

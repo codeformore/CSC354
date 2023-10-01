@@ -16,24 +16,45 @@
 #include <cctype>
 
 /********************************************************************
-*** FUNCTION stringToAsciiInt ***
+*** FUNCTION hexctouint8 ***
 *********************************************************************
-*** DESCRIPTION : Turns a string into a ascii code int ***
-*** INPUT ARGS : @param s The string to convert ***
+*** DESCRIPTION : Turns a char into the number the char represents in
+base 16. ***
+*** INPUT ARGS : @param c The char to convert ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : int ***
+*** RETURN : uint8_t ***
 ********************************************************************/
-int stringToAsciiInt(string s)
+uint8_t hexctouint8(char c)
+{
+    uint8_t ret_val;
+    c = tolower(c);
+    if (c >= '0' && c <= '9')
+        ret_val = uint8_t(c - '0');
+    else if (c >= 'a' && c <= 'f')
+        ret_val = uint8_t(c - 'a') + 10;
+    else
+        throw invalid_argument("Invalid character to convert");
+    
+    return ret_val;
+}
+
+/********************************************************************
+*** FUNCTION stringToAsciiBytes ***
+*********************************************************************
+*** DESCRIPTION : Turns a string into ascii code array of uint8_t. ***
+*** INPUT ARGS : @param s The string to convert ***
+*** OUTPUT ARGS : @param out The place to store the uint8_t ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : void ***
+********************************************************************/
+void stringToAsciiBytes(string s, uint8_t* out)
 {
     int ret_val = 0;
     for (int i = 0; i < s.length(); i++)
     {
-        ret_val *= 256; //8 bits in a byte
-        ret_val += int(s[i]);
+        out[i] = uint8_t(s[i]);
     }
-    
-    return ret_val;
 }
 
 /********************************************************************
@@ -181,6 +202,8 @@ bool literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
     if (hex_mode) new_entry.byte_length = (exp_str.length() - 3) / 2;
     else new_entry.byte_length = exp_str.length() - 4;
 
+    new_entry.value = new uint8_t[new_entry.byte_length];
+
     bool parsing = true;
     int index = 3;
     string literal_data = "";
@@ -206,23 +229,29 @@ bool literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
     {
         try
         {
-            new_entry.value = stoi(literal_data, nullptr, 16);
+            if (literal_data.length() % 2 == 1) 
+                literal_data.insert(0, 1, '0');
+            for (int i = 0; i < literal_data.length()/2 ; i++)
+            {
+                new_entry.value[i] = hexctouint8(literal_data[2*i+1]);
+                new_entry.value[i] += hexctouint8(literal_data[2*i]) * 16;
+            }
         }
         catch(invalid_argument const& e)
         {
             error_flag = true;
-            cerr << literal_data << " is invalid data. Must be hex.\n";
+            cerr << literal_data << " is invalid data. Must be hex." << endl;
         }
     }
     else
     {
-        new_entry.value = stringToAsciiInt(literal_data);
+        stringToAsciiBytes(literal_data, new_entry.value);
     }
     
     //Add to literal table
     lt->AppendNode(new_entry);
 
-    evaluated_exp->value = new_entry.value;
+    evaluated_exp->value = 0; //Unsure what to set for the value.
     evaluated_exp->rflag = false;
     evaluated_exp->immediate = false;
     evaluated_exp->index = false;

@@ -15,16 +15,21 @@
 #define _LT_ENTRY_H
 
 #include <string>
+#include <cstdint> //for uint8_t
 using namespace std;
 
 //Define Symbol Table Entry Struct
 struct lt_entry
 {
     string literal_name;
-    unsigned int value;
+    uint8_t* value;
     int byte_length;
     int address;
 };
+
+//Used for converting bytes to hex
+constexpr char hexmap[] = {'0', '1', '2', '3', '4', '5', '6', '7',
+                           '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
 /********************************************************************
 *** FUNCTION to_string ***

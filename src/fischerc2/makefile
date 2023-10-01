@@ -19,7 +19,7 @@ run : all
 all : fischerc2.exe
 
 .PHONY: test
-test : test_st
+test : test_st test_lt
 	@echo "TESTING COMPLETE"
 
 fischerc2.exe : lt st ${OBJ_DIR}/fischerc-exp-parse.o ${OBJ_DIR}/fischerc-exp-io.o fischerc2.cpp

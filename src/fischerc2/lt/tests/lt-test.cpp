@@ -21,21 +21,21 @@ int main()
 
     lt_entry entry1;
     entry1.literal_name = "=X'0011'";
-    entry1.value = 17;
+    entry1.value = new uint8_t[2] {0, 17};
     entry1.byte_length = 2;
     entry1.address = 0;
     lt.AppendNode(entry1);
 
     lt_entry entry2;
     entry1.literal_name = "=C'A'";
-    entry1.value = 65;
+    entry1.value = new uint8_t[1] {65};
     entry1.byte_length = 1;
     entry1.address = 1;
     lt.AppendNode(entry1);
 
     lt_entry entry3;
     entry1.literal_name = "=X'FF'";
-    entry1.value = 255;
+    entry1.value = new uint8_t[1] {255};
     entry1.byte_length = 1;
     entry1.address = 2;
     lt.AppendNode(entry1);

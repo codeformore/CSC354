@@ -12,6 +12,7 @@
 
 #include "fischerc-lt.hpp"
 #include "fischerc-stio.hpp"
+#include <cstdint>
 
 struct exp_eval
 {
@@ -23,15 +24,27 @@ struct exp_eval
 };
 
 /********************************************************************
-*** FUNCTION stringToAsciiInt ***
+*** FUNCTION hexctouint8 ***
 *********************************************************************
-*** DESCRIPTION : Turns a string into a ascii code int ***
-*** INPUT ARGS : @param s The string to convert ***
+*** DESCRIPTION : Turns a char into the number the char represents in
+base 16. ***
+*** INPUT ARGS : @param c The char to convert ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : int ***
+*** RETURN : uint8_t ***
 ********************************************************************/
-int stringToAsciiInt(string s);
+uint8_t hexctouint8(char c);
+
+/********************************************************************
+*** FUNCTION stringToAsciiBytes ***
+*********************************************************************
+*** DESCRIPTION : Turns a string into ascii code array of bytes. ***
+*** INPUT ARGS : @param s The string to convert ***
+*** OUTPUT ARGS : @param out The place to store the bytes ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : void ***
+********************************************************************/
+void stringToAsciiBytes(string s, uint8_t* out);
 
 /********************************************************************
 *** FUNCTION to_string ***
