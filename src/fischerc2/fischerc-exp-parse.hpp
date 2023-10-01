@@ -58,30 +58,18 @@ void stringToAsciiBytes(string s, uint8_t* out);
 string to_string(exp_eval ee);
 
 /********************************************************************
-*** FUNCTION operator+ ***
+*** FUNCTION combineExpressions ***
 *********************************************************************
-*** DESCRIPTION : Adds an expression to another expression ***
-*** INPUT ARGS : @param a left side
-                 @param b right side ***
-*** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : exp_eval ***
-********************************************************************/
-exp_eval operator+(const exp_eval &a, const exp_eval &b);
-
-/********************************************************************
-*** FUNCTION operator- ***
-*********************************************************************
-*** DESCRIPTION : Subtracts an expression from another expression. You should
-only subtract expressions with the same immediate, index, and indirect flags
+*** DESCRIPTION : Adds an expression to another expression. You should
+only add expressions with the same immediate, index, and indirect flags
 set. ***
-*** INPUT ARGS : @param a left side
-                 @param b right side ***
+*** INPUT ARGS : @param a expression to add
+                 @param add true for add false for subtract ***
 *** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : exp_eval ***
+*** IN/OUT ARGS : @param b expression to add to ***
+*** RETURN : bool ***
 ********************************************************************/
-exp_eval operator-(const exp_eval &a, const exp_eval &b);
+bool combineExpressions(const exp_eval &a, exp_eval* b, bool add);
 
 /********************************************************************
 *** FUNCTION exp_parse ***

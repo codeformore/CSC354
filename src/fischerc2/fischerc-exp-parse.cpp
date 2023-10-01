@@ -83,64 +83,46 @@ string to_string(exp_eval ee)
 }
 
 /********************************************************************
-*** FUNCTION operator+ ***
+*** FUNCTION combineExpressions ***
 *********************************************************************
 *** DESCRIPTION : Adds an expression to another expression. You should
 only add expressions with the same immediate, index, and indirect flags
 set. ***
-*** INPUT ARGS : @param a left side
-                 @param b right side ***
+*** INPUT ARGS : @param a expression to add
+                 @param add true for add false for subtract ***
 *** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : exp_eval ***
+*** IN/OUT ARGS : @param b expression to add to ***
+*** RETURN : bool ***
 ********************************************************************/
-exp_eval operator+(const exp_eval &a, const exp_eval &b)
+bool combineExpressions(const exp_eval &a, exp_eval* b, bool add)
 {
-    exp_eval ret_val;
-    ret_val.immediate = a.immediate;
-    ret_val.index = a.index;
-    ret_val.indirect = a.indirect;
-    ret_val.value = a.value + b.value;
+    bool err_flag = false;
 
-    if ((a.rflag && !b.rflag) || (!a.rflag && b.rflag)) ret_val.rflag = true;
-    else if (!a.rflag && !b.rflag) ret_val.rflag = false;
+    if (add)
+    {
+        b->value += a.value;
+        if ((a.rflag && !b->rflag) || (!a.rflag && b->rflag)) b->rflag = true;
+        else if (!a.rflag && !b->rflag) b->rflag = false;
+        else
+        {
+            err_flag = true;
+            cerr << "Cannot add two relative values." << endl;
+        }
+    }
     else
     {
-        cerr << "Cannot add two relative values." << endl;
+        b->value -= a.value;
+        if (a.rflag && b->rflag) b->rflag = false;
+        else if (a.rflag && !b->rflag) b->rflag = true;
+        else if (!a.rflag && !b->rflag) b->rflag = false;
+        else
+        {
+            err_flag = true;
+            cerr << "It is not possible to do absolute - relative." << endl;
+        }
     }
 
-    return ret_val;
-}
-
-/********************************************************************
-*** FUNCTION operator- ***
-*********************************************************************
-*** DESCRIPTION : Subtracts an expression from another expression. You should
-only subtract expressions with the same immediate, index, and indirect flags
-set. ***
-*** INPUT ARGS : @param a left side
-                 @param b right side ***
-*** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : exp_eval ***
-********************************************************************/
-exp_eval operator-(const exp_eval &a, const exp_eval &b)
-{
-    exp_eval ret_val;
-    ret_val.immediate = a.immediate;
-    ret_val.index = a.index;
-    ret_val.indirect = a.indirect;
-    ret_val.value = a.value - b.value;
-
-    if (a.rflag && b.rflag) ret_val.rflag = false;
-    else if (a.rflag && !b.rflag) ret_val.rflag = true;
-    else if (!a.rflag && !b.rflag) ret_val.rflag = false;
-    else
-    {
-        cerr << "It is not possible to do absolute - relative." << endl;
-    }
-
-    return ret_val;
+    return err_flag;
 }
 
 /********************************************************************
@@ -324,8 +306,7 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
         exp_eval sub_exp = *evaluated_exp;
         index += 1; //Move forward pass the + or -
         error_flag |= parse_subexpression(exp_str, st, &sub_exp, &index);
-        if (add) *evaluated_exp = *evaluated_exp + sub_exp;
-        else *evaluated_exp = *evaluated_exp - sub_exp;
+        error_flag |= combineExpressions(sub_exp, evaluated_exp, add);
     }
     
     return error_flag;
