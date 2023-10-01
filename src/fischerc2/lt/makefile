@@ -8,7 +8,7 @@ TEST_EXES=${BUILD_DIR}/lt-test.exe
 GPP_OPTIONS=-std=c++11 -g -I.
 
 .PHONY: all
-all : 
+all : ${TEST_EXES}
 
 .PHONY: test
 test : ${TEST_EXES}
