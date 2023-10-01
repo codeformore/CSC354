@@ -15,6 +15,7 @@ handling. ***
 #include "fischerc-exp-io.hpp"
 #include <iostream>
 #include <fstream>
+#include <stdexcept>
 using namespace std;
 
 /********************************************************************
