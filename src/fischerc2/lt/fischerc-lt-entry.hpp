@@ -21,7 +21,7 @@ using namespace std;
 struct lt_entry
 {
     string literal_name;
-    int value;
+    unsigned int value;
     int byte_length;
     int address;
 };
