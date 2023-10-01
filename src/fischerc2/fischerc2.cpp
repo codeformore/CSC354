@@ -25,11 +25,12 @@ int main()
     if (symbol_error) cout << "Error Parsing " << SYMBOLS_FILE_PATH << ". See above for more information." << endl;
 
     //Evaluate Expression
-    LT dummy;
-    string exp = "#ABCDEF-a11";
+    LT lt;
+    string exp = "=C'AA'";
     exp_eval output;
-    cout << exp_parse(exp, st, &output, &dummy) << endl << to_string(output) << endl;
+    cout << exp_parse(exp, st, &output, &lt) << endl << to_string(output) << endl;
 
     //Print Literal Table
+    lt.DisplayList();
 
 }

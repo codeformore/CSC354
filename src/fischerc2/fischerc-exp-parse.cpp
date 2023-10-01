@@ -16,6 +16,27 @@
 #include <cctype>
 
 /********************************************************************
+*** FUNCTION stringToAsciiInt ***
+*********************************************************************
+*** DESCRIPTION : Turns a string into a ascii code int ***
+*** INPUT ARGS : @param s The string to convert ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : int ***
+********************************************************************/
+int stringToAsciiInt(string s)
+{
+    int ret_val = 0;
+    for (int i = 0; i < s.length(); i++)
+    {
+        ret_val *= 256; //8 bits in a byte
+        ret_val += int(s[i]);
+    }
+    
+    return ret_val;
+}
+
+/********************************************************************
 *** FUNCTION to_string ***
 *********************************************************************
 *** DESCRIPTION : Overload of to_string for exp_eval structs. ***
@@ -114,10 +135,99 @@ with the information on the parsed expression. ***
 bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
 {
     bool error_flag;
-    if (exp_str[0] == '=') cout << "No";
-        //error_flag = literal_parse(exp_str, st, evaluated_exp, lt);
+    if (exp_str[0] == '=')
+        error_flag = literal_parse(exp_str, st, evaluated_exp, lt);
     else
         error_flag = non_literal_parse(exp_str, st, evaluated_exp);
+    return error_flag;
+}
+
+/********************************************************************
+*** FUNCTION literal_parse ***
+*********************************************************************
+*** DESCRIPTION : Parses a literal expression ***
+*** INPUT ARGS : @param exp_str The non-literal expression string.
+                 @param st The symbol table to use in evaluation of expression ***
+*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
+*** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
+*** RETURN : bool ***
+********************************************************************/
+bool literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
+{
+    bool error_flag = false;
+    bool hex_mode;
+
+    lt_entry new_entry;
+    new_entry.literal_name=exp_str;
+    new_entry.address=0;
+
+    //Check the type of literal
+    if (exp_str[1] == 'X') hex_mode = true;
+    else if (exp_str[1] == 'C') hex_mode = false;
+    else
+    {
+        error_flag = true;
+        cerr << exp_str[1] << " is not a valid literal type." << endl;
+    }
+
+    //Check if the next character is a '
+    if (exp_str[2] != '\'')
+    {
+        error_flag = true;
+        cerr << exp_str[2] << " must be a '." << endl;
+    }
+    
+    //Calculate number of bytes needed for the literals
+    if (hex_mode) new_entry.byte_length = (exp_str.length() - 3) / 2;
+    else new_entry.byte_length = exp_str.length() - 4;
+
+    bool parsing = true;
+    int index = 3;
+    string literal_data = "";
+    
+    //Get Literal Data
+    while (index < exp_str.length() && parsing)
+    {
+        if (exp_str[index] == '\'') parsing = false;
+        else
+        {
+            literal_data.push_back(exp_str[index]);
+            index += 1;
+        }
+    }
+    if (index == exp_str.length())
+    {
+        error_flag = true;
+        cerr << "There was no closing ' for the literal " << exp_str << endl;
+    }
+
+    //Convert Literal Data
+    if (hex_mode)
+    {
+        try
+        {
+            new_entry.value = stoi(literal_data, nullptr, 16);
+        }
+        catch(invalid_argument const& e)
+        {
+            error_flag = true;
+            cerr << literal_data << " is invalid data. Must be hex.\n";
+        }
+    }
+    else
+    {
+        new_entry.value = stringToAsciiInt(literal_data);
+    }
+    
+    //Add to literal table
+    lt->AppendNode(new_entry);
+
+    evaluated_exp->value = new_entry.value;
+    evaluated_exp->rflag = false;
+    evaluated_exp->immediate = false;
+    evaluated_exp->index = false;
+    evaluated_exp->indirect = false;
+
     return error_flag;
 }
 

@@ -23,6 +23,17 @@ struct exp_eval
 };
 
 /********************************************************************
+*** FUNCTION stringToAsciiInt ***
+*********************************************************************
+*** DESCRIPTION : Turns a string into a ascii code int ***
+*** INPUT ARGS : @param s The string to convert ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : int ***
+********************************************************************/
+int stringToAsciiInt(string s);
+
+/********************************************************************
 *** FUNCTION to_string ***
 *********************************************************************
 *** DESCRIPTION : Overload of to_string for exp_eval structs. ***
