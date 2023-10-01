@@ -1,4 +1,9 @@
   BLACK+5 
 3+WHITE  
  #100
- =C'Hello World!'
+ =C'Hello World!' 
+ABCDEF-20
+a111+b2222
+153
+=X'FFF'
+=C'ABCDEF'  
