@@ -14,6 +14,7 @@ handling. ***
 
 #include "fischerc-exp-io.hpp"
 #include <iostream>
+#include <iomanip>
 #include <fstream>
 #include <stdexcept>
 using namespace std;
@@ -47,6 +48,7 @@ bool ReadExprFile(ST& st, const string FILE_NAME, LT* lt)
     //Read until end of file
     string line;
     unsigned int line_num = 0;
+    cout << "INPUT EXP\tVALUE\tRELOCATABLE\tINDEX\tINDIRECT\tIMMEDIATE" << endl;
     while (getline(exprFile, line))
     {
         line_num++;
@@ -61,6 +63,12 @@ bool ReadExprFile(ST& st, const string FILE_NAME, LT* lt)
 
         if (err_in_parse)
             cerr << FILE_NAME << ":" << line_num << " ERROR ^^^^^^^^^" << endl;
+        else
+        {
+            if (line.length() > 16) line.resize(16);
+            cout << left << setw(16) << line;
+            cout << to_string(output) << endl;
+        }
     }
 
     exprFile.close();

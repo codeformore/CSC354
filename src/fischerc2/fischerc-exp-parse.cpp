@@ -72,11 +72,11 @@ string to_string(exp_eval ee)
     ret_val += to_string(ee.value);
     ret_val += "\t";
     ret_val += to_string(ee.rflag);
-    ret_val += "\t";
+    ret_val += "\t\t";
     ret_val += to_string(ee.index);
     ret_val += "\t";
     ret_val += to_string(ee.indirect);
-    ret_val += "\t";
+    ret_val += "\t\t";
     ret_val += to_string(ee.immediate);
     return ret_val;
 }
