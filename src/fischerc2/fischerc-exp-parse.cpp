@@ -14,6 +14,7 @@
 #include <iostream>
 #include <string>
 #include <cctype>
+#include <stdexcept>
 
 /********************************************************************
 *** FUNCTION hexctouint8 ***
