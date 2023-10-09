@@ -76,16 +76,30 @@ void LT::AppendNode(lt_entry new_value)
     if (head == nullptr) head = new_node;
     else
     {
+        bool duplicate = false;
+
         //Find End of the List
         new_node->value.address += 1; //Temp for assign 2
         while (current_node->next != nullptr)
         {
+            //If duplicate was found.
+            if (current_node->value.literal_name == new_node->value.literal_name)
+            {
+                duplicate = true;
+                break;
+            }
             new_node->value.address += 1; //Temp for assign 2
             current_node = current_node->next;
         }
 
-        //Attach new node
-        current_node->next = new_node;
+        if (current_node->value.literal_name == new_node->value.literal_name)
+            duplicate = true;
+
+        if (duplicate) //If duplicate, delete the new_node
+            delete new_node;
+        else //Attach new node
+            current_node->next = new_node;
+
     }
 
 }

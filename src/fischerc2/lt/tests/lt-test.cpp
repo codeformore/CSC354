@@ -27,18 +27,25 @@ int main()
     lt.AppendNode(entry1);
 
     lt_entry entry2;
-    entry1.literal_name = "=C'A'";
-    entry1.value = new uint8_t[1] {65};
-    entry1.byte_length = 1;
-    entry1.address = 1;
-    lt.AppendNode(entry1);
+    entry2.literal_name = "=C'A'";
+    entry2.value = new uint8_t[1] {65};
+    entry2.byte_length = 1;
+    entry2.address = 1;
+    lt.AppendNode(entry2);
 
     lt_entry entry3;
-    entry1.literal_name = "=X'FF'";
-    entry1.value = new uint8_t[1] {255};
-    entry1.byte_length = 1;
-    entry1.address = 2;
-    lt.AppendNode(entry1);
+    entry3.literal_name = "=X'FF'";
+    entry3.value = new uint8_t[1] {255};
+    entry3.byte_length = 1;
+    entry3.address = 2;
+    lt.AppendNode(entry3);
+
+    lt_entry entry4;
+    entry4.literal_name = "=X'FF'";
+    entry4.value = new uint8_t[1] {255};
+    entry4.byte_length = 1;
+    entry4.address = 2;
+    lt.AppendNode(entry4);
 
     cout << "Printing literal table" << endl;
 
