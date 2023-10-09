@@ -113,7 +113,7 @@ bool combineExpressions(const exp_eval &a, exp_eval* b, bool add)
     {
         b->value -= a.value;
         if (a.rflag && b->rflag) b->rflag = false;
-        else if (a.rflag && !b->rflag) b->rflag = true;
+        else if (!a.rflag && b->rflag) b->rflag = true;
         else if (!a.rflag && !b->rflag) b->rflag = false;
         else
         {
