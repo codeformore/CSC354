@@ -294,7 +294,7 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
     error_flag |= parse_subexpression(exp_str, st, evaluated_exp, &index);
 
     //If the next character is a , followed by an X and we are at the end of the string. Set indexing to true.
-    if (index == exp_str.length()-2 && exp_str[index] == ',' && exp_str[index+1] == 'X')
+    if (exp_str[index] == ',' && exp_str[index+1] == 'X')
     {
         evaluated_exp->index = true;
     }
@@ -307,6 +307,12 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
         index += 1; //Move forward pass the + or -
         error_flag |= parse_subexpression(exp_str, st, &sub_exp, &index);
         error_flag |= combineExpressions(sub_exp, evaluated_exp, add);
+
+        //Check if index to set true
+        if (exp_str[index] == ',' && exp_str[index+1] == 'X')
+        {
+            evaluated_exp->index = true;
+        }
     }
     
     return error_flag;
