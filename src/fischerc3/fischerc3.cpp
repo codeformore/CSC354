@@ -7,8 +7,14 @@
 *********************************************************************
 *** DESCRIPTION : Runs pass 1 of the assembler ***
 ********************************************************************/
+#include "fischerc-st.hpp"
+#include "fischerc-lt.hpp"
+#include "err/err.hpp"
+
 #include <iostream>
 #include <iomanip>
+#include <fstream>
+#include <string>
 using namespace std;
 
 const string TITLE = 
@@ -19,14 +25,53 @@ R"(  _____ _____ _____     ____   ________                                   _  
  ____) |_| || |____ / /    / . \| |____   / ____ \\__ \__ \  __/ | | | | | |_) | |  __/ |   
 |_____/|_____\_____/_/    /_/ \_\______| /_/    \_\___/___/\___|_| |_| |_|_.__/|_|\___|_|   )";
 
+/********************************************************************
+*** FUNCTION change_extension ***
+*********************************************************************
+*** DESCRIPTION : Changes the given file name's extension. ***
+*** INPUT ARGS : string new_extension - the new extension to use without the . ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : string file_string - the file_string to change. ***
+*** RETURN : string ***
+********************************************************************/
+string change_extension(string file_string, string new_extension);
+
 int main(int argc, char* argv[])
 {
 
     cout << TITLE << endl << setfill('=') << setw(92) << '=' << endl;
 
-    for (int file_num = 0; file_num < argc; file_num++)
+    for (int file_num = 1; file_num < argc; file_num++)
     {
+        //Open the file
+        ifstream inFile;
+        inFile.open(argv[file_num]);
+        if (!inFile.is_open())
+            cout << argv[file_num] << " was not found." << endl;
 
+        //Create the output file
+        ofstream outFile;
+        outFile.open(change_extension(argv[file_num], ".lst"));
+        if (!outFile.is_open())
+            cout << argv[file_num] << " was not able to be opened." << endl;
+        
+        //Create symbol and literal tables
+        ST st;
+        LT lt;
+
+        //Create error object
+        err error;
+
+        //Start pass 1
+
+        //Close file
+        outFile.close();
+        inFile.close();
     }
 
+}
+
+string change_extension(string file_string, string new_extension)
+{
+    return file_string.substr(0,file_string.find_last_of('.')) + new_extension;
 }

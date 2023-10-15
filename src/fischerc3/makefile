@@ -27,8 +27,12 @@ test : test_st test_lt test_exp
 	@echo "TESTING COMPLETE"
 
 #Compile Commands
-fischerc3.exe : fischerc3.cpp
-	g++ ${GPP_OPTIONS} -o $@ fischerc3.cpp
+fischerc3.exe : lt st exp fischerc3.cpp ${OBJ_DIR}/err.o 
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/err.o ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* fischerc3.cpp
+
+${OBJ_DIR}/err.o : err/err.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
 
 #clean
 .PHONY: clean
