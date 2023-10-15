@@ -60,7 +60,7 @@ int main(int argc, char* argv[])
         LT lt;
 
         //Create error object
-        err error;
+        err_t error;
 
         //Start pass 1
 

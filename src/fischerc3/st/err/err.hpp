@@ -12,7 +12,7 @@
 #include <string>
 using namespace std;
 
-struct err
+struct err_t
 {
     string file_name = "";
     int line_num = 0;
@@ -25,21 +25,21 @@ struct err
 /********************************************************************
 *** FUNCTION to_string ***
 *********************************************************************
-*** DESCRIPTION : Overload of to_string for err struct ***
-*** INPUT ARGS : err e ***
+*** DESCRIPTION : Overload of to_string for err_t struct ***
+*** INPUT ARGS : err_t e ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : string ***
 ********************************************************************/
-string to_string(err e);
+string to_string(err_t e);
 
 /********************************************************************
 *** FUNCTION operator|= ***
 *********************************************************************
-*** DESCRIPTION : Overload of |= operator for err struct. ***
+*** DESCRIPTION : Overload of |= operator for err_t struct. ***
 *** INPUT ARGS : in_args ***
 *** OUTPUT ARGS : out_args ***
 *** IN/OUT ARGS : in_out_args ***
 *** RETURN : return_type ***
 ********************************************************************/
-err& operator|=(err& a, err b);
+err_t& operator|=(err_t& a, err_t b);
