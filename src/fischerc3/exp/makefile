@@ -12,11 +12,9 @@ INCLUDES=-I${st_DIR} -I${lt_DIR}
 GPP_OPTIONS=-std=c++11 -g ${INCLUDES}
 
 .PHONY: run
-run : all
-	./fischerc2.exe
 
 .PHONY: all
-all : fischerc2.exe
+all : ${BUILD_DIR}/exp-parse-test.exe
 
 .PHONY: test
 test : ${BUILD_DIR}/exp-parse-test.exe
