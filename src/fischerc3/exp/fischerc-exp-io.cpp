@@ -17,6 +17,7 @@ handling. ***
 #include <iomanip>
 #include <fstream>
 #include <stdexcept>
+#include <cctype>
 using namespace std;
 
 /********************************************************************
@@ -89,7 +90,7 @@ string trim_whitespace(string s)
 {
     int begin = 0;
     int end = s.length();
-    for (; begin < end && s[begin] < 33; begin++);
-    for (; begin < end && s[end] < 33; end--);
+    while (begin < end && isspace(s[begin])) begin++;
+    while (begin < end && isspace(s[end])) end--;
     return s.substr(begin, end-begin+1);
 }
