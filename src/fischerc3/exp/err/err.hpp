@@ -55,4 +55,4 @@ err_t& operator|=(err_t& a, err_t b);
 *** IN/OUT ARGS : NA ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t set_err(err_t error, string msg, bool critical);
+err_t set_err(err_t error, string msg, bool critical = false);
