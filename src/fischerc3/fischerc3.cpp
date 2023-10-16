@@ -59,9 +59,6 @@ int main(int argc, char* argv[])
         ST st;
         LT lt;
 
-        //Create error object
-        err_t error;
-
         //Start pass 1
 
         //Close file

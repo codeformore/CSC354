@@ -17,21 +17,32 @@ ot_OBJ_DIR=${ot_DIR}/${OBJ_DIR}
 INCLUDES=-I${st_DIR} -I${lt_DIR}
 GPP_OPTIONS=-std=c++11 -g ${INCLUDES}
 
+TEST_EXES=${BUILD_DIR}/pass1-parsing-test.exe
+
 #run, all, and test
 .PHONY: run
 run : all
 	./fischerc3.exe
 
 .PHONY: all
-all : fischerc3.exe
+all : fischerc3.exe ${TEST_EXES}
 
 .PHONY: test
-test : test_st test_lt test_exp
+test : test_st test_lt test_exp ${TEST_EXES}
+	@echo "TESTING BEGIN"
+	./${BUILD_DIR}/pass1-parsing-test.exe
 	@echo "TESTING COMPLETE"
 
 #Compile Commands
-fischerc3.exe : lt st exp ot fischerc3.cpp ${OBJ_DIR}/err.o 
+fischerc3.exe : lt st exp ot ${OBJ_DIR}/err.o fischerc3.cpp
 	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/err.o ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* fischerc3.cpp
+
+${BUILD_DIR}/pass1-parsing-test.exe : lt st exp ot ${OBJ_DIR}/err.o ${OBJ_DIR}/fischerc-pass1.o tests/pass1-parsing-test.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/err.o ${OBJ_DIR}/fischerc-pass1.o ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* tests/pass1-parsing-test.cpp
+
+${OBJ_DIR}/fischerc-pass1.o: fischerc-pass1.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
 
 ${OBJ_DIR}/err.o : err/err.cpp
 	${MKDIR}
