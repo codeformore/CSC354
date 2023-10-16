@@ -46,3 +46,22 @@ err_t& operator|=(err_t& a, err_t b)
     a.crit_err |= b.crit_err;
     return a;
 }
+
+/********************************************************************
+*** FUNCTION set_err ***
+*********************************************************************
+*** DESCRIPTION : Sets the error state of an err_t ***
+*** INPUT ARGS : err_t error - The err_t to set
+                 string msg - The message to send
+                 bool critical - If the error is critical or not ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t set_err(err_t error, string msg, bool critical = false)
+{
+    error.err_flag = true;
+    error.crit_err = critical;
+    error.msg += msg + "\n";
+    return error;
+}
