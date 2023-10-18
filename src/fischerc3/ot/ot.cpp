@@ -14,13 +14,13 @@
 
 #include <iostream>
 
-string OT::mnemonic[NUM_OF_INSTRUCTIONS] = {"ADD","ADDF","ADDR","AND","CLEAR","COMP","COMPF",
-                                            "COMPR","DIV","DIVF","DIVR","FIX","FLOAT","HIO","J",
-                                            "JEQ","JGT","JLT","JSUB","LDA","LDB","LDCH","LDF","LDL",
-                                            "LDS","LDT","LDX","LPS","MUL","MULF","MULR","NORM","OR",
-                                            "RD","RMO","RSUB","SHIFTL","SHIFTR","SIO","SSK","STA",
-                                            "STB","STCH","STF","STI","STL","STS","STSW","STT","STX",
-                                            "SUB","SUBF","SUBR","SVC","TD","TIO","TIX","TIXR","WD"};
+string OT::mnemonic[NUM_OF_INSTRUCTIONS] = {"add","addf","addr","and","clear","comp","compf",
+                                            "compr","div","divf","divr","fix","float","hio","j",
+                                            "jeq","jgt","jlt","jsub","lda","ldb","ldch","ldf","ldl",
+                                            "lds","ldt","ldx","lps","mul","mulf","mulr","norm","or",
+                                            "rd","rmo","rsub","shiftl","shiftr","sio","ssk","sta",
+                                            "stb","stch","stf","sti","stl","sts","stsw","stt","stx",
+                                            "sub","subf","subr","svc","td","tio","tix","tixr","wd"};
 
 uint8_t OT::opcode[NUM_OF_INSTRUCTIONS] = {0x18,0x58,0x90,0x40,0xB4,0x28,0x88,0xA0,0x24,0x64,
                                            0x9C,0xC4,0xC0,0xF4,0x3C,0x30,0x34,0x38,0x48,0x00,
@@ -47,11 +47,9 @@ opcode_t OT::Search(string operation)
     opcode_t ret_val;
     int upper = NUM_OF_INSTRUCTIONS - 1;
     int lower = 0;
-    //Uppercase string to match table 
-    transform(operation.begin(), operation.end(), operation.begin(), [](unsigned char c){ return std::toupper(c); });
 
     bool found = false;
-    while (!found && lower < upper)
+    while (!found && lower <= upper)
     {
         int index = (upper+lower)/2;
         if (mnemonic[index] < operation)
