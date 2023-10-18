@@ -9,6 +9,7 @@
 ********************************************************************/
 #include "fischerc-st.hpp"
 #include "fischerc-lt.hpp"
+#include "fischerc-pass1.hpp"
 #include "err/err.hpp"
 
 #include <iostream>
@@ -60,6 +61,9 @@ int main(int argc, char* argv[])
         LT lt;
 
         //Start pass 1
+        bool pass1_fail = pass1(inFile, outFile, st, lt, argv[file_num]);
+        if (!pass1_fail)
+            cout << "Pass 1 Complete" << endl;
 
         //Close file
         outFile.close();

@@ -35,6 +35,10 @@ int main()
     error = parse_line_p1(line, &out);
     print_parse_line_output(line, out, error);
 
+    line = "  \n";
+    error = parse_line_p1(line, &out);
+    print_parse_line_output(line, out, error);
+
 }
 
 void print_parse_line_output(string line, line_parse_data_p1_t out, err_t error)

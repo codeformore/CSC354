@@ -10,8 +10,13 @@
 * function
 ********************************************************************/
 #include "fischerc-pass1.hpp"
+#include "fischerc-stio.hpp"
+#include "ot.hpp"
 #include <iostream>
+#include <iomanip>
 #include <cctype>
+#include <algorithm>
+#include <stdexcept>
 using namespace std;
 
 /********************************************************************
@@ -35,15 +40,121 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
     //Try to read first line
     if (!getline(inFile, line))
     {
-        error = set_err(error, "There was nothing in the file!", true);
-        cout << to_string(error) << endl;
+        error = set_err(error, "There was nothing in the file!", "", true);
+        cerr << endl << to_string(error) << endl << endl;
         return error.err_flag;
     }
 
     //Parse first line if success
-    // parse_line_p1()
+    line_parse_data_p1_t line_data;
+    error |= parse_line_p1(line, &line_data);
     int loc_ctr = 0;
+    int start_address = 0;
     //If START directive found, then set loc_ctr to expression
+    if (line_data.operation == "start")
+    {
+        try
+        {
+            start_address = stoi(line_data.expression);
+            loc_ctr = start_address;
+            //Write Line
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
+            //Read next line
+            error.line_num++;
+            if (!getline(inFile, line))
+            {
+                error = set_err(error, "Only the start line in the file.", line, true);
+                cerr << endl << to_string(error) << endl << endl;
+            }
+            error |= parse_line_p1(line, &line_data);
+        }
+        catch(invalid_argument const& e)
+        {
+            error = set_err(error, line_data.expression + " is not a valid starting address.", line, true);
+            cerr << endl << to_string(error) << endl << endl;
+        }
+    }
+
+    bool end_reached = false;
+    bool error_occurred = error.err_flag;
+    //While there is not a critical error and the end of the file has not been reached
+    while (!error.crit_err && !end_reached)
+    {   
+        //If this is a not a comment line, then process this line.
+        if (!line_data.comment_line)
+        {
+        //If the line has a label
+        if (line_data.has_label)
+        {
+            st_entry entry;
+            bool sym_found = st.Lookup(line_data.label, &entry);
+            if (sym_found)
+                error = set_err(error, line_data.label + " is already defined.", line);
+            else
+            {
+                entry.symbol = line_data.label;
+                if (line_data.operation == "equ")
+                {
+                    entry.rflag = false;
+                    try
+                    {
+                        entry.value = stoi(line_data.expression);
+                    }
+                    catch(invalid_argument const& e)
+                    {
+                        error = set_err(error, line_data.expression + " is not a valid constant for a symbol.", line, true);
+                    }
+                }
+                else
+                {
+                    entry.rflag = true;
+                    entry.value = loc_ctr;
+                }
+                st.Insert(entry);
+            }
+        }
+
+        //Resolve directive or instruction
+        bool f4_type = line_data.operation[0] == '+';
+        string search = f4_type ? line_data.operation.substr(1) : line_data.operation; //If type 4, remove + for search
+        opcode_t instr_op = OT::Search(search);
+        if (f4_type && instr_op.format != 3) //If found, but not a type 4 instruction, throw error
+            error = set_err(error, search + " is not a valid format 4 instruction.", line);
+        if (f4_type)
+            instr_op.format = 4;
+        
+        //If instruction was found, update location counter. Otherwise, attempt to resolve assembly directive.
+        if (instr_op.format != 0)
+        {
+            //Parse literal if there is one
+            //Write line out
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
+            //Update loc_ctr
+            loc_ctr += instr_op.format;
+        } //else resolve assembly directive
+        } //End line processing
+
+        //Report error if there is one.
+        error_occurred |= error.err_flag;
+        if (error.err_flag)
+        {
+            cerr << to_string(error) << endl << endl;
+            error.err_flag = false;
+        }
+        
+        //Read next line
+        error.line_num++;
+        if (!getline(inFile, line))
+            end_reached = true;
+        error |= parse_line_p1(line, &line_data);
+
+        if (line_data.operation == "end")
+        {
+            end_reached = true;
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
+        }
+
+    }
 
     return error.err_flag;
 }
@@ -71,7 +182,7 @@ err_t parse_line_p1(string line, line_parse_data_p1_t* line_data)
     if (error.err_flag == true) return error;
     else if (!token_read)
     {
-        line_data->comment_line = line[index] == '.';
+        line_data->comment_line = true;
         return error;
     }
 
@@ -79,7 +190,7 @@ err_t parse_line_p1(string line, line_parse_data_p1_t* line_data)
     error |= read_next_token(line, index, token_read, line_data->expression);
     if (error.err_flag == true) return error;
     else if (!token_read)
-        return set_err(error, "Only 1 token read on this line.");
+        return set_err(error, "Only 1 token read on this line.", line);
     else if (line[index] == '.')
         return error;
     
@@ -129,7 +240,7 @@ err_t read_next_token(string line, int& index, bool& token_read, string& token)
     
     //If the quote was still open, then error
     if (open_quote)
-        error = set_err(error, "There is an open quote.");
+        error = set_err(error, "There is an open quote.", line);
     
     //Determine if a token was read
     if (index - start == 0)
@@ -137,6 +248,7 @@ err_t read_next_token(string line, int& index, bool& token_read, string& token)
     else
     {
         token = line.substr(start, index - start);
+        transform(token.begin(), token.end(), token.begin(), [](unsigned char c){ return std::tolower(c); });
         token_read = true;
     }
 
