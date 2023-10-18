@@ -55,7 +55,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
     {
         try
         {
-            start_address = stoi(line_data.expression);
+            start_address = stoi(line_data.expression.substr(1));
             loc_ctr = start_address;
             //Write Line
             outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
