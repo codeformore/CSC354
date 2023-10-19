@@ -53,6 +53,10 @@ ${OBJ_DIR}/fischerc-stio.o : fischerc-stio.cpp
 	${MKDIR}
 	g++ ${GPP_OPTIONS} -c $^ -o $@
 
+${OBJ_DIR}/err.o : err/err.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
+
 .PHONY: clean
 clean : 
 	rm -rf ${BUILD_DIR}
