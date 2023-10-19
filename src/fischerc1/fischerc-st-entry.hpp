@@ -23,7 +23,7 @@ struct st_entry
     string symbol;
     bool rflag = false;
     int value = 0;
-    bool mFlag = false;
+    bool eFlag = false;
 };
 
 /********************************************************************

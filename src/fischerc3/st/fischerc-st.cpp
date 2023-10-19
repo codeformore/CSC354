@@ -37,7 +37,7 @@ void ST::Insert(st_entry entry)
     st_entry data;
     if (bst.SearchNode(entry, &data))
     {
-        entry.mFlag = true;
+        entry.eFlag = true;
         bst.ReplaceNode(entry, data);
     }
     else
