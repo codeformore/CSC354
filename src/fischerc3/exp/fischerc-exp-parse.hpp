@@ -100,13 +100,12 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp);
 *** FUNCTION literal_parse ***
 *********************************************************************
 *** DESCRIPTION : Parses a literal expression ***
-*** INPUT ARGS : @param exp_str The non-literal expression string.
-                 @param st The symbol table to use in evaluation of expression ***
-*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
+*** INPUT ARGS : @param exp_str The non-literal expression string. ***
+*** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
 *** RETURN : bool ***
 ********************************************************************/
-bool literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt);
+bool literal_parse(string exp_str, LT* lt);
 
 /********************************************************************
 *** FUNCTION parse_subexpression ***

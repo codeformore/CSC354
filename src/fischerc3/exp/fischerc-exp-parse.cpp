@@ -140,7 +140,14 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
 {
     bool error_flag;
     if (exp_str[0] == '=')
-        error_flag = literal_parse(exp_str, st, evaluated_exp, lt);
+    {
+        error_flag = literal_parse(exp_str, lt);
+        evaluated_exp->immediate = false;
+        evaluated_exp->index = false;
+        evaluated_exp->indirect = false;
+        evaluated_exp->rflag = false;
+        evaluated_exp->value = 0;
+    }
     else
         error_flag = non_literal_parse(exp_str, st, evaluated_exp);
     return error_flag;
@@ -150,13 +157,12 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
 *** FUNCTION literal_parse ***
 *********************************************************************
 *** DESCRIPTION : Parses a literal expression ***
-*** INPUT ARGS : @param exp_str The non-literal expression string.
-                 @param st The symbol table to use in evaluation of expression ***
-*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
+*** INPUT ARGS : @param exp_str The non-literal expression string. ***
+*** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
 *** RETURN : bool ***
 ********************************************************************/
-bool literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
+bool literal_parse(string exp_str, LT* lt)
 {
     bool error_flag = false;
     bool hex_mode;
@@ -233,12 +239,6 @@ bool literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
     
     //Add to literal table
     lt->AppendNode(new_entry);
-
-    evaluated_exp->value = 0; //Unsure what to set for the value.
-    evaluated_exp->rflag = false;
-    evaluated_exp->immediate = false;
-    evaluated_exp->index = false;
-    evaluated_exp->indirect = false;
 
     return error_flag;
 }
