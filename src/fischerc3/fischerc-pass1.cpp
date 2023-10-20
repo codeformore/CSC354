@@ -58,7 +58,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
             start_address = stoi(line_data.expression.substr(1));
             loc_ctr = start_address;
             //Write Line
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
             //Read next line
             error.line_num++;
             if (!getline(inFile, line))
@@ -96,13 +96,10 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
                 if (line_data.operation == "equ")
                 {
                     entry.rflag = false;
-                    try
+                    if (parse_integer_operand(line_data.expression, entry.value))
                     {
-                        entry.value = stoi(line_data.expression);
-                    }
-                    catch(invalid_argument const& e)
-                    {
-                        error = set_err(error, line_data.expression + " is not a valid constant for a symbol.", line, true);
+                        error = set_err(error, line_data.expression + " is not a valid constant for a symbol.", line);
+                        entry.value = loc_ctr;
                     }
                 }
                 else
@@ -126,12 +123,16 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         //If instruction was found, update location counter. Otherwise, attempt to resolve assembly directive.
         if (instr_op.format != 0)
         {
-            //Parse literal if there is one
+            //Parse literal operand if there is one
             //Write line out
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
             //Update loc_ctr
             loc_ctr += instr_op.format;
-        } //else resolve assembly directive
+        }
+        else {
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+            error |= resolve_assembly_directive_p1(line_data.operation, line_data.expression, loc_ctr, &st);
+        }
         } //End line processing
 
         //Report error if there is one.
@@ -147,11 +148,12 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         if (!getline(inFile, line))
             end_reached = true;
         error |= parse_line_p1(line, &line_data);
+        error.line = line;
 
         if (line_data.operation == "end")
         {
             end_reached = true;
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << setfill(' ') << setw(3) << ' ' << line << endl;
+            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
         }
 
     }
@@ -159,6 +161,84 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
     return error.err_flag;
 }
 
+/********************************************************************
+*** FUNCTION resolve_assembly_directive_p1 ***
+*********************************************************************
+*** DESCRIPTION : Resolves an assembly directive in pass 1 ***
+*** INPUT ARGS : string operation - the possible assembly directive
+                 string expression - the expression associated with the operation
+                 err_t error - the error object ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : int& loc_ctr - The location counter variable
+                  ST* st - The symbol table ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t resolve_assembly_directive_p1(string operation, string expression, int& loc_ctr, ST* st)
+{
+    err_t error;
+    if (operation == "byte")
+    {
+        if (expression[0] == 'X')
+            loc_ctr += (expression.length() - 2) / 2;
+        else if (expression[0] == 'C')
+            loc_ctr += expression.length() - 3;
+        else
+            error = set_err(error, expression + " is an invalid literal operand.", "");
+    }
+
+    else if (operation == "word")
+    {
+        loc_ctr += 3;
+    }
+
+    else if (operation == "resb")
+    {
+        int num_bytes = 0;
+        if (parse_integer_operand(expression, num_bytes))
+            error = set_err(error, expression + " is not an integer operand.", "");
+        loc_ctr += num_bytes;
+    }
+
+    else if (operation == "resw")
+    {
+        int num_words = 0;
+        if (parse_integer_operand(expression, num_words))
+            error = set_err(error, expression + " is not an integer operand.");
+        loc_ctr += 3*num_words;
+    }
+
+    else if (operation == "extref")
+    {
+        int index = 0;
+        while (index < expression.length())
+        {
+            //Get next symbol
+            string next_symbol;
+            int start = index;
+            while (index < expression.length() && expression[index] != ',') index++;
+            next_symbol = expression.substr(start, index - start);
+
+            //Insert into symbol table
+            //IsValidSymbol and st.Lookup(next_symbol)
+            st_entry new_entry;
+            if (st->Lookup(next_symbol, &new_entry))
+                error = set_err(error, next_symbol + " is already defined");
+            else
+            {
+                new_entry.eFlag = true;
+                new_entry.rflag = false;
+                new_entry.symbol = next_symbol;
+                new_entry.value = 0;
+                st->Insert(new_entry);
+            }
+        }
+    }
+
+    else if (operation != "base" || operation != "extdef")
+        error = set_err(error, operation + " is not a valid assembly directive or instruction.", "");
+
+    return error;
+}
 
 /********************************************************************
 *** FUNCTION parse_line_p1 ***
@@ -252,5 +332,30 @@ err_t read_next_token(string line, int& index, bool& token_read, string& token)
         token_read = true;
     }
 
+    return error;
+}
+
+/********************************************************************
+*** FUNCTION parse_integer_operand ***
+*********************************************************************
+*** DESCRIPTION : Converts an integer operand into an integer ***
+*** INPUT ARGS : string expression - The expression to parse ***
+*** OUTPUT ARGS : int& output - The output integer ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : bool ***
+********************************************************************/
+bool parse_integer_operand(string expression, int& output)
+{
+    bool error = false;
+    if (expression[0] == '#')
+        expression = expression.substr(1);
+    try
+    {
+        output = stoi(expression);
+    }
+    catch(invalid_argument const& e)
+    {
+        error = true;
+    }
     return error;
 }

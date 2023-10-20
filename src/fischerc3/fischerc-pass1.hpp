@@ -43,6 +43,19 @@ struct line_parse_data_p1_t
 bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name);
 
 /********************************************************************
+*** FUNCTION resolve_assembly_directive_p1 ***
+*********************************************************************
+*** DESCRIPTION : Resolves an assembly directive in pass 1 ***
+*** INPUT ARGS : string operation - the possible assembly directive
+                 string expression - the expression associated with the operation ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : int& loc_ctr - The location counter variable
+                  ST* st - The symbol table ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t resolve_assembly_directive_p1(string operation, string expression, int& loc_ctr, ST* st);
+
+/********************************************************************
 *** FUNCTION parse_line_p1 ***
 *********************************************************************
 *** DESCRIPTION : Parses the given line for pass 1 information ***
@@ -65,5 +78,16 @@ Returns the index after the last character in token read ***
 *** RETURN : err_t ***
 ********************************************************************/
 err_t read_next_token(string line, int& index, bool& token_read, string& token);
+
+/********************************************************************
+*** FUNCTION parse_integer_operand ***
+*********************************************************************
+*** DESCRIPTION : Converts an integer operand into an integer ***
+*** INPUT ARGS : string expression - The expression to parse ***
+*** OUTPUT ARGS : int& output - The output integer ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : bool ***
+********************************************************************/
+bool parse_integer_operand(string expression, int& output);
 
 #endif
