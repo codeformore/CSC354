@@ -40,10 +40,13 @@ string change_extension(string file_string, string new_extension);
 int main(int argc, char* argv[])
 {
 
-    cout << TITLE << endl << setfill('=') << setw(92) << '=' << endl;
+    cout << TITLE << endl;
 
     for (int file_num = 1; file_num < argc; file_num++)
     {
+        cout << setfill('=') << setw(92) << '=' << endl;
+        cout << "File " + to_string(file_num) + ": " + argv[file_num] << endl;
+
         //Open the file
         ifstream inFile;
         inFile.open(argv[file_num]);
