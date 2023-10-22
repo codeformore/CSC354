@@ -16,6 +16,7 @@
 #define _ST_HPP
 #include "fischerc-st-entry.hpp"
 #include "fischerc-bst.hpp"
+#include "err.hpp"
 #include <string>
 using namespace std;
 
@@ -23,6 +24,20 @@ const unsigned int NUM_OF_CHAR_IN_SYMBOL = 5;
 
 class ST
 {
+private:
+    /********************************************************************
+    *** FUNCTION isValidSymbol ***
+    *********************************************************************
+    *** DESCRIPTION : Determines if the symbol parsed is valid or not,
+        and truncates symbol to significant portion. ***
+    *** INPUT ARGS : @param symbolStr The symbol to parse.
+                    @param line_num The current line number.
+                    @param fileName The path to the current file. ***
+    *** OUTPUT ARGS : @param symbol The significant part of the symbol. ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : @return err_t ***
+    ********************************************************************/
+    err_t isValidSymbol(string symbolStr, string* symbol);
 public:
     BST_st bst;
 
@@ -33,9 +48,9 @@ public:
     *** INPUT ARGS : @param key The data to insert into the table. ***
     *** OUTPUT ARGS : NA ***
     *** IN/OUT ARGS : NA ***
-    *** RETURN : NA ***
+    *** RETURN : @return err_t ***
     ********************************************************************/
-    void Insert(st_entry entry);
+    err_t Insert(st_entry entry);
 
     /********************************************************************
     *** FUNCTION Lookup ***
@@ -44,7 +59,7 @@ public:
     *** INPUT ARGS : @param symbol The symbol to look up in the table. ***
     *** OUTPUT ARGS : NA ***
     *** IN/OUT ARGS : NA ***
-    *** RETURN : @return A bool determining if symbol was found. ***
+    *** RETURN : @return bool determines if symbol is found ***
     ********************************************************************/
     bool Lookup(string symbol, st_entry* entry);
 

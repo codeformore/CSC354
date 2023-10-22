@@ -11,6 +11,7 @@
 ********************************************************************/
 #include "fischerc-pass1.hpp"
 #include "fischerc-stio.hpp"
+#include "fischerc-exp-parse.hpp"
 #include "ot.hpp"
 #include <iostream>
 #include <iomanip>
@@ -124,6 +125,10 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         if (instr_op.format != 0)
         {
             //Parse literal operand if there is one
+            if (line_data.expression[0] == '=')
+            {
+                literal_parse(line_data.expression, &lt); //Update to use err_t handling
+            }
             //Write line out
             outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
             //Update loc_ctr

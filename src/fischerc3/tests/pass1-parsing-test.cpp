@@ -7,7 +7,7 @@
 *********************************************************************
 *** DESCRIPTION : Tests the parsing functions of pass 1. ***
 ********************************************************************/
-#include "../err/err.hpp"
+#include "err.hpp"
 #include "../fischerc-pass1.hpp"
 #include <iostream>
 

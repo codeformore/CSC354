@@ -14,7 +14,10 @@ exp_OBJ_DIR=${exp_DIR}/${OBJ_DIR}
 ot_DIR=ot
 ot_OBJ_DIR=${ot_DIR}/${OBJ_DIR}
 
-INCLUDES=-I${st_DIR} -I${lt_DIR} -I${ot_DIR} -I${exp_DIR}
+err_DIR=err
+err_OBJ_DIR=${err_DIR}/${OBJ_DIR}
+
+INCLUDES=-I${st_DIR} -I${lt_DIR} -I${ot_DIR} -I${exp_DIR} -I${err_DIR}
 GPP_OPTIONS=-std=c++11 -g ${INCLUDES}
 
 TEST_EXES=${BUILD_DIR}/pass1-parsing-test.exe
@@ -34,17 +37,13 @@ test : test_st test_lt test_exp test_ot ${TEST_EXES}
 	@echo "TESTING COMPLETE"
 
 #Compile Commands
-fischerc3.exe : lt st exp ot ${OBJ_DIR}/err.o ${OBJ_DIR}/fischerc-pass1.o fischerc3.cpp
-	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/err.o ${OBJ_DIR}/fischerc-pass1.o ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* fischerc3.cpp
+fischerc3.exe : err lt st exp ot ${OBJ_DIR}/fischerc-pass1.o fischerc3.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-pass1.o ${err_OBJ_DIR}/* ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* fischerc3.cpp
 
-${BUILD_DIR}/pass1-parsing-test.exe : lt st exp ot ${OBJ_DIR}/err.o ${OBJ_DIR}/fischerc-pass1.o tests/pass1-parsing-test.cpp
-	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/err.o ${OBJ_DIR}/fischerc-pass1.o ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* tests/pass1-parsing-test.cpp
+${BUILD_DIR}/pass1-parsing-test.exe : err lt st exp ot ${OBJ_DIR}/fischerc-pass1.o tests/pass1-parsing-test.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-pass1.o ${err_OBJ_DIR}/* ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* tests/pass1-parsing-test.cpp
 
 ${OBJ_DIR}/fischerc-pass1.o: fischerc-pass1.cpp
-	${MKDIR}
-	g++ ${GPP_OPTIONS} -c -o $@ $^
-
-${OBJ_DIR}/err.o : err/err.cpp
 	${MKDIR}
 	g++ ${GPP_OPTIONS} -c -o $@ $^
 
@@ -97,3 +96,10 @@ test_exp :
 	@echo "\n\tTESTING exp\n\n"
 	${MAKE} -C ${exp_DIR} test
 	@echo "\n\tFINISH TESTING exp\n\n"
+
+#err MODULE MAKE
+.PHONY: err clean_err
+err :
+	${MAKE} -C ${err_DIR} all
+clean_err:
+	${MAKE} -C ${err_DIR} clean

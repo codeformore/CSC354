@@ -13,7 +13,7 @@
 #ifndef _PASS1_H
 #define _PASS1_H
 
-#include "err/err.hpp"
+#include "err.hpp"
 #include "fischerc-lt.hpp"
 #include "fischerc-st.hpp"
 #include <fstream>

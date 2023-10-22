@@ -10,7 +10,7 @@
 #include "fischerc-st.hpp"
 #include "fischerc-lt.hpp"
 #include "fischerc-pass1.hpp"
-#include "err/err.hpp"
+#include "err.hpp"
 
 #include <iostream>
 #include <iomanip>
