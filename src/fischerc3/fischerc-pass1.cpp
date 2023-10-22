@@ -242,7 +242,7 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
         }
     }
 
-    else if (operation != "base" || operation != "extdef")
+    else if (operation != "base" && operation != "extdef")
         error = set_err(error, operation + " is not a valid assembly directive or instruction.", "");
 
     return error;
