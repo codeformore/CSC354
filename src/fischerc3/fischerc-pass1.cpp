@@ -55,27 +55,34 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
     //If START directive found, then set loc_ctr to expression
     if (line_data.operation == "start")
     {
-        try
-        {
-            start_address = stoi(line_data.expression.substr(1));
-            loc_ctr = start_address;
-            //Write Line
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
-            //Read next line
-            error.line_num++;
-            if (!getline(inFile, line))
-            {
-                error = set_err(error, "Only the start line in the file.", line, true);
-                cerr << endl << to_string(error) << endl << endl;
-            }
-            error |= parse_line_p1(line, &line_data);
-            error.line = line;
-        }
-        catch(invalid_argument const& e)
+        //Try to parse the starting address
+        if (parse_integer_operand(line_data.expression, start_address))
         {
             error = set_err(error, line_data.expression + " is not a valid starting address.", line, true);
             cerr << endl << to_string(error) << endl << endl;
         }
+        //If there is a label, add it
+        if (line_data.has_label)
+        {
+            st_entry entry;
+            entry.symbol = line_data.label;
+            entry.rflag = true;
+            entry.value = start_address;
+            error |= st.Insert(entry);
+        }
+        //Set loc_ctr to start address
+        loc_ctr = start_address;
+        //Write Line
+        outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+        //Read and parse next line
+        error.line_num++;
+        if (!getline(inFile, line))
+        {
+            error = set_err(error, "Only the start line in the file.", line, true);
+            cerr << endl << to_string(error) << endl << endl;
+        }
+        error |= parse_line_p1(line, &line_data);
+        error.line = line;
     }
 
     bool end_reached = false;
