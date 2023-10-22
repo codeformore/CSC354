@@ -48,13 +48,13 @@ int main(int argc, char* argv[])
         ifstream inFile;
         inFile.open(argv[file_num]);
         if (!inFile.is_open())
-            cout << argv[file_num] << " was not found." << endl;
+            cerr << argv[file_num] << " was not found." << endl;
 
         //Create the output file
         ofstream outFile;
         outFile.open(change_extension(argv[file_num], ".int"));
         if (!outFile.is_open())
-            cout << argv[file_num] << " was not able to be opened." << endl;
+            cerr << change_extension(argv[file_num], ".int") << " was not able to be created." << endl;
         
         //Create symbol and literal tables
         ST st;
@@ -68,6 +68,16 @@ int main(int argc, char* argv[])
         //Close files
         outFile.close();
         inFile.close();
+
+        //Print the intermediate file for debug
+        ifstream intFile;
+        intFile.open(change_extension(argv[file_num], ".int"));
+        if (!intFile.is_open())
+            cerr << change_extension(argv[file_num], ".int") << " was not found." << endl;
+        cout << endl << "INTERMEDIATE FILE" << endl;
+        string line;
+        while (getline(intFile, line))
+            cout << line << endl;
 
         //Output Pass 1
         cout << endl << "SYMBOL TABLE" << endl;

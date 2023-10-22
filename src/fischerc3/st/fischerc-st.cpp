@@ -123,5 +123,6 @@ err_t ST::isValidSymbol(string symbolStr, string* symbol)
 ********************************************************************/
 void ST::Traverse()
 {
+    cout << "Symbol\t|RFlag\t|Value\t|EFlag" << endl;
     bst.Print(false);
 }
