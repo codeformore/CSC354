@@ -65,9 +65,16 @@ int main(int argc, char* argv[])
         if (!pass1_fail)
             cout << "Pass 1 Complete" << endl;
 
-        //Close file
+        //Close files
         outFile.close();
         inFile.close();
+
+        //Output Pass 1
+        cout << endl << "SYMBOL TABLE" << endl;
+        st.Traverse();
+        cout << endl << "LITERAL TABLE" << endl;
+        lt.DisplayList();
+        cout << endl;
     }
 
 }

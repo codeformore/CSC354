@@ -100,12 +100,13 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp);
 *** FUNCTION literal_parse ***
 *********************************************************************
 *** DESCRIPTION : Parses a literal expression ***
-*** INPUT ARGS : @param exp_str The non-literal expression string. ***
+*** INPUT ARGS : @param exp_str The non-literal expression string.
+                 @param loc_ctr The current location counter. ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
-*** RETURN : bool ***
+*** RETURN : err_t ***
 ********************************************************************/
-bool literal_parse(string exp_str, LT* lt);
+err_t literal_parse(string exp_str, LT* lt);
 
 /********************************************************************
 *** FUNCTION parse_subexpression ***

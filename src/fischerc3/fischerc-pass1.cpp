@@ -129,7 +129,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
             //Parse literal operand if there is one
             if (line_data.expression[0] == '=')
             {
-                literal_parse(line_data.expression, &lt); //Update to use err_t handling
+                error |= literal_parse(line_data.expression, &lt); //Update to use err_t handling
             }
             //Write line out
             outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;

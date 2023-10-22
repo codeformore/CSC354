@@ -79,7 +79,6 @@ void LT::AppendNode(lt_entry new_value)
         bool duplicate = false;
 
         //Find End of the List
-        new_node->value.address += 1; //Temp for assign 2
         while (current_node->next != nullptr)
         {
             //If duplicate was found.
@@ -88,7 +87,6 @@ void LT::AppendNode(lt_entry new_value)
                 duplicate = true;
                 break;
             }
-            new_node->value.address += 1; //Temp for assign 2
             current_node = current_node->next;
         }
 

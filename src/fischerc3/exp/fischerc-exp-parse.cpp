@@ -141,7 +141,9 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
     bool error_flag;
     if (exp_str[0] == '=')
     {
-        error_flag = literal_parse(exp_str, lt);
+        err_t error;
+        error = literal_parse(exp_str, lt);
+        error_flag = error.err_flag;
         evaluated_exp->immediate = false;
         evaluated_exp->index = false;
         evaluated_exp->indirect = false;
@@ -160,11 +162,11 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
 *** INPUT ARGS : @param exp_str The non-literal expression string. ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
-*** RETURN : bool ***
+*** RETURN : err_t ***
 ********************************************************************/
-bool literal_parse(string exp_str, LT* lt)
+err_t literal_parse(string exp_str, LT* lt)
 {
-    bool error_flag = false;
+    err_t error;
     bool hex_mode;
 
     lt_entry new_entry;
@@ -172,20 +174,13 @@ bool literal_parse(string exp_str, LT* lt)
     new_entry.address=0;
 
     //Check the type of literal
-    if (exp_str[1] == 'X') hex_mode = true;
-    else if (exp_str[1] == 'C') hex_mode = false;
+    if (exp_str[1] == 'x') hex_mode = true;
+    else if (exp_str[1] == 'c') hex_mode = false;
     else
-    {
-        error_flag = true;
-        cerr << exp_str[1] << " is not a valid literal type." << endl;
-    }
-
+        error = set_err(error, exp_str.substr(1, 1) + " is not a valid literal type.");
     //Check if the next character is a '
     if (exp_str[2] != '\'')
-    {
-        error_flag = true;
-        cerr << exp_str[2] << " must be a '." << endl;
-    }
+        error = set_err(error, exp_str.substr(2, 1) + " must be a '.");
     
     //Calculate number of bytes needed for the literals
     if (hex_mode) new_entry.byte_length = (exp_str.length() - 3) / 2;
@@ -208,10 +203,7 @@ bool literal_parse(string exp_str, LT* lt)
         }
     }
     if (index == exp_str.length())
-    {
-        error_flag = true;
-        cerr << "There was no closing ' for the literal " << exp_str << endl;
-    }
+        error = set_err(error, "There was no closing ' for the literal.");
 
     //Convert Literal Data
     if (hex_mode)
@@ -228,8 +220,7 @@ bool literal_parse(string exp_str, LT* lt)
         }
         catch(invalid_argument const& e)
         {
-            error_flag = true;
-            cerr << literal_data << " is invalid data. Must be hex." << endl;
+            error = set_err(error, literal_data + " is invalid data. Must be hex.");
         }
     }
     else
@@ -240,7 +231,7 @@ bool literal_parse(string exp_str, LT* lt)
     //Add to literal table
     lt->AppendNode(new_entry);
 
-    return error_flag;
+    return error;
 }
 
 /********************************************************************
