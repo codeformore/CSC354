@@ -52,7 +52,7 @@ int main(int argc, char* argv[])
 
         //Create the output file
         ofstream outFile;
-        outFile.open(change_extension(argv[file_num], ".lst"));
+        outFile.open(change_extension(argv[file_num], ".int"));
         if (!outFile.is_open())
             cout << argv[file_num] << " was not able to be opened." << endl;
         

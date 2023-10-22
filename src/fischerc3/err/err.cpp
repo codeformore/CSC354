@@ -41,7 +41,12 @@ string to_string(err_t e)
 err_t& operator|=(err_t& a, err_t b)
 {
     if (b.msg.length() != 0)
-        a.msg += "\n" + b.msg;
+    {
+        if (a.msg.length() == 0)
+            a.msg += b.msg;
+        else
+            a.msg += "\n" + b.msg;
+    }
     a.err_flag |= b.err_flag;
     a.crit_err |= b.crit_err;
     return a;

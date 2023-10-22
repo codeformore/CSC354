@@ -47,6 +47,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
     }
 
     //Parse first line if success
+    error.line = line;
     line_parse_data_p1_t line_data;
     error |= parse_line_p1(line, &line_data);
     int loc_ctr = 0;
@@ -68,6 +69,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
                 cerr << endl << to_string(error) << endl << endl;
             }
             error |= parse_line_p1(line, &line_data);
+            error.line = line;
         }
         catch(invalid_argument const& e)
         {
@@ -108,7 +110,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
                     entry.rflag = true;
                     entry.value = loc_ctr;
                 }
-                st.Insert(entry);
+                error |= st.Insert(entry);
             }
         }
 
