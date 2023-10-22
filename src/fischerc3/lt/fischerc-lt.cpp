@@ -129,6 +129,30 @@ void LT::DisplayList(string delimiter)
 }
 
 /********************************************************************
+*** FUNCTION CalculateAddresses ***
+*********************************************************************
+*** DESCRIPTION : Calculates the addresses of the literals given the
+                    program's end address ***
+*** INPUT ARGS : @param end_adr The end address ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : void ***
+********************************************************************/
+void LT::CalculateAddresses(int end_adr)
+{
+    LTNode* current_node = head;
+
+    while (current_node != nullptr)
+    {
+
+        current_node->value.address = end_adr;
+        end_adr += current_node->value.byte_length;
+        current_node = current_node->next;
+
+    }
+}
+
+/********************************************************************
 *** FUNCTION LiteralTable ***
 *********************************************************************
 *** DESCRIPTION : (Destructor) Frees the memory allocated for the list. ***

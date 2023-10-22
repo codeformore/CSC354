@@ -161,6 +161,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         {
             end_reached = true;
             outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+            lt.CalculateAddresses(loc_ctr);
         }
 
     }

@@ -77,6 +77,18 @@ public:
 	void DisplayList(string delimiter="\n");
 
     /********************************************************************
+    *** FUNCTION CalculateAddresses ***
+    *********************************************************************
+    *** DESCRIPTION : Calculates the addresses of the literals given the
+                      program's end address ***
+    *** INPUT ARGS : @param end_adr The end address ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : void ***
+    ********************************************************************/
+    void CalculateAddresses(int end_adr);
+
+    /********************************************************************
     *** FUNCTION LiteralTable ***
     *********************************************************************
     *** DESCRIPTION : (Destructor) Frees the memory allocated for the list. ***
