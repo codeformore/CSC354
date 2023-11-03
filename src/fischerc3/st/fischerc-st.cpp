@@ -103,7 +103,7 @@ err_t ST::isValidSymbol(string symbolStr, string* symbol)
     }
 
     //If string is valid, then return the significant part of the symbol.
-    if (error.err_flag)
+    if (!error.err_flag)
     {
         if (symbolStr.length() > 5) *symbol = symbolStr.substr(0,5);
         else *symbol = symbolStr;
