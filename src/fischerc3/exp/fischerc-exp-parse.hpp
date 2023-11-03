@@ -69,7 +69,7 @@ set. ***
 *** IN/OUT ARGS : @param b expression to add to ***
 *** RETURN : bool ***
 ********************************************************************/
-bool combineExpressions(const exp_eval &a, exp_eval* b, bool add);
+err_t combineExpressions(const exp_eval &a, exp_eval* b, bool add);
 
 /********************************************************************
 *** FUNCTION exp_parse ***
@@ -94,7 +94,7 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt);
 *** IN/OUT ARGS : NA ***
 *** RETURN : bool ***
 ********************************************************************/
-bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp);
+err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp);
 
 /********************************************************************
 *** FUNCTION literal_parse ***
@@ -116,6 +116,6 @@ or an absolute value. ***
 *** INPUT ARGS : @param exp_str The non-literal expression string. ***
 *** OUTPUT ARGS : @param sub_exp_eval The output of subexpression eval. ***
 *** IN/OUT ARGS : @param index the current index ***
-*** RETURN : bool ***
+*** RETURN : err_t ***
 ********************************************************************/
-bool parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index);
+err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index);

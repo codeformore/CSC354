@@ -92,11 +92,11 @@ set. ***
                  @param add true for add false for subtract ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : @param b expression to add to ***
-*** RETURN : bool ***
+*** RETURN : err_t ***
 ********************************************************************/
-bool combineExpressions(const exp_eval &a, exp_eval* b, bool add)
+err_t combineExpressions(const exp_eval &a, exp_eval* b, bool add)
 {
-    bool err_flag = false;
+    err_t error;
 
     if (add)
     {
@@ -104,10 +104,7 @@ bool combineExpressions(const exp_eval &a, exp_eval* b, bool add)
         if ((a.rflag && !b->rflag) || (!a.rflag && b->rflag)) b->rflag = true;
         else if (!a.rflag && !b->rflag) b->rflag = false;
         else
-        {
-            err_flag = true;
-            cerr << "Cannot add two relative values." << endl;
-        }
+            error = set_err(error, "Cannot add two relative values.");
     }
     else
     {
@@ -116,13 +113,10 @@ bool combineExpressions(const exp_eval &a, exp_eval* b, bool add)
         else if (!a.rflag && b->rflag) b->rflag = true;
         else if (!a.rflag && !b->rflag) b->rflag = false;
         else
-        {
-            err_flag = true;
-            cerr << "It is not possible to do absolute - relative." << endl;
-        }
+            error = set_err(error ,"It is not possible to do absolute - relative.");
     }
 
-    return err_flag;
+    return error;
 }
 
 /********************************************************************
@@ -138,12 +132,10 @@ with the information on the parsed expression. ***
 ********************************************************************/
 bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
 {
-    bool error_flag;
+    err_t error;
     if (exp_str[0] == '=')
     {
-        err_t error;
         error = literal_parse(exp_str, lt);
-        error_flag = error.err_flag;
         evaluated_exp->immediate = false;
         evaluated_exp->index = false;
         evaluated_exp->indirect = false;
@@ -151,8 +143,8 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
         evaluated_exp->value = 0;
     }
     else
-        error_flag = non_literal_parse(exp_str, st, evaluated_exp);
-    return error_flag;
+        error = non_literal_parse(exp_str, st, evaluated_exp);
+    return error.err_flag;
 }
 
 /********************************************************************
@@ -242,11 +234,11 @@ err_t literal_parse(string exp_str, LT* lt)
                  @param st The symbol table to use in evaluation of expression ***
 *** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : bool ***
+*** RETURN : err_t ***
 ********************************************************************/
-bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
+err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
 {
-    bool error_flag = false;
+    err_t error;
 
     //Initialize index bool
     evaluated_exp->index = false;
@@ -276,13 +268,10 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
     }
     //Error
     else
-    {
-        error_flag = true;
-        cerr << "Invalid first character for non-literal expression." << endl;
-    }
+        error = set_err(error, "Invalid first character for non-literal expression.");
 
     //Parse the next subexpression
-    error_flag |= parse_subexpression(exp_str, st, evaluated_exp, &index);
+    error |= parse_subexpression(exp_str, st, evaluated_exp, &index);
 
     //If the next character is a , followed by an X and we are at the end of the string. Set indexing to true.
     if (exp_str[index] == ',' && exp_str[index+1] == 'X')
@@ -296,8 +285,8 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
 
         exp_eval sub_exp = *evaluated_exp;
         index += 1; //Move forward pass the + or -
-        error_flag |= parse_subexpression(exp_str, st, &sub_exp, &index);
-        error_flag |= combineExpressions(sub_exp, evaluated_exp, add);
+        error |= parse_subexpression(exp_str, st, &sub_exp, &index);
+        error |= combineExpressions(sub_exp, evaluated_exp, add);
 
         //Check if index to set true
         if (exp_str[index] == ',' && exp_str[index+1] == 'X')
@@ -306,7 +295,7 @@ bool non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
         }
     }
     
-    return error_flag;
+    return error;
 }
 
 /********************************************************************
@@ -317,11 +306,11 @@ or an absolute value. ***
 *** INPUT ARGS : @param exp_str The non-literal expression string. ***
 *** OUTPUT ARGS : @param sub_exp_eval The output of subexpression eval. ***
 *** IN/OUT ARGS : @param index The index to update moving through the subexpression. ***
-*** RETURN : bool Error Flag ***
+*** RETURN : err_t ***
 ********************************************************************/
-bool parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index)
+err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index)
 {
-    bool error_flag = false;
+    err_t error;
     
     string sub_exp_str = "";
     bool alpha_flag = false;
@@ -354,16 +343,10 @@ bool parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* i
                 evaluated_exp->value = st_output.value;
             }
             else
-            {
-                error_flag = true;
-                cerr << sub_exp_str << " is not defined." << endl;
-            }
+                error |= set_err(error, sub_exp_str + " is not defined.");
         }
         else
-        {
-            error_flag = true;
-            cerr << sub_exp_str << " is not a valid symbol." << endl;
-        }
+            error |= set_err(error, sub_exp_str + " is not a valid symbol.");
     }
     else
     {
@@ -374,10 +357,9 @@ bool parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* i
         }
         catch(invalid_argument const& e)
         {
-            error_flag = true;
-            cerr << sub_exp_str << "is an invalid value. Must be an integer.\n";
+            error |= set_err(error, sub_exp_str + " is an invalid value. Must be an integer.");
         }
     }
 
-    return error_flag;
+    return error;
 }

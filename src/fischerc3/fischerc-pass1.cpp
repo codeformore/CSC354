@@ -105,11 +105,12 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
                 entry.symbol = line_data.label;
                 if (line_data.operation == "equ")
                 {
-                    entry.rflag = false;
-                    if (parse_integer_operand(line_data.expression, entry.value))
+                    exp_eval exp_out;
+                    error |= non_literal_parse(line_data.expression, st, &exp_out);
+                    if (!error.err_flag)
                     {
-                        error = set_err(error, line_data.expression + " is not a valid constant for a symbol.", line);
-                        entry.value = loc_ctr;
+                        entry.rflag = exp_out.rflag;
+                        entry.value = exp_out.value;
                     }
                 }
                 else
@@ -126,7 +127,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         string search = f4_type ? line_data.operation.substr(1) : line_data.operation; //If type 4, remove + for search
         opcode_t instr_op = OT::Search(search);
         if (f4_type && instr_op.format != 3) //If found, but not a type 4 instruction, throw error
-            error = set_err(error, search + " is not a valid format 4 instruction.", line);
+            error |= set_err(error, search + " is not a valid format 4 instruction.", line);
         if (f4_type)
             instr_op.format = 4;
         
@@ -198,7 +199,7 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
         else if (expression[0] == 'c')
             loc_ctr += expression.length() - 3;
         else
-            error = set_err(error, expression + " is an invalid literal operand.", "");
+            error = set_err(error, expression + " is an invalid literal operand.");
     }
 
     else if (operation == "word")
@@ -208,20 +209,21 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
 
     else if (operation == "resb")
     {
-        int num_bytes = 0;
-        if (parse_integer_operand(expression, num_bytes))
-            error = set_err(error, expression + " is not an integer operand.", "");
-        loc_ctr += num_bytes;
+        exp_eval exp_out;
+        error = non_literal_parse(expression, *st, &exp_out);
+        if (!error.err_flag)
+            loc_ctr += exp_out.value;
     }
 
     else if (operation == "resw")
     {
-        int num_words = 0;
-        if (parse_integer_operand(expression, num_words))
-            error = set_err(error, expression + " is not an integer operand.");
-        loc_ctr += 3*num_words;
+        exp_eval exp_out;
+        error = non_literal_parse(expression, *st, &exp_out);
+        if (!error.err_flag)
+            loc_ctr += 3*exp_out.value;
     }
 
+    //Not needed in pass 1, but save for pass 2
     else if (operation == "extref")
     {
         int index = 0;
@@ -250,7 +252,7 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
     }
 
     else if (operation != "base" && operation != "extdef" && operation != "equ")
-        error = set_err(error, operation + " is not a valid assembly directive or instruction.", "");
+        error = set_err(error, operation + " is not a valid assembly directive or instruction.");
 
     return error;
 }
