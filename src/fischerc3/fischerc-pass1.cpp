@@ -193,9 +193,9 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
     err_t error;
     if (operation == "byte")
     {
-        if (expression[0] == 'X')
+        if (expression[0] == 'x')
             loc_ctr += (expression.length() - 2) / 2;
-        else if (expression[0] == 'C')
+        else if (expression[0] == 'c')
             loc_ctr += expression.length() - 3;
         else
             error = set_err(error, expression + " is an invalid literal operand.", "");
