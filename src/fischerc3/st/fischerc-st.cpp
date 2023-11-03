@@ -38,10 +38,7 @@ err_t ST::Insert(st_entry entry)
         transform(entry.symbol.begin(), entry.symbol.end(), entry.symbol.begin(), [](unsigned char c){ return std::tolower(c); });
         st_entry data;
         if (bst.SearchNode(entry, &data))
-        {
-            entry.eFlag = true;
-            bst.ReplaceNode(entry, data);
-        }
+            error = set_err(error, entry.symbol + " is already defined.");
         else
             bst.InsertNode(entry);
     }
