@@ -18,9 +18,9 @@ err_DIR=err
 err_OBJ_DIR=${err_DIR}/${OBJ_DIR}
 
 INCLUDES=-I${st_DIR} -I${lt_DIR} -I${ot_DIR} -I${exp_DIR} -I${err_DIR}
-GPP_OPTIONS=-std=c++11 -g ${INCLUDES}
+GPP_OPTIONS=-std=c++11 -g -I. ${INCLUDES}
 
-TEST_EXES=${BUILD_DIR}/pass1-parsing-test.exe
+TEST_EXES=${BUILD_DIR}/pass1-parsing-test.exe ${BUILD_DIR}/mrt-test.exe
 
 #run, all, and test
 .PHONY: run
@@ -33,17 +33,35 @@ all : fischerc4.exe ${TEST_EXES}
 .PHONY: test
 test : test_st test_lt test_exp test_ot ${TEST_EXES}
 	@echo "TESTING BEGIN"
+	@echo "\n\nTesting MRT"
+	./${BUILD_DIR}/mrt-test.exe
+	@echo "\n\nTesting Pass 1"
 	./${BUILD_DIR}/pass1-parsing-test.exe
 	@echo "TESTING COMPLETE"
 
 #Compile Commands
-fischerc4.exe : err lt st exp ot ${OBJ_DIR}/fischerc-pass1.o fischerc4.cpp
+fischerc4.exe : err lt st exp ot ${OBJ_DIR}/fischerc-pass1.o ${OBJ_DIR}/fischerc-pass2.o ${OBJ_DIR}/fischerc-oft.o ${OBJ_DIR}/fischerc-mrt.o fischerc4.cpp
 	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-pass1.o ${err_OBJ_DIR}/* ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* fischerc4.cpp
 
 ${BUILD_DIR}/pass1-parsing-test.exe : err lt st exp ot ${OBJ_DIR}/fischerc-pass1.o tests/pass1-parsing-test.cpp
 	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-pass1.o ${err_OBJ_DIR}/* ${ot_OBJ_DIR}/* ${lt_OBJ_DIR}/* ${st_OBJ_DIR}/* ${exp_OBJ_DIR}/* tests/pass1-parsing-test.cpp
 
+${BUILD_DIR}/mrt-test.exe : ${OBJ_DIR}/fischerc-mrt.o tests/mrt-test.cpp
+	g++ ${GPP_OPTIONS} -o $@ ${OBJ_DIR}/fischerc-mrt.o tests/mrt-test.cpp
+
+${OBJ_DIR}/fischerc-mrt.o: fischerc-mrt.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
+
+${OBJ_DIR}/fischerc-oft.o: fischerc-oft.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
+
 ${OBJ_DIR}/fischerc-pass1.o: fischerc-pass1.cpp
+	${MKDIR}
+	g++ ${GPP_OPTIONS} -c -o $@ $^
+
+${OBJ_DIR}/fischerc-pass2.o: fischerc-pass2.cpp
 	${MKDIR}
 	g++ ${GPP_OPTIONS} -c -o $@ $^
 

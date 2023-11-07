@@ -8,7 +8,7 @@
 *** DESCRIPTION : Tests the parsing functions of pass 1. ***
 ********************************************************************/
 #include "err.hpp"
-#include "../fischerc-pass1.hpp"
+#include "fischerc-pass1.hpp"
 #include <iostream>
 
 void print_parse_line_output(string line, line_parse_data_p1_t out, err_t error);

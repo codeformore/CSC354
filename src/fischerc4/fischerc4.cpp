@@ -10,6 +10,7 @@
 #include "fischerc-st.hpp"
 #include "fischerc-lt.hpp"
 #include "fischerc-pass1.hpp"
+#include "fischerc-pass2.hpp"
 #include "err.hpp"
 
 #include <iostream>
@@ -53,7 +54,7 @@ int main(int argc, char* argv[])
         if (!inFile.is_open())
             cerr << argv[file_num] << " was not found." << endl;
 
-        //Create the output file
+        //Create the intermediate file
         ofstream outFile;
         outFile.open(change_extension(argv[file_num], ".int"));
         if (!outFile.is_open())
@@ -73,21 +74,49 @@ int main(int argc, char* argv[])
         inFile.close();
 
         //Print the intermediate file for debug
+        // cout << endl << "INTERMEDIATE FILE" << endl;
+        // string line;
+        // while (getline(intFile, line))
+        //     cout << line << endl;
+
+        // //Output Pass 1
+        // cout << endl << "SYMBOL TABLE" << endl;
+        // st.Traverse();
+        // cout << endl << "LITERAL TABLE" << endl;
+        // lt.DisplayList();
+        // cout << endl;
+
+        //Open intermediate file
         ifstream intFile;
         intFile.open(change_extension(argv[file_num], ".int"));
         if (!intFile.is_open())
             cerr << change_extension(argv[file_num], ".int") << " was not found." << endl;
-        cout << endl << "INTERMEDIATE FILE" << endl;
-        string line;
-        while (getline(intFile, line))
-            cout << line << endl;
 
-        //Output Pass 1
-        cout << endl << "SYMBOL TABLE" << endl;
-        st.Traverse();
-        cout << endl << "LITERAL TABLE" << endl;
-        lt.DisplayList();
-        cout << endl;
+        //Create the listing file
+        ofstream listingFile;
+        outFile.open(change_extension(argv[file_num], ".lst"));
+        if (!outFile.is_open())
+            cerr << change_extension(argv[file_num], ".lst") << " was not able to be created." << endl;
+        
+        //Create the object file
+        ofstream objFile;
+        outFile.open(change_extension(argv[file_num], ".obj"));
+        if (!outFile.is_open())
+            cerr << change_extension(argv[file_num], ".obj") << " was not able to be created." << endl;
+
+        //Start pass 2
+        bool pass2_fail = pass2(intFile, listingFile, objFile, st, lt, change_extension(argv[file_num], ".int"));
+        
+        //Close files
+        intFile.close();
+        listingFile.close();
+        objFile.close();
+
+        if (!pass2_fail)
+        {
+            cout << "Pass 2 Complete" << endl;
+            remove(change_extension(argv[file_num], ".int").c_str());
+        }
     }
 
 }
