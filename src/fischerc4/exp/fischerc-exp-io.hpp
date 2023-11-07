@@ -11,6 +11,8 @@ handling. ***
 * ReadExprFile - Reads a file of expressions and evaluates them
         based on the given symbol table.
 ********************************************************************/
+#ifndef _EXP_IO_H
+#define _EXP_IO_H
 
 #include "fischerc-exp-parse.hpp"
 
@@ -38,3 +40,5 @@ bool ReadExprFile(ST& st, const string FILE_NAME, LT* lt);
 *** RETURN : string ***
 ********************************************************************/
 string trim_whitespace(string s);
+
+#endif

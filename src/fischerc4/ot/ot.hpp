@@ -9,6 +9,9 @@
 *** EXPORTED FUNCTIONALITY : 
 * Search - Searches the opcode table for the given operation string
 ********************************************************************/
+#ifndef _OT_H
+#define _OT_H
+
 #include <string>
 using namespace std;
 
@@ -38,3 +41,5 @@ public:
     ********************************************************************/
     static opcode_t Search(string operation);
 };
+
+#endif

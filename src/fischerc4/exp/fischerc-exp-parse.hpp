@@ -9,6 +9,8 @@
 *** EXPORTED FUNCTIONALITY : 
 
 ********************************************************************/
+#ifndef _EXP_PARSE_H
+#define _EXP_PARSE_H
 
 #include "fischerc-lt.hpp"
 #include "fischerc-stio.hpp"
@@ -119,3 +121,5 @@ or an absolute value. ***
 *** RETURN : err_t ***
 ********************************************************************/
 err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index);
+
+#endif
