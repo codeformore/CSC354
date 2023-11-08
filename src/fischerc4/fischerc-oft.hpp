@@ -98,6 +98,18 @@ public:
     *** RETURN : err_t  ***
     ********************************************************************/
     err_t CreateModificationRecord(int loc_ctr, st_entry symbol, bool format4, bool add);
+
+    /********************************************************************
+    *** FUNCTION Finalize ***
+    *********************************************************************
+    *** DESCRIPTION : Writes the current text record, dumps the modification records
+    and writes the end record ***
+    *** INPUT ARGS : int prog_start_adr - -1 for no start address otherwise the starting location ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : void  ***
+    ********************************************************************/
+    void Finalize(int prog_start_adr);
 };
 
 #endif
