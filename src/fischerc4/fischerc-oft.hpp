@@ -20,6 +20,13 @@ handles the creation of all records for the object file. ***
 #include "fischerc-mrt.hpp"
 using namespace std;
 
+struct objCode_t
+{
+    uint8_t* objCode;
+    int length;
+};
+
+
 class OFT
 {
 private:
@@ -30,10 +37,66 @@ private:
     MRT mrt;
 
 public:
-    err_t AppendTextRecord(uint8_t objCode[], int start_adr);
+    /********************************************************************
+    *** FUNCTION AppendTextRecord ***
+    *********************************************************************
+    *** DESCRIPTION : Adds the given object code to the text record ***
+    *** INPUT ARGS : objCode_t objCode - The object code to add
+                     int start_adr - The starting address of the code ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : void  ***
+    ********************************************************************/
+    void AppendTextRecord(objCode_t objCode, int start_adr);
+
+    /********************************************************************
+    *** FUNCTION CreateReferenceRecord ***
+    *********************************************************************
+    *** DESCRIPTION : Creates a reference record in the objFile ***
+    *** INPUT ARGS : string symbols - The comma-separated list of symbols ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : err_t  ***
+    ********************************************************************/
     err_t CreateReferenceRecord(string symbols);
+
+    /********************************************************************
+    *** FUNCTION CreateDefineRecord ***
+    *********************************************************************
+    *** DESCRIPTION : Adds a define record to the objFile ***
+    *** INPUT ARGS : string symbols - The comma-separated list of symbols
+                     ST& st - the symbol table to reference ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : err_t  ***
+    ********************************************************************/
     err_t CreateDefineRecord(string symbols, ST& st);
-    err_t CreateHeaderRecord(string name, int start_adr, int prog_length);
+
+    /********************************************************************
+    *** FUNCTION CreateHeaderRecord ***
+    *********************************************************************
+    *** DESCRIPTION : Adds a header record to the objFile ***
+    *** INPUT ARGS : string name - the name of the program
+                     int start_adr - the starting address of the program
+                     int prog_length - the program length ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : void  ***
+    ********************************************************************/
+    void CreateHeaderRecord(string name, int start_adr, int prog_length);
+
+    /********************************************************************
+    *** FUNCTION CreateModificationRecord ***
+    *********************************************************************
+    *** DESCRIPTION : Adds a modification record to the MRT ***
+    *** INPUT ARGS : int loc_ctr - the current value of the location counter
+                     st_entry symbol - the symbol to use in the modification record
+                     bool format4 - is the modification record for a format4 instruction
+                     bool add - is the modification an addition (true) or subtraction (false) ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : err_t  ***
+    ********************************************************************/
     err_t CreateModificationRecord(int loc_ctr, st_entry symbol, bool format4, bool add);
 };
 
