@@ -14,6 +14,7 @@ handles the creation of all records for the object file. ***
 #include "fischerc-oft.hpp"
 #include "fischerc-parse.hpp"
 #include <iomanip>
+#include <sstream>
 
 /********************************************************************
 *** FUNCTION AppendTextRecord ***
@@ -177,4 +178,29 @@ void OFT::CreateModificationRecord(int loc_ctr, string symbol, bool format4, boo
         mrt.AddRecord(loc_ctr + 1, 5, add, symbol);
     else
         mrt.AddRecord(loc_ctr, 6, add, symbol);
+}
+
+/********************************************************************
+*** FUNCTION Finalize ***
+*********************************************************************
+*** DESCRIPTION : Writes the current text record, dumps the modification records
+and writes the end record ***
+*** INPUT ARGS : int prog_start_adr - -1 for no start address otherwise the starting location ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : void  ***
+********************************************************************/
+void OFT::Finalize(int prog_start_adr)
+{
+    //Write current text record
+    objFile << "T^" << setfill('0') << setw(6) << hex << textRecordStartAdr << "^";
+    objFile << setw(2) << textRecordLength << "^" << textRecordContent << endl;
+
+    //Dumpy modification records
+    mrt.DumpRecords(objFile);
+
+    //Write end record
+    objFile << "E";
+    if (prog_start_adr != -1)
+        objFile << "^" << setfill('0') << setw(6) << prog_start_adr;
 }
