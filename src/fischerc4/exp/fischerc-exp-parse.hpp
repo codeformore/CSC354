@@ -60,6 +60,17 @@ void stringToAsciiBytes(string s, uint8_t* out);
 string to_string(exp_eval ee);
 
 /********************************************************************
+*** FUNCTION parse_integer_operand ***
+*********************************************************************
+*** DESCRIPTION : Converts an integer operand into an integer ***
+*** INPUT ARGS : string expression - The expression to parse ***
+*** OUTPUT ARGS : int& output - The output integer ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : bool ***
+********************************************************************/
+bool parse_integer_operand(string expression, int& output);
+
+/********************************************************************
 *** FUNCTION combineExpressions ***
 *********************************************************************
 *** DESCRIPTION : Adds an expression to another expression. You should

@@ -66,28 +66,4 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
 ********************************************************************/
 err_t parse_line_p1(string line, line_parse_data_p1_t* line_data);
 
-/********************************************************************
-*** FUNCTION read_next_token ***
-*********************************************************************
-*** DESCRIPTION : Will move through whitespace, then read the token. ***
-*** INPUT ARGS : string line - The line to parse ***
-*** OUTPUT ARGS : string& token - The token read
-                  bool& token_read - Was the token found ***
-*** IN/OUT ARGS : int& index - The current index in the line.
-Returns the index after the last character in token read ***
-*** RETURN : err_t ***
-********************************************************************/
-err_t read_next_token(string line, int& index, bool& token_read, string& token);
-
-/********************************************************************
-*** FUNCTION parse_integer_operand ***
-*********************************************************************
-*** DESCRIPTION : Converts an integer operand into an integer ***
-*** INPUT ARGS : string expression - The expression to parse ***
-*** OUTPUT ARGS : int& output - The output integer ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : bool ***
-********************************************************************/
-bool parse_integer_operand(string expression, int& output);
-
 #endif

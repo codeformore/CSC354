@@ -37,3 +37,17 @@ void OFT::AppendTextRecord(string objCode, int start_adr)
     textRecordLength += objCode.length();
     textRecordContent += objCode + "^";
 }
+
+/********************************************************************
+*** FUNCTION CreateReferenceRecord ***
+*********************************************************************
+*** DESCRIPTION : Creates a reference record in the objFile ***
+*** INPUT ARGS : string symbols - The comma-separated list of symbols ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t  ***
+********************************************************************/
+err_t CreateReferenceRecord(string symbols)
+{
+    
+}
