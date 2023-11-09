@@ -12,6 +12,7 @@ handles the creation of all records for the object file. ***
 ********************************************************************/
 
 #include "fischerc-oft.hpp"
+#include "fischerc-parse.hpp"
 #include <iomanip>
 
 /********************************************************************
@@ -42,12 +43,40 @@ void OFT::AppendTextRecord(string objCode, int start_adr)
 *** FUNCTION CreateReferenceRecord ***
 *********************************************************************
 *** DESCRIPTION : Creates a reference record in the objFile ***
-*** INPUT ARGS : string symbols - The comma-separated list of symbols ***
+*** INPUT ARGS : string symbols - The comma-separated list of symbols
+                 ST& st - The symbol table to add the symbols to ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : err_t  ***
 ********************************************************************/
-err_t CreateReferenceRecord(string symbols)
+err_t CreateReferenceRecord(string symbols, ST& st)
 {
-    
+    err_t error;
+    string recordContent = "";
+    string symbolOut;
+    int numSymbols = 0;
+    int index = 0;
+    bool symbolRead;
+
+    read_next_symbol(symbols, index, symbolRead, symbolOut);
+    while (symbolRead)
+    {
+        st_entry new_symbol;
+        new_symbol.eFlag = true;
+        new_symbol.rflag = true;
+        new_symbol.symbol = symbolOut;
+        new_symbol.value = 0;
+        error |= st.Insert(new_symbol);
+        
+        if (!error.err_flag)
+        {
+            if (symbolOut.length() > 6) 
+                symbolOut = symbolOut.substr(0, 6);
+            recordContent += symbolOut + "^";
+            numSymbols++;
+        }
+        read_next_symbol(symbols, index, symbolRead, symbolOut);
+    }
+
+    return error;
 }
