@@ -140,3 +140,23 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
 
     return error;
 }
+
+/********************************************************************
+*** FUNCTION CreateModificationRecord ***
+*********************************************************************
+*** DESCRIPTION : Adds a modification record to the MRT ***
+*** INPUT ARGS : int loc_ctr - the current value of the location counter
+                    string symbol - the symbol to use in the modification record
+                    bool format4 - is the modification record for a format4 instruction
+                    bool add - is the modification an addition (true) or subtraction (false) ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t  ***
+********************************************************************/
+err_t OFT::CreateModificationRecord(int loc_ctr, string symbol, bool format4, bool add)
+{
+    if (format4)
+        mrt.AddRecord(loc_ctr + 1, 5, add, symbol);
+    else
+        mrt.AddRecord(loc_ctr, 6, add, symbol);
+}
