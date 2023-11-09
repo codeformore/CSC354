@@ -36,7 +36,10 @@ void OFT::AppendTextRecord(string objCode, int start_adr)
         textRecordContent = "";
     }
     textRecordLength += objCode.length();
-    textRecordContent += objCode + "^";
+    
+    stringstream new_content;
+    new_content << setfill(' ') << setw(6) << left << objCode;
+    textRecordContent += new_content.str() + "^";
 }
 
 /********************************************************************
@@ -49,7 +52,7 @@ void OFT::AppendTextRecord(string objCode, int start_adr)
 *** IN/OUT ARGS : NA ***
 *** RETURN : err_t  ***
 ********************************************************************/
-err_t CreateReferenceRecord(string symbols, ST& st)
+err_t OFT::CreateReferenceRecord(string symbols, ST& st)
 {
     err_t error;
     string recordContent = "";
@@ -61,6 +64,7 @@ err_t CreateReferenceRecord(string symbols, ST& st)
     read_next_symbol(symbols, index, symbolRead, symbolOut);
     while (symbolRead)
     {
+        //Add symbol to st
         st_entry new_symbol;
         new_symbol.eFlag = true;
         new_symbol.rflag = true;
@@ -68,15 +72,71 @@ err_t CreateReferenceRecord(string symbols, ST& st)
         new_symbol.value = 0;
         error |= st.Insert(new_symbol);
         
+        //If successfully added, then add symbol to R record
         if (!error.err_flag)
         {
             if (symbolOut.length() > 6) 
                 symbolOut = symbolOut.substr(0, 6);
-            recordContent += symbolOut + "^";
+            stringstream new_content;
+            new_content << setfill(' ') << setw(6) << left << symbolOut;
+            recordContent += new_content.str() + "^";
             numSymbols++;
         }
         read_next_symbol(symbols, index, symbolRead, symbolOut);
     }
+
+    //Print the R record if a symbol was added
+    if (numSymbols != 0)
+        objFile << "R^" << recordContent << endl;
+    else
+        error |= set_err(error, "There are no symbols in the extref.");
+
+    return error;
+}
+
+/********************************************************************
+*** FUNCTION CreateDefineRecord ***
+*********************************************************************
+*** DESCRIPTION : Adds a define record to the objFile ***
+*** INPUT ARGS : string symbols - The comma-separated list of symbols
+                    ST& st - the symbol table to reference ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t  ***
+********************************************************************/
+err_t OFT::CreateDefineRecord(string symbols, ST& st)
+{
+    err_t error;
+    string recordContent = "";
+    string symbolOut;
+    int numSymbols = 0;
+    int index = 0;
+    bool symbolRead;
+
+    read_next_symbol(symbols, index, symbolRead, symbolOut);
+    while (symbolRead)
+    {
+        //Lookup parsed symbol
+        st_entry out_symbol;
+        bool found = st.Lookup(symbolOut, &out_symbol);
+        
+        //If found, add the content to record. Otherwise, set undefined error
+        if (found)
+        {
+            stringstream new_content;
+            new_content << setfill(' ') << setw(6) << left << out_symbol.symbol << "^";
+            new_content << setfill('0') << setw(6) << out_symbol.value << "^";
+        }
+        else
+            error |= set_err(error, symbolOut + "is undefined.");
+        read_next_symbol(symbols, index, symbolRead, symbolOut);
+    }
+
+    //Print the D record if a symbol was added
+    if (numSymbols != 0)
+        objFile << "D^" << recordContent << endl;
+    else
+        error |= set_err(error, "There are no symbols in the extdef.");
 
     return error;
 }

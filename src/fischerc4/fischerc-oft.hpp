@@ -51,7 +51,7 @@ public:
     *** IN/OUT ARGS : NA ***
     *** RETURN : err_t  ***
     ********************************************************************/
-    err_t CreateReferenceRecord(string symbols);
+    err_t CreateReferenceRecord(string symbols, ST& st);
 
     /********************************************************************
     *** FUNCTION CreateDefineRecord ***
