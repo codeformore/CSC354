@@ -36,7 +36,7 @@ void MRT::AddRecord(int start_adr, int length_half_bytes, bool add, string symbo
 
     stringstream new_record;
     new_record << "M^" << setfill('0') << setw(6) << hex << start_adr << "^" << setw(2) << length_half_bytes << "^";
-    new_record << (add ? "+" : "-") << setfill(' ') << setw(6) << (symbol.length() > 6 ? symbol.substr(0,6) : symbol);
+    new_record << (add ? "+" : "-") << setfill(' ') << setw(6) << left << (symbol.length() > 6 ? symbol.substr(0,6) : symbol);
     new_node->record = new_record.str();
 
     //Create Search Pointer
