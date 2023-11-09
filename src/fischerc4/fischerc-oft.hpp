@@ -90,7 +90,7 @@ public:
     *** IN/OUT ARGS : NA ***
     *** RETURN : err_t  ***
     ********************************************************************/
-    err_t CreateModificationRecord(int loc_ctr, string symbol, bool format4, bool add);
+    void CreateModificationRecord(int loc_ctr, string symbol, bool format4, bool add);
 
     /********************************************************************
     *** FUNCTION Finalize ***

@@ -142,6 +142,24 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
 }
 
 /********************************************************************
+*** FUNCTION CreateHeaderRecord ***
+*********************************************************************
+*** DESCRIPTION : Adds a header record to the objFile ***
+*** INPUT ARGS : string name - the name of the program
+                    int start_adr - the starting address of the program
+                    int prog_length - the program length ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : void  ***
+********************************************************************/
+void OFT::CreateHeaderRecord(string name, int start_adr, int prog_length)
+{
+    objFile << "H^" << setfill(' ') << setw(6) << left << name << "^";
+    objFile << setfill('0') << setw(6) << start_adr << "^";
+    objFile << setw(6) << prog_length << endl;
+}
+
+/********************************************************************
 *** FUNCTION CreateModificationRecord ***
 *********************************************************************
 *** DESCRIPTION : Adds a modification record to the MRT ***
@@ -151,9 +169,9 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
                     bool add - is the modification an addition (true) or subtraction (false) ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : err_t  ***
+*** RETURN : void  ***
 ********************************************************************/
-err_t OFT::CreateModificationRecord(int loc_ctr, string symbol, bool format4, bool add)
+void OFT::CreateModificationRecord(int loc_ctr, string symbol, bool format4, bool add)
 {
     if (format4)
         mrt.AddRecord(loc_ctr + 1, 5, add, symbol);
