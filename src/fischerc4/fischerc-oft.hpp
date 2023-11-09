@@ -20,13 +20,6 @@ handles the creation of all records for the object file. ***
 #include "fischerc-mrt.hpp"
 using namespace std;
 
-struct objCode_t
-{
-    uint8_t* objCode;
-    int length;
-};
-
-
 class OFT
 {
 private:
@@ -41,13 +34,13 @@ public:
     *** FUNCTION AppendTextRecord ***
     *********************************************************************
     *** DESCRIPTION : Adds the given object code to the text record ***
-    *** INPUT ARGS : objCode_t objCode - The object code to add
+    *** INPUT ARGS : string objCode - The object code to add
                      int start_adr - The starting address of the code ***
     *** OUTPUT ARGS : NA ***
     *** IN/OUT ARGS : NA ***
     *** RETURN : void  ***
     ********************************************************************/
-    void AppendTextRecord(objCode_t objCode, int start_adr);
+    void AppendTextRecord(string objCode, int start_adr);
 
     /********************************************************************
     *** FUNCTION CreateReferenceRecord ***
