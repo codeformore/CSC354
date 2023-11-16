@@ -24,12 +24,23 @@ class OFT
 {
 private:
     ofstream objFile;
-    int textRecordLength;
-    string textRecordContent;
-    int textRecordStartAdr;
+    int textRecordLength = 0;
+    string textRecordContent = "";
+    int textRecordStartAdr = 0;
     MRT mrt;
 
 public:
+    /********************************************************************
+    *** FUNCTION OFT ***
+    *********************************************************************
+    *** DESCRIPTION : Constructor for the OFT ***
+    *** INPUT ARGS : string objFileName - The name of the object file output ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : OFT ***
+    ********************************************************************/
+    OFT(string objFileName);
+
     /********************************************************************
     *** FUNCTION AppendTextRecord ***
     *********************************************************************

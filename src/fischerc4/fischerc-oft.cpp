@@ -15,6 +15,21 @@ handles the creation of all records for the object file. ***
 #include "fischerc-parse.hpp"
 #include <iomanip>
 #include <sstream>
+#include <iostream> //DEBUG
+
+/********************************************************************
+*** FUNCTION OFT ***
+*********************************************************************
+*** DESCRIPTION : Constructor for the OFT ***
+*** INPUT ARGS : string objFileName - The name of the object file output ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : OFT ***
+********************************************************************/
+OFT::OFT(string objFileName)
+{
+    objFile.open(objFileName);
+}
 
 /********************************************************************
 *** FUNCTION AppendTextRecord ***
@@ -30,17 +45,14 @@ void OFT::AppendTextRecord(string objCode, int start_adr)
 {
     if (textRecordStartAdr + textRecordLength != start_adr || textRecordLength + objCode.length() > 60) //Max Length of text record
     {
-        objFile << "T^" << setfill('0') << setw(6) << hex << textRecordStartAdr << "^";
+        objFile << "T^" << right << setfill('0') << setw(6) << hex << textRecordStartAdr << "^";
         objFile << setw(2) << textRecordLength << "^" << textRecordContent << endl;
         textRecordStartAdr = start_adr;
         textRecordLength = 0;
         textRecordContent = "";
     }
-    textRecordLength += objCode.length();
-    
-    stringstream new_content;
-    new_content << setfill(' ') << setw(6) << left << objCode;
-    textRecordContent += new_content.str() + "^";
+    textRecordLength += objCode.length() / 2;
+    textRecordContent += objCode + "^";
 }
 
 /********************************************************************
@@ -126,7 +138,9 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
         {
             stringstream new_content;
             new_content << setfill(' ') << setw(6) << left << out_symbol.symbol << "^";
-            new_content << setfill('0') << setw(6) << out_symbol.value << "^";
+            new_content << setfill('0') << setw(6) << right << out_symbol.value << "^";
+            recordContent += new_content.str();
+            numSymbols++;
         }
         else
             error |= set_err(error, symbolOut + "is undefined.");
@@ -156,7 +170,7 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
 void OFT::CreateHeaderRecord(string name, int start_adr, int prog_length)
 {
     objFile << "H^" << setfill(' ') << setw(6) << left << name << "^";
-    objFile << setfill('0') << setw(6) << start_adr << "^";
+    objFile << right << setfill('0') << setw(6) << start_adr << "^";
     objFile << setw(6) << prog_length << endl;
 }
 
@@ -193,7 +207,7 @@ and writes the end record ***
 void OFT::Finalize(int prog_start_adr)
 {
     //Write current text record
-    objFile << "T^" << setfill('0') << setw(6) << hex << textRecordStartAdr << "^";
+    objFile << "T^" << right << setfill('0') << setw(6) << hex << textRecordStartAdr << "^";
     objFile << setw(2) << textRecordLength << "^" << textRecordContent << endl;
 
     //Dumpy modification records
@@ -203,4 +217,5 @@ void OFT::Finalize(int prog_start_adr)
     objFile << "E";
     if (prog_start_adr != -1)
         objFile << "^" << setfill('0') << setw(6) << prog_start_adr;
+    objFile.close();
 }
