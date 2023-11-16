@@ -97,20 +97,13 @@ int main(int argc, char* argv[])
         outFile.open(change_extension(argv[file_num], ".lst"));
         if (!outFile.is_open())
             cerr << change_extension(argv[file_num], ".lst") << " was not able to be created." << endl;
-        
-        //Create the object file
-        ofstream objFile;
-        outFile.open(change_extension(argv[file_num], ".obj"));
-        if (!outFile.is_open())
-            cerr << change_extension(argv[file_num], ".obj") << " was not able to be created." << endl;
 
         //Start pass 2
-        bool pass2_fail = pass2(intFile, listingFile, objFile, st, lt, change_extension(argv[file_num], ".int"));
+        bool pass2_fail = pass2(intFile, listingFile, change_extension(argv[file_num], ".obj"), st, lt, change_extension(argv[file_num], ".int"));
         
         //Close files
         intFile.close();
         listingFile.close();
-        objFile.close();
 
         if (!pass2_fail)
         {
