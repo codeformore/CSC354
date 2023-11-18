@@ -105,7 +105,8 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
                 if (line_data.operation == "equ")
                 {
                     exp_eval exp_out;
-                    error |= non_literal_parse(line_data.expression, st, &exp_out);
+                    extrn_exp extrn_symbol;
+                    error |= non_literal_parse(line_data.expression, st, &exp_out, &extrn_symbol);
                     if (!error.err_flag)
                     {
                         entry.rflag = exp_out.rflag;
@@ -209,7 +210,8 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
     else if (operation == "resb")
     {
         exp_eval exp_out;
-        error = non_literal_parse(expression, *st, &exp_out);
+        extrn_exp extrn_symbols;
+        error = non_literal_parse(expression, *st, &exp_out, &extrn_symbols);
         if (!error.err_flag)
             loc_ctr += exp_out.value;
     }
@@ -217,7 +219,8 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
     else if (operation == "resw")
     {
         exp_eval exp_out;
-        error = non_literal_parse(expression, *st, &exp_out);
+        extrn_exp extrn_symbols;
+        error = non_literal_parse(expression, *st, &exp_out, &extrn_symbols);
         if (!error.err_flag)
             loc_ctr += 3*exp_out.value;
     }

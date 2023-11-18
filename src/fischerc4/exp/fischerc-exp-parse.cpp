@@ -170,7 +170,10 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
         evaluated_exp->value = 0;
     }
     else
-        error = non_literal_parse(exp_str, st, evaluated_exp);
+    {
+        extrn_exp extrnal_symbol;
+        error = non_literal_parse(exp_str, st, evaluated_exp, &extrnal_symbol);
+    }
     return error.err_flag;
 }
 
@@ -240,11 +243,12 @@ err_t literal_parse(string exp_str, LT* lt)
 *** DESCRIPTION : Parses a non-literal expression ***
 *** INPUT ARGS : @param exp_str The non-literal expression string.
                  @param st The symbol table to use in evaluation of expression ***
-*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
+*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse
+                  @param extrn_symbols The external symbols that were parsed ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : err_t ***
+*** RETURN : bool ***
 ********************************************************************/
-err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
+err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, extrn_exp* extrn_symbols)
 {
     err_t error;
 
@@ -276,7 +280,7 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
         error = set_err(error, "Invalid first character for non-literal expression.");
 
     //Parse the next subexpression
-    error |= parse_subexpression(exp_str, st, evaluated_exp, &index);
+    error |= parse_subexpression(exp_str, st, evaluated_exp, &index, extrn_symbols);
 
     //If the next character is a , followed by an X and we are at the end of the string. Set indexing to true.
     if (exp_str[index] == ',' && exp_str[index+1] == 'X')
@@ -290,7 +294,7 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
 
         exp_eval sub_exp = *evaluated_exp;
         index += 1; //Move forward pass the + or -
-        error |= parse_subexpression(exp_str, st, &sub_exp, &index);
+        error |= parse_subexpression(exp_str, st, &sub_exp, &index, extrn_symbols);
         error |= combineExpressions(sub_exp, evaluated_exp, add);
 
         //Check if index to set true
@@ -310,10 +314,11 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
 or an absolute value. ***
 *** INPUT ARGS : @param exp_str The non-literal expression string. ***
 *** OUTPUT ARGS : @param sub_exp_eval The output of subexpression eval. ***
-*** IN/OUT ARGS : @param index The index to update moving through the subexpression. ***
+*** IN/OUT ARGS : @param index the current index
+                  @param extrn_symbols The external symbols that were parsed ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index)
+err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index, extrn_exp* extrn_symbols)
 {
     err_t error;
     
@@ -346,6 +351,17 @@ err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* 
             {
                 evaluated_exp->rflag = st_output.rflag;
                 evaluated_exp->value = st_output.value;
+                //If the symbol was extrn, then add to extrn_symbols.
+                if (st_output.eFlag && extrn_symbols->extrn1)
+                {
+                    extrn_symbols->extrnSymbol2 = st_output;
+                    extrn_symbols->extrn2 = true;
+                }
+                else if (st_output.eFlag)
+                {
+                    extrn_symbols->extrnSymbol1 = st_output;
+                    extrn_symbols->extrn1 = true;
+                }
             }
             else
                 error |= set_err(error, sub_exp_str + " is not defined.");

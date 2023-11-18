@@ -32,6 +32,14 @@ struct exp_eval
     bool extrn;
 };
 
+struct extrn_exp
+{
+    bool extrn1;
+    st_entry extrnSymbol1;
+    bool extrn2;
+    st_entry extrnSymbol2;
+};
+
 /********************************************************************
 *** FUNCTION hexctouint8 ***
 *********************************************************************
@@ -110,11 +118,12 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt);
 *** DESCRIPTION : Parses a non-literal expression ***
 *** INPUT ARGS : @param exp_str The non-literal expression string.
                  @param st The symbol table to use in evaluation of expression ***
-*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
+*** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse
+                  @param extrn_symbols The external symbols that were parsed ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : bool ***
 ********************************************************************/
-err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp);
+err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, extrn_exp* extrn_symbols);
 
 /********************************************************************
 *** FUNCTION literal_parse ***
@@ -135,10 +144,11 @@ err_t literal_parse(string exp_str, LT* lt);
 or an absolute value. ***
 *** INPUT ARGS : @param exp_str The non-literal expression string. ***
 *** OUTPUT ARGS : @param sub_exp_eval The output of subexpression eval. ***
-*** IN/OUT ARGS : @param index the current index ***
+*** IN/OUT ARGS : @param index the current index
+                  @param extrn_symbols The external symbols that were parsed ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index);
+err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index, extrn_exp* extrn_symbols);
 
 /********************************************************************
 *** FUNCTION format2_parse ***
