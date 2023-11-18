@@ -22,14 +22,10 @@ using namespace std;
 struct lt_entry
 {
     string literal_name;
-    uint8_t* value;
+    string value;
     int byte_length;
     int address;
 };
-
-//Used for converting bytes to hex
-constexpr char hexmap[] = {'0', '1', '2', '3', '4', '5', '6', '7',
-                           '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
 /********************************************************************
 *** FUNCTION to_string ***
@@ -41,29 +37,5 @@ constexpr char hexmap[] = {'0', '1', '2', '3', '4', '5', '6', '7',
 *** RETURN : @return A string representing the lt_entry ***
 ********************************************************************/
 string to_string(lt_entry entry);
-
-/********************************************************************
-*** FUNCTION operator== ***
-*********************************************************************
-*** DESCRIPTION : Overloads the operator == for lt_entry structs. ***
-*** INPUT ARGS : @param left The left side of the ==
-                 @param right The right side of the == ***
-*** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : @return true if left == right and false if left != right. ***
-********************************************************************/
-bool operator==(lt_entry const& left, lt_entry const& right);
-
-/********************************************************************
-*** FUNCTION operator!= ***
-*********************************************************************
-*** DESCRIPTION : Overloads the operator != for lt_entry structs. ***
-*** INPUT ARGS : @param left The left side of the !=
-                 @param right The right side of the != ***
-*** OUTPUT ARGS : NA ***
-*** IN/OUT ARGS : NA ***
-*** RETURN : @return true if left != right and false if left == right. ***
-********************************************************************/
-bool operator!=(lt_entry const& left, lt_entry const& right);
 
 #endif
