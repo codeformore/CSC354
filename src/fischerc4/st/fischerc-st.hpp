@@ -24,9 +24,11 @@ const unsigned int NUM_OF_CHAR_IN_SYMBOL = 5;
 
 class ST
 {
-private:
+public:
+    BST_st bst;
+
     /********************************************************************
-    *** FUNCTION isValidSymbol ***
+    *** FUNCTION IsValidSymbol ***
     *********************************************************************
     *** DESCRIPTION : Determines if the symbol parsed is valid or not,
         and truncates symbol to significant portion. ***
@@ -37,9 +39,7 @@ private:
     *** IN/OUT ARGS : NA ***
     *** RETURN : @return err_t ***
     ********************************************************************/
-    err_t isValidSymbol(string symbolStr, string* symbol);
-public:
-    BST_st bst;
+    err_t IsValidSymbol(string symbolStr, string* symbol);
 
     /********************************************************************
     *** FUNCTION Insert ***

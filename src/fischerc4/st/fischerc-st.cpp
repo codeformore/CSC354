@@ -32,7 +32,7 @@ using namespace std;
 ********************************************************************/
 err_t ST::Insert(st_entry entry)
 {
-    err_t error = isValidSymbol(entry.symbol, &entry.symbol);
+    err_t error = IsValidSymbol(entry.symbol, &entry.symbol);
     if (!error.err_flag)
     {
         transform(entry.symbol.begin(), entry.symbol.end(), entry.symbol.begin(), [](unsigned char c){ return std::tolower(c); });
@@ -63,7 +63,7 @@ bool ST::Lookup(string symbol, st_entry* entry)
 }
 
 /********************************************************************
-*** FUNCTION isValidSymbol ***
+*** FUNCTION IsValidSymbol ***
 *********************************************************************
 *** DESCRIPTION : Determines if the symbol parsed is valid or not,
     and truncates symbol to significant portion. ***
@@ -74,7 +74,7 @@ bool ST::Lookup(string symbol, st_entry* entry)
 *** IN/OUT ARGS : NA ***
 *** RETURN : @return err_t ***
 ********************************************************************/
-err_t ST::isValidSymbol(string symbolStr, string* symbol)
+err_t ST::IsValidSymbol(string symbolStr, string* symbol)
 {
     bool valid = true;
     err_t error;
