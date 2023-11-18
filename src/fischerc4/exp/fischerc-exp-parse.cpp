@@ -15,6 +15,8 @@
 #include <string>
 #include <cctype>
 #include <stdexcept>
+#include <sstream>
+#include <iomanip>
 
 /********************************************************************
 *** FUNCTION hexctouint8 ***
@@ -43,19 +45,20 @@ uint8_t hexctouint8(char c)
 /********************************************************************
 *** FUNCTION stringToAsciiBytes ***
 *********************************************************************
-*** DESCRIPTION : Turns a string into ascii code array of uint8_t. ***
+*** DESCRIPTION : Turns a string into ascii code string. ***
 *** INPUT ARGS : @param s The string to convert ***
-*** OUTPUT ARGS : @param out The place to store the uint8_t ***
+*** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : void ***
+*** RETURN : string ***
 ********************************************************************/
-void stringToAsciiBytes(string s, uint8_t* out)
+string stringToAsciiBytes(string s)
 {
+    stringstream out;
+    out << hex << setfill('0');
     int ret_val = 0;
     for (int i = 0; i < s.length(); i++)
-    {
-        out[i] = uint8_t(s[i]);
-    }
+        out << setw(2) << static_cast<int>(s[i]);
+    return out.str();
 }
 
 /********************************************************************
@@ -76,9 +79,9 @@ string to_string(exp_eval ee)
     ret_val += "\t\t";
     ret_val += to_string(ee.index);
     ret_val += "\t";
-    ret_val += to_string(ee.indirect);
+    ret_val += to_string(ee.adrMode / 2);
     ret_val += "\t\t";
-    ret_val += to_string(ee.immediate);
+    ret_val += to_string(ee.adrMode % 2);
     return ret_val;
 }
 
@@ -160,10 +163,9 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
     err_t error;
     if (exp_str[0] == '=')
     {
-        error = literal_parse(exp_str, lt);
-        evaluated_exp->immediate = false;
+        error = literal_parse(exp_str.substr(1), lt);
+        evaluated_exp->adrMode = AddressMode::error;
         evaluated_exp->index = false;
-        evaluated_exp->indirect = false;
         evaluated_exp->rflag = false;
         evaluated_exp->value = 0;
     }
@@ -191,23 +193,17 @@ err_t literal_parse(string exp_str, LT* lt)
     new_entry.address=0;
 
     //Check the type of literal
-    if (exp_str[1] == 'x') hex_mode = true;
-    else if (exp_str[1] == 'c') hex_mode = false;
+    if (exp_str[0] == 'x' || exp_str[0] == 'X') hex_mode = true;
+    else if (exp_str[0] == 'c' || exp_str[0] == 'C') hex_mode = false;
     else
-        error = set_err(error, exp_str.substr(1, 1) + " is not a valid literal type.");
+        error = set_err(error, exp_str.substr(0, 1) + " is not a valid literal type.");
     //Check if the next character is a '
-    if (exp_str[2] != '\'')
-        error = set_err(error, exp_str.substr(2, 1) + " must be a '.");
-    
-    //Calculate number of bytes needed for the literals
-    if (hex_mode) new_entry.byte_length = (exp_str.length() - 3) / 2;
-    else new_entry.byte_length = exp_str.length() - 4;
-
-    new_entry.value = new uint8_t[new_entry.byte_length];
+    if (exp_str[1] != '\'')
+        error = set_err(error, exp_str.substr(1, 1) + " must be a '.");
 
     bool parsing = true;
-    int index = 3;
-    string literal_data = "";
+    int index = 2;
+    new_entry.value = "";
     
     //Get Literal Data
     while (index < exp_str.length() && parsing)
@@ -215,7 +211,7 @@ err_t literal_parse(string exp_str, LT* lt)
         if (exp_str[index] == '\'') parsing = false;
         else
         {
-            literal_data.push_back(exp_str[index]);
+            new_entry.value.push_back(exp_str[index]);
             index += 1;
         }
     }
@@ -225,26 +221,13 @@ err_t literal_parse(string exp_str, LT* lt)
     //Convert Literal Data
     if (hex_mode)
     {
-        try
-        {
-            if (literal_data.length() % 2 == 1) 
-                literal_data.insert(0, 1, '0');
-            for (int i = 0; i < literal_data.length()/2 ; i++)
-            {
-                new_entry.value[i] = hexctouint8(literal_data[2*i+1]);
-                new_entry.value[i] += hexctouint8(literal_data[2*i]) * 16;
-            }
-        }
-        catch(invalid_argument const& e)
-        {
-            error = set_err(error, literal_data + " is invalid data. Must be hex.");
-        }
+        if (new_entry.value.length() % 2 == 1) 
+            new_entry.value.insert(0, "0");
     }
     else
-    {
-        stringToAsciiBytes(literal_data, new_entry.value);
-    }
+        new_entry.value = stringToAsciiBytes(new_entry.value);
     
+    new_entry.byte_length = new_entry.value.length() / 2;
     //Add to literal table
     lt->AppendNode(new_entry);
 
@@ -274,22 +257,19 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp)
     //Indirect
     if (first_char == '@')
     {
-        evaluated_exp->indirect = true;
-        evaluated_exp->immediate = false;
+        evaluated_exp->adrMode = AddressMode::indirect;
         index = 1;
     }
     //Immediate
     else if (first_char == '#')
     {
-        evaluated_exp->indirect = false;
-        evaluated_exp->immediate = true;
+        evaluated_exp->adrMode = AddressMode::immediate;
         index = 1;
     }
     //Simple
     else if (isalpha(first_char) || isdigit(first_char))
     {
-        evaluated_exp->indirect = false;
-        evaluated_exp->immediate = false;
+        evaluated_exp->adrMode = AddressMode::simple;
     }
     //Error
     else
@@ -385,6 +365,38 @@ err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* 
             error |= set_err(error, sub_exp_str + " is an invalid value. Must be an integer.");
         }
     }
+
+    return error;
+}
+
+/********************************************************************
+*** FUNCTION format2_parse ***
+*********************************************************************
+*** DESCRIPTION : Parses a format 2 operand ***
+*** INPUT ARGS : string exp_str - The expression to parse
+                 ST& rst - The register symbol table ***
+*** OUTPUT ARGS : exp_eval* evaluated_exp - The evaluated expression data ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t format2_parse(string exp_str, ST& rst, exp_eval* evaluated_exp)
+{
+    err_t error;
+    int comma_location = exp_str.find(',');
+
+    string leftExp = exp_str.substr(0,comma_location);
+    string rightExp = exp_str.substr(comma_location+1);
+
+    st_entry out;
+    if (!rst.Lookup(leftExp, &out))
+        error = set_err(error, leftExp + " is not a register.");
+    else
+        evaluated_exp->value = (out.value << 4);
+    
+    if (!rst.Lookup(rightExp, &out))
+        error = set_err(error, rightExp + " is not a register.");
+    else
+        evaluated_exp->value += out.value;
 
     return error;
 }

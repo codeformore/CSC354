@@ -16,13 +16,20 @@
 #include "fischerc-stio.hpp"
 #include <cstdint>
 
+enum AddressMode {
+    error=0,
+    immediate,
+    indirect,
+    simple
+};
+
 struct exp_eval
 {
     int value;
     bool rflag;
     bool index;
-    bool immediate;
-    bool indirect;
+    AddressMode adrMode;
+    bool extrn;
 };
 
 /********************************************************************
@@ -40,13 +47,13 @@ uint8_t hexctouint8(char c);
 /********************************************************************
 *** FUNCTION stringToAsciiBytes ***
 *********************************************************************
-*** DESCRIPTION : Turns a string into ascii code array of bytes. ***
+*** DESCRIPTION : Turns a string into ascii code string. ***
 *** INPUT ARGS : @param s The string to convert ***
-*** OUTPUT ARGS : @param out The place to store the bytes ***
+*** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : void ***
+*** RETURN : string ***
 ********************************************************************/
-void stringToAsciiBytes(string s, uint8_t* out);
+string stringToAsciiBytes(string s);
 
 /********************************************************************
 *** FUNCTION to_string ***
@@ -132,5 +139,17 @@ or an absolute value. ***
 *** RETURN : err_t ***
 ********************************************************************/
 err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* index);
+
+/********************************************************************
+*** FUNCTION format2_parse ***
+*********************************************************************
+*** DESCRIPTION : Parses a format 2 operand ***
+*** INPUT ARGS : string exp_str - The expression to parse
+                 ST& rst - The register symbol table ***
+*** OUTPUT ARGS : exp_eval* evaluated_exp - The evaluated expression data ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t format2_parse(string exp_str, ST& rst, exp_eval* evaluated_exp);
 
 #endif
