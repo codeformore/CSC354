@@ -34,6 +34,7 @@ int main()
     next_in.symbol = "PC"; next_in.value = 8; rst.Insert(next_in); //PC = 8
     next_in.symbol = "SW"; next_in.value = 9; rst.Insert(next_in); //SW = 9
 
+    //Test format 2 expressions
     cout << "PARSING FORMAT 2 EXPRESSIONS" << endl << endl;
     exp_eval out;
     err_t error = format2_parse("A,X", rst, &out);
@@ -50,6 +51,8 @@ int main()
     ST st;
     bool symbol_error = ReadSymbolFile(&st, SYMBOLS_FILE_PATH);
     if (symbol_error) cout << "Error Parsing " << SYMBOLS_FILE_PATH << ". See above for more information." << endl << endl;
+    st_entry extrnEntry;
+    extrnEntry.eFlag = true; extrnEntry.rflag = false; extrnEntry.symbol = "out"; extrnEntry.value = 0; st.Insert(extrnEntry);
 
     //Evaluate Expression
     cout << "READING EXPRESSIONS FILE" << endl << endl;

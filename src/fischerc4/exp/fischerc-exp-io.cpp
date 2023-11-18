@@ -59,16 +59,20 @@ bool ReadExprFile(ST& st, const string FILE_NAME, LT* lt)
 
         //Parse and evaluate expression
         exp_eval output;
-        bool err_in_parse = exp_parse(line, st, &output, lt);
-        err_flag |= err_in_parse;
+        extrn_exp extrn_symbol;
+        err_t error = exp_parse(line, st, &output, lt, &extrn_symbol);
+        err_flag |= error.err_flag;
 
-        if (err_in_parse)
-            cerr << FILE_NAME << ":" << line_num << " ERROR ^^^^^^^^^" << endl;
+        if (error.err_flag)
+            cerr << to_string(error) << endl;
         else
         {
             if (line.length() > 16) line.resize(16);
             cout << left << setw(16) << line;
-            cout << to_string(output) << endl;
+            cout << to_string(output);
+            if (extrn_symbol.extrn1)
+                cout << "   EXTRN";
+            cout << endl;
         }
     }
 

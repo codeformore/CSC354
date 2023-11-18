@@ -34,9 +34,9 @@ struct exp_eval
 
 struct extrn_exp
 {
-    bool extrn1;
+    bool extrn1 = false;
     st_entry extrnSymbol1;
-    bool extrn2;
+    bool extrn2 = false;
     st_entry extrnSymbol2;
 };
 
@@ -107,10 +107,11 @@ with the information on the parsed expression. ***
 *** INPUT ARGS : @param exp_str The expression string.
                  @param st The symbol table to use in evaluation of expression ***
 *** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
-*** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
-*** RETURN : @return bool True for error has occurred in expression parsing. ***
+*** IN/OUT ARGS : @param lt The literal table to add a literal expression to
+                  @param extrn_symbol The external symbol if found ***
+*** RETURN : @return err_t Error object ***
 ********************************************************************/
-bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt);
+err_t exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt, extrn_exp* extrn_symbol);
 
 /********************************************************************
 *** FUNCTION non_literal_parse ***

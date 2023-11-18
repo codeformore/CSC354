@@ -155,10 +155,11 @@ with the information on the parsed expression. ***
 *** INPUT ARGS : @param exp_str The expression string.
                  @param st The symbol table to use in evaluation of expression ***
 *** OUTPUT ARGS : @param evaluated_exp A exp_eval struct containing info of expression parse ***
-*** IN/OUT ARGS : @param lt The literal table to add a literal expression to ***
-*** RETURN : @return bool True for error has occurred in expression parsing. ***
+*** IN/OUT ARGS : @param lt The literal table to add a literal expression to
+                  @param extrn_symbol The external symbol if found ***
+*** RETURN : @return err_t Error object ***
 ********************************************************************/
-bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
+err_t exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt, extrn_exp* extrn_symbol)
 {
     err_t error;
     if (exp_str[0] == '=')
@@ -170,11 +171,8 @@ bool exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt)
         evaluated_exp->value = 0;
     }
     else
-    {
-        extrn_exp extrnal_symbol;
-        error = non_literal_parse(exp_str, st, evaluated_exp, &extrnal_symbol);
-    }
-    return error.err_flag;
+        error = non_literal_parse(exp_str, st, evaluated_exp, extrn_symbol);
+    return error;
 }
 
 /********************************************************************
@@ -342,8 +340,8 @@ err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* 
     if (alpha_flag)
     {
         string symbol = "";
-        bool valid_symbol = isValidSymbol(sub_exp_str, &symbol, 0, ""); //Check if symbol is valid
-        if (valid_symbol) //If symbol is valid, then perform lookup
+        error |= st.IsValidSymbol(sub_exp_str, &symbol);
+        if (!error.err_flag) //If symbol is valid, then perform lookup
         {
             st_entry st_output;
             bool in_st = st.Lookup(symbol, &st_output);
