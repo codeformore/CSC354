@@ -139,6 +139,17 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, extrn_e
 err_t literal_parse(string exp_str, LT* lt);
 
 /********************************************************************
+*** FUNCTION literal_parse ***
+*********************************************************************
+*** DESCRIPTION : Parses a literal expression. ***
+*** INPUT ARGS : @param exp_str The non-literal expression string. ***
+*** OUTPUT ARGS : @param value The value of the literal. ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t literal_operand_parse(string exp_str, string& value);
+
+/********************************************************************
 *** FUNCTION parse_subexpression ***
 *********************************************************************
 *** DESCRIPTION : Parses a subexpression determining if it is a symbol

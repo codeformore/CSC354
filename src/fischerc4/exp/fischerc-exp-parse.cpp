@@ -164,7 +164,7 @@ err_t exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt, extrn_e
     err_t error;
     if (exp_str[0] == '=')
     {
-        error = literal_parse(exp_str.substr(1), lt);
+        error = literal_parse(exp_str, lt);
         evaluated_exp->adrMode = AddressMode::error;
         evaluated_exp->index = false;
         evaluated_exp->rflag = false;
@@ -187,11 +187,34 @@ err_t exp_parse(string exp_str, ST& st, exp_eval* evaluated_exp, LT* lt, extrn_e
 err_t literal_parse(string exp_str, LT* lt)
 {
     err_t error;
-    bool hex_mode;
 
     lt_entry new_entry;
     new_entry.literal_name=exp_str;
     new_entry.address=0;
+
+    error = literal_operand_parse(exp_str.substr(1), new_entry.value);
+    
+    new_entry.byte_length = new_entry.value.length() / 2;
+    //Add to literal table
+    lt->AppendNode(new_entry);
+
+    return error;
+}
+
+/********************************************************************
+*** FUNCTION literal_parse ***
+*********************************************************************
+*** DESCRIPTION : Parses a literal expression. ***
+*** INPUT ARGS : @param exp_str The non-literal expression string. ***
+*** OUTPUT ARGS : @param value The value of the literal. ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t literal_operand_parse(string exp_str, string& value)
+{
+    err_t error;
+
+    bool hex_mode;
 
     //Check the type of literal
     if (exp_str[0] == 'x' || exp_str[0] == 'X') hex_mode = true;
@@ -204,7 +227,7 @@ err_t literal_parse(string exp_str, LT* lt)
 
     bool parsing = true;
     int index = 2;
-    new_entry.value = "";
+    value = "";
     
     //Get Literal Data
     while (index < exp_str.length() && parsing)
@@ -212,7 +235,7 @@ err_t literal_parse(string exp_str, LT* lt)
         if (exp_str[index] == '\'') parsing = false;
         else
         {
-            new_entry.value.push_back(exp_str[index]);
+            value.push_back(exp_str[index]);
             index += 1;
         }
     }
@@ -222,15 +245,11 @@ err_t literal_parse(string exp_str, LT* lt)
     //Convert Literal Data
     if (hex_mode)
     {
-        if (new_entry.value.length() % 2 == 1) 
-            new_entry.value.insert(0, "0");
+        if (value.length() % 2 == 1) 
+            value.insert(0, "0");
     }
     else
-        new_entry.value = stringToAsciiBytes(new_entry.value);
-    
-    new_entry.byte_length = new_entry.value.length() / 2;
-    //Add to literal table
-    lt->AppendNode(new_entry);
+        value = stringToAsciiBytes(value);
 
     return error;
 }
