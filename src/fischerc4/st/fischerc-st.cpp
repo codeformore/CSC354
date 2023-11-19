@@ -76,7 +76,6 @@ bool ST::Lookup(string symbol, st_entry* entry)
 ********************************************************************/
 err_t ST::IsValidSymbol(string symbolStr, string* symbol)
 {
-    bool valid = true;
     err_t error;
 
     //Check if the symbol is too long
@@ -88,11 +87,11 @@ err_t ST::IsValidSymbol(string symbolStr, string* symbol)
         error = set_err(error, "No symbol found.");
 
     //Check if the first character is alphabetic
-    if (valid && !isalpha(symbolStr.at(0)))
+    if (!error.err_flag && !isalpha(symbolStr.at(0)))
         error = set_err(error, "Symbol does not start with alphabetic character.");
 
     //Check if the reset of the characters are valid characters
-    for (int i = 1; valid && i < symbolStr.length(); i++) 
+    for (int i = 1; !error.err_flag && i < symbolStr.length(); i++) 
     {
         char currentChar = symbolStr[i];
         if (!isalnum(currentChar) && currentChar != '_')
