@@ -16,6 +16,68 @@
 #include <iomanip>
 
 /********************************************************************
+*** FUNCTION resolve_assembly_directive_p2 ***
+*********************************************************************
+*** DESCRIPTION : Resolves an assembly directive in pass 2. ***
+*** INPUT ARGS : line_parse_data_p2_t line_data - The line data ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : OFT& objFile - The object file handle
+                  ofstream& listingFile - The listing file handle
+                  ST& st - The symbol table
+                  int& base - The value of the base register ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile, ofstream& listingFile, ST& st, int& base)
+{
+    err_t error;
+
+    if (line_data.operation == "byte")
+    {
+        string objCode = "";
+        error = literal_operand_parse(line_data.expression, objCode);
+        objFile.AppendTextRecord(objCode, line_data.loc_ctr);
+    }
+
+    else if (line_data.operation == "word")
+    {
+        exp_eval out;
+        extrn_exp external_symbols;
+        error = non_literal_parse(line_data.expression, st, &out, &external_symbols);
+        
+        stringstream objCode;
+        objCode << setfill('0') << setw(6) << right << hex << out.value;
+        objFile.AppendTextRecord(objCode.str(), line_data.loc_ctr);
+
+        if (external_symbols.extrn1)
+            objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol1.symbol, false, true);
+        if (external_symbols.extrn2)
+            objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol2.symbol, false, external_symbols.extrn2Add);
+    }
+
+    else if (line_data.operation == "base")
+    {
+        exp_eval out;
+        extrn_exp external_symbols;
+        error = non_literal_parse(line_data.expression, st, &out, &external_symbols);
+
+        base = out.value;
+        if (external_symbols.extrn1)
+            error = set_err(error, line_data.expression + " has an external symbol which is an allowed value for the base register.");
+    }
+
+    else if (line_data.operation == "extdef")
+        error = objFile.CreateDefineRecord(line_data.expression, st);
+    
+    else if (line_data.operation == "extref")
+        error = objFile.CreateReferenceRecord(line_data.expression, st);
+    
+    else if (line_data.operation != "resb" && line_data.operation != "resw" && line_data.operation != "equ")
+        error = set_err(error, line_data.operation + " is not a defined assembly directive or instruction.");
+
+    return error;
+}
+
+/********************************************************************
 *** FUNCTION calculateAddress ***
 *********************************************************************
 *** DESCRIPTION : Calculates the address for the instruction ***
@@ -155,28 +217,3 @@ string createListingLine(line_parse_data_p2_t line_data, string objCode)
 
     return out.str();
 }
-
-// EXTREF
-// int index = 0;
-//         while (index < expression.length())
-//         {
-//             //Get next symbol
-//             string next_symbol;
-//             int start = index;
-//             while (index < expression.length() && expression[index] != ',') index++;
-//             next_symbol = expression.substr(start, index - start);
-
-//             //Insert into symbol table
-//             //IsValidSymbol and st.Lookup(next_symbol)
-//             st_entry new_entry;
-//             if (st->Lookup(next_symbol, &new_entry))
-//                 error = set_err(error, next_symbol + " is already defined");
-//             else
-//             {
-//                 new_entry.eFlag = true;
-//                 new_entry.rflag = false;
-//                 new_entry.symbol = next_symbol;
-//                 new_entry.value = 0;
-//                 st->Insert(new_entry);
-//             }
-//         }

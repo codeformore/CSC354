@@ -18,6 +18,7 @@
 #include "fischerc-st.hpp"
 #include "fischerc-exp-parse.hpp"
 #include "ot.hpp"
+#include "fischerc-oft.hpp"
 #include <fstream>
 #include <string>
 
@@ -47,6 +48,20 @@ struct line_parse_data_p2_t
 *** RETURN : bool ***
 ********************************************************************/
 bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, LT& lt, string file_name);
+
+/********************************************************************
+*** FUNCTION resolve_assembly_directive_p2 ***
+*********************************************************************
+*** DESCRIPTION : Resolves an assembly directive in pass 2. ***
+*** INPUT ARGS : line_parse_data_p2_t line_data - The line data ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : OFT& objFile - The object file handle
+                  ofstream& listingFile - The listing file handle
+                  ST& st - The symbol table
+                  int& base - The value of the base register ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile, ofstream& listingFile, ST& st, int& base);
 
 /********************************************************************
 *** FUNCTION calculateAddress ***
