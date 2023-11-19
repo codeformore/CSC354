@@ -72,7 +72,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         //Set loc_ctr to start address
         loc_ctr = start_address;
         //Write Line
-        outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+        outFile << setfill('0') << setw(3) << dec << error.line_num << "   " << setw(5) << hex << loc_ctr << "   " << line << endl;
         //Read and parse next line
         error.line_num++;
         if (!getline(inFile, line))
@@ -140,12 +140,12 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
                 error |= literal_parse(line_data.expression.substr(1), &lt); //Update to use err_t handling
             }
             //Write line out
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+            outFile << setfill('0') << setw(3) << dec << error.line_num << "   " << setw(5) << hex << loc_ctr << "   " << line << endl;
             //Update loc_ctr
             loc_ctr += instr_op.format;
         }
         else {
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+            outFile << setfill('0') << setw(3) << dec << error.line_num << "   " << setw(5) << hex << loc_ctr << "   " << line << endl;
             error |= resolve_assembly_directive_p1(line_data.operation, line_data.expression, loc_ctr, &st);
         }
         } //End line processing
@@ -159,6 +159,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         }
         
         //Read next line
+        cout << error.line_num << endl;
         error.line_num++;
         if (!getline(inFile, line))
             end_reached = true;
@@ -168,7 +169,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         if (line_data.operation == "end")
         {
             end_reached = true;
-            outFile << setfill('0') << setw(5) << hex << loc_ctr << "   " << line << endl;
+            outFile << setfill('0') << setw(3) << dec << error.line_num << "   " << setw(5) << hex << loc_ctr << "   " << line << endl;
             lt.CalculateAddresses(loc_ctr);
         }
 
@@ -225,35 +226,7 @@ err_t resolve_assembly_directive_p1(string operation, string expression, int& lo
             loc_ctr += 3*exp_out.value;
     }
 
-    //Not needed in pass 1, but save for pass 2
-    else if (operation == "extref")
-    {
-        int index = 0;
-        while (index < expression.length())
-        {
-            //Get next symbol
-            string next_symbol;
-            int start = index;
-            while (index < expression.length() && expression[index] != ',') index++;
-            next_symbol = expression.substr(start, index - start);
-
-            //Insert into symbol table
-            //IsValidSymbol and st.Lookup(next_symbol)
-            st_entry new_entry;
-            if (st->Lookup(next_symbol, &new_entry))
-                error = set_err(error, next_symbol + " is already defined");
-            else
-            {
-                new_entry.eFlag = true;
-                new_entry.rflag = false;
-                new_entry.symbol = next_symbol;
-                new_entry.value = 0;
-                st->Insert(new_entry);
-            }
-        }
-    }
-
-    else if (operation != "base" && operation != "extdef" && operation != "equ")
+    else if (operation != "base" && operation != "extdef" && operation != "equ" && operation != "extref")
         error = set_err(error, operation + " is not a valid assembly directive or instruction.");
 
     return error;
