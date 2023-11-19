@@ -21,6 +21,18 @@
 #include <fstream>
 #include <string>
 
+struct line_parse_data_p2_t
+{
+    int line_num = 0;
+    int loc_ctr = 0;
+    string label = "";
+    string operation = "";
+    string expression = "";
+    bool comment_line;
+    bool has_label = false;
+};
+
+
 /********************************************************************
 *** FUNCTION pass2 ***
 *********************************************************************
@@ -64,5 +76,16 @@ err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, int& adr, b
 *** RETURN : err_t ***
 ********************************************************************/
 err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing, bool baseUsed, int adr, string& objCode);
+
+/********************************************************************
+*** FUNCTION parse_line_p2 ***
+*********************************************************************
+*** DESCRIPTION : Parses the given line for pass 2 information ***
+*** INPUT ARGS : string line - The line to parse ***
+*** OUTPUT ARGS : line_parse_data_p2_t* line_data ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t parse_line_p2(string line, line_parse_data_p2_t* line_data);
 
 #endif

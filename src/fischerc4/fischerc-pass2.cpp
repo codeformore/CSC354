@@ -11,6 +11,7 @@
 ********************************************************************/
 
 #include "fischerc-pass2.hpp"
+#include "fischerc-pass1.hpp"
 #include <sstream>
 #include <iomanip>
 
@@ -87,3 +88,54 @@ err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing
     return error;
 
 }
+
+/********************************************************************
+*** FUNCTION parse_line_p2 ***
+*********************************************************************
+*** DESCRIPTION : Parses the given line for pass 2 information ***
+*** INPUT ARGS : string line - The line to parse ***
+*** OUTPUT ARGS : line_parse_data_p2_t* line_data ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t parse_line_p2(string line, line_parse_data_p2_t* line_data)
+{
+    parse_integer_operand(line.substr(0,3), line_data->line_num); //Get line number
+    parse_integer_operand(line.substr(6,5), line_data->loc_ctr); //Get loc_ctr value
+    
+    line_parse_data_p1_t rest_of_line;
+    err_t error = parse_line_p1(line.substr(11), &rest_of_line); //Get rest of line
+
+    line_data->comment_line = rest_of_line.comment_line;
+    line_data->expression = rest_of_line.expression;
+    line_data->has_label = rest_of_line.has_label;
+    line_data->label = rest_of_line.label;
+    line_data->operation = rest_of_line.operation;
+
+    return error;
+}
+
+// EXTREF
+// int index = 0;
+//         while (index < expression.length())
+//         {
+//             //Get next symbol
+//             string next_symbol;
+//             int start = index;
+//             while (index < expression.length() && expression[index] != ',') index++;
+//             next_symbol = expression.substr(start, index - start);
+
+//             //Insert into symbol table
+//             //IsValidSymbol and st.Lookup(next_symbol)
+//             st_entry new_entry;
+//             if (st->Lookup(next_symbol, &new_entry))
+//                 error = set_err(error, next_symbol + " is already defined");
+//             else
+//             {
+//                 new_entry.eFlag = true;
+//                 new_entry.rflag = false;
+//                 new_entry.symbol = next_symbol;
+//                 new_entry.value = 0;
+//                 st->Insert(new_entry);
+//             }
+//         }
