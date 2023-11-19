@@ -308,6 +308,7 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, extrn_e
     else if (index < exp_str.length() && (exp_str[index] == '+' || exp_str[index] == '-'))
     {
         bool add = (exp_str[index] == '+');
+        extrn_symbols->extrn2Add = add;
 
         exp_eval sub_exp = *evaluated_exp;
         index += 1; //Move forward pass the + or -

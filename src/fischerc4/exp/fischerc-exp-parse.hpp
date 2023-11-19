@@ -38,6 +38,7 @@ struct extrn_exp
     st_entry extrnSymbol1;
     bool extrn2 = false;
     st_entry extrnSymbol2;
+    bool extrn2Add;
 };
 
 /********************************************************************
