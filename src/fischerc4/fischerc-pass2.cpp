@@ -11,6 +11,8 @@
 ********************************************************************/
 
 #include "fischerc-pass2.hpp"
+#include <sstream>
+#include <iomanip>
 
 /********************************************************************
 *** FUNCTION calculateAddress ***
@@ -44,4 +46,44 @@ err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, int& adr, b
     }
 
     return error;
+}
+
+/********************************************************************
+*** FUNCTION assembleInstruction ***
+*********************************************************************
+*** DESCRIPTION : Creates the object code for an instruction ***
+*** INPUT ARGS : opcode_t operation - The opcode and format of instruction
+                 AddressingMode adrMode - The address mode
+                 bool indexing - If indexing is used
+                 bool baseUsed - If base is used otherwise assume PC-relative
+                 int adr - The address field of the instruction ***
+*** OUTPUT ARGS : string& objCode - The object code created ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing, bool baseUsed, int adr, string& objCode)
+{
+    err_t error;
+    stringstream objCodeMaker;
+    objCodeMaker << setfill('0') << hex << right;
+
+    if (operation.format == 1)
+        objCodeMaker << setw(2) << operation.opcode;
+    else if (operation.format == 2)
+        objCodeMaker << setw(2) << operation.opcode << setw(2) << adr;
+    else if (operation.format == 3)
+    {
+        objCodeMaker << setw(2) << (operation.opcode << 2) + adrMode;
+        objCodeMaker << setw(1) << (indexing * 8) + (baseUsed * 2) + 2;
+        objCodeMaker << setw(3) << adr;
+    }
+    else
+    {
+        objCodeMaker << setw(2) << (operation.opcode << 2) + adrMode;
+        objCodeMaker << setw(1) << (indexing * 8) + 1;
+        objCodeMaker << setw(5) << adr;
+    }
+    objCode = objCodeMaker.str();
+    return error;
+
 }

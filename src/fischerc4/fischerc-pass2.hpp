@@ -17,6 +17,7 @@
 #include "fischerc-lt.hpp"
 #include "fischerc-st.hpp"
 #include "fischerc-exp-parse.hpp"
+#include "ot.hpp"
 #include <fstream>
 #include <string>
 
@@ -48,5 +49,20 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
 *** RETURN : err_t ***
 ********************************************************************/
 err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, int& adr, bool& baseUsed);
+
+/********************************************************************
+*** FUNCTION assembleInstruction ***
+*********************************************************************
+*** DESCRIPTION : Creates the object code for an instruction ***
+*** INPUT ARGS : opcode_t operation - The opcode and format of instruction
+                 AddressingMode adrMode - The address mode
+                 bool indexing - If indexing is used
+                 bool baseUsed - If base is used otherwise assume PC-relative
+                 int adr - The address field of the instruction ***
+*** OUTPUT ARGS : string& objCode - The object code created ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : err_t ***
+********************************************************************/
+err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing, bool baseUsed, int adr, string& objCode);
 
 #endif
