@@ -39,7 +39,6 @@ ${OBJ_DIR}/fischerc-exp-io.o : fischerc-exp-io.cpp
 .PHONY: clean
 clean : clean_st
 	rm -rf build
-	rm fischerc2.exe
 
 #st MODULE MAKE
 .PHONY: st clean_st test_st

@@ -78,7 +78,7 @@ ${OBJ_DIR}/fischerc-pass2.o: fischerc-pass2.cpp
 .PHONY: clean
 clean : clean_st clean_lt clean_exp
 	rm -rf build
-	rm fischerc2.exe
+	rm fischerc4.exe
 
 #st MODULE MAKE
 .PHONY: st clean_st test_st
