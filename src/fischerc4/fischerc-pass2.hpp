@@ -88,4 +88,16 @@ err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing
 ********************************************************************/
 err_t parse_line_p2(string line, line_parse_data_p2_t* line_data);
 
+/********************************************************************
+*** FUNCTION createListingLine ***
+*********************************************************************
+*** DESCRIPTION : Creates a listing line ***
+*** INPUT ARGS : line_parse_data_p2 line_data - The line data
+                 string objCode - The object code ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : string ***
+********************************************************************/
+string createListingLine(line_parse_data_p2_t line_data, string objCode);
+
 #endif

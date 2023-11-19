@@ -115,6 +115,47 @@ err_t parse_line_p2(string line, line_parse_data_p2_t* line_data)
     return error;
 }
 
+/********************************************************************
+*** FUNCTION createListingLine ***
+*********************************************************************
+*** DESCRIPTION : Creates a listing line ***
+*** INPUT ARGS : line_parse_data_p2 line_data - The line data
+                 string objCode - The object code ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : string ***
+********************************************************************/
+string createListingLine(line_parse_data_p2_t line_data, string objCode)
+{
+    stringstream out;
+    //Line Number and Loc_Ctr
+    out << setfill('0') << right << setw(3) << line_data.line_num << " ";
+    out << hex << setw(5) << line_data.loc_ctr << "   ";
+    //Label
+    if (line_data.has_label)
+    {
+        if (line_data.label.length() > 10) 
+            line_data.label = line_data.label.substr(0,10);
+        out << setfill(' ') << left << setw(10) << line_data.label << " ";
+    }
+    else
+        out << setfill(' ') << left << setw(10) << " " << " ";
+
+    //Operation
+    if (line_data.operation.length() > 8) 
+            line_data.operation = line_data.operation.substr(0,8);
+    out << setw(8) << line_data.operation << " ";
+
+    //Expression
+    if (line_data.expression.length() > 20) 
+            line_data.expression = line_data.expression.substr(0,20);
+    out << setw(20) << line_data.expression << " ";
+    //Object Code
+    out << objCode;
+
+    return out.str();
+}
+
 // EXTREF
 // int index = 0;
 //         while (index < expression.length())
