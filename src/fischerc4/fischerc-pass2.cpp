@@ -14,6 +14,170 @@
 #include "fischerc-pass1.hpp"
 #include <sstream>
 #include <iomanip>
+#include <iostream>
+
+/********************************************************************
+*** FUNCTION pass2 ***
+*********************************************************************
+*** DESCRIPTION : Pass 2 of the assembly process ***
+*** INPUT ARGS : string file_name - The name of the file to process
+                 int prog_length - The length of the program ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : ifstream & inFile - The input file handle
+                  ofstream & listingFile - The listing file handle
+                  ofstream & objFileName - The object file name
+                  ST& st - The symbol table
+                  LT& lt - The literal table ***
+*** RETURN : bool ***
+********************************************************************/
+bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, LT& lt, string file_name, int prog_length)
+{
+    //Create register symbol table
+    ST rst;
+    st_entry next_in;
+    next_in.symbol = "A"; next_in.value = 0; rst.Insert(next_in); //A = 0
+    next_in.symbol = "X"; next_in.value = 1; rst.Insert(next_in); //X = 1
+    next_in.symbol = "L"; next_in.value = 2; rst.Insert(next_in); //L = 2
+    next_in.symbol = "B"; next_in.value = 3; rst.Insert(next_in); //B = 3
+    next_in.symbol = "S"; next_in.value = 4; rst.Insert(next_in); //S = 4
+    next_in.symbol = "T"; next_in.value = 5; rst.Insert(next_in); //T = 5
+    next_in.symbol = "F"; next_in.value = 6; rst.Insert(next_in); //F = 6
+    next_in.symbol = "PC"; next_in.value = 8; rst.Insert(next_in); //PC = 8
+    next_in.symbol = "SW"; next_in.value = 9; rst.Insert(next_in); //SW = 9
+
+    //Define Error, Line, and OFT
+    err_t error;
+    error.file_name = file_name;
+    error.line_num = 1;
+    string line;
+    OFT objFile(objFileName);
+
+    //Get first line
+    if (!getline(inFile, line))
+    {
+        error = set_err(error, "There was nothing in the file!", "", true);
+        cerr << endl << to_string(error) << endl << endl;
+        return error.err_flag;
+    }
+
+    //Write Header Record
+    error.line = line;
+    line_parse_data_p2_t line_data;
+    error |= parse_line_p2(line, &line_data);
+    string progName = "";
+    if (line_data.operation == "start")
+    {
+        if (line_data.has_label)
+            progName = line_data.label;
+        listingFile << createListingLine(line_data, "") << endl;
+        //Read and parse next line
+        error.line_num++;
+        if (!getline(inFile, line))
+        {
+            error = set_err(error, "Only the start line in the file.", line, true);
+            cerr << endl << to_string(error) << endl << endl;
+        }
+        error |= parse_line_p2(line, &line_data);
+        error.line = line;
+    }
+    objFile.CreateHeaderRecord(progName, line_data.loc_ctr, prog_length);
+
+    bool end_reached = false;
+    bool error_occurred = error.err_flag;
+    int base = -1;
+    while (!error.crit_err && !end_reached)
+    {
+        string objCode = "";
+        //Search for operation in OT
+        opcode_t operation = OT::Search(line_data.operation);
+        //If instruction
+        if (operation.opcode != 0)
+        {
+            //Parse the operand
+            exp_eval exp_out;
+            extrn_exp external_symbols;
+            switch (operation.opcode)
+            {
+            case 2:
+                //Parse Expression
+                error |= format2_parse(line_data.expression, rst, &exp_out);
+                break;
+            case 3:
+                //Parse Expression
+                if (line_data.expression[0] == '=')
+                    lt.AdrLookup(line_data.expression, exp_out.value);
+                else
+                    error |= non_literal_parse(line_data.expression, st, &exp_out, &external_symbols);
+                
+                //External Symbols not allowed in format 3 instruction
+                if (external_symbols.extrn1)
+                    error |= set_err(error, "External symbols are not allowed in a format 3 instruction.");
+                break;
+            case 4:
+                //Parse expression
+                if (line_data.expression[0] == '=')
+                    lt.AdrLookup(line_data.expression, exp_out.value);
+                else
+                    error |= non_literal_parse(line_data.expression, st, &exp_out, &external_symbols);
+                
+                //Create Modification Records if External Symbols Used
+                if (external_symbols.extrn1)
+                    objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol1.symbol, true, true);
+                if (external_symbols.extrn2)
+                    objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol2.symbol, true, external_symbols.extrn2Add);
+                break;
+            default:
+                break;
+            }
+
+            //Calculate Address Field
+            int adr;
+            bool baseUsed;
+            error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, adr, baseUsed);
+
+            //Assemble Instruction
+            error |= assembleInstruction(operation, exp_out.adrMode, exp_out.index, baseUsed, adr, objCode);
+
+            if (!error.err_flag)
+                objFile.AppendTextRecord(objCode, line_data.loc_ctr);
+        }
+        //If not instruction
+        else
+            error |= resolve_assembly_directive_p2(line_data, objFile, listingFile, st, base);
+        listingFile << createListingLine(line_data, objCode) << endl;
+        //End Line Processing
+
+        //Report error if there is one.
+        error_occurred |= error.err_flag;
+        if (error.err_flag)
+        {
+            cerr << to_string(error) << endl << endl;
+            error.err_flag = false;
+        }
+        
+        //Read next line
+        cout << error.line_num << endl;
+        error.line_num++;
+        if (!getline(inFile, line))
+            end_reached = true;
+        error |= parse_line_p2(line, &line_data);
+        error.line = line;
+
+        if (line_data.operation == "end")
+        {
+            end_reached = true;
+            listingFile << createListingLine(line_data, "");
+            //Dump Literals
+            //Determine if starting address
+            int first_instr_adr = -1;
+            parse_integer_operand(line_data.expression, first_instr_adr);
+            objFile.Finalize(first_instr_adr);
+        }
+
+    }
+
+    return error_occurred;
+}
 
 /********************************************************************
 *** FUNCTION resolve_assembly_directive_p2 ***
