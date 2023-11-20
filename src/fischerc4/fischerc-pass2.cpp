@@ -153,15 +153,15 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
         {
             cerr << to_string(error) << endl << endl;
             error.err_flag = false;
+            error.msg = "";
         }
         
         //Read next line
-        cout << error.line_num << endl;
-        error.line_num++;
         if (!getline(inFile, line))
             end_reached = true;
         error |= parse_line_p2(line, &line_data);
         error.line = line;
+        error.line_num = line_data.line_num;
 
         if (line_data.operation == "end")
         {

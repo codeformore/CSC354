@@ -156,10 +156,10 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         {
             cerr << to_string(error) << endl << endl;
             error.err_flag = false;
+            error.msg = "";
         }
         
         //Read next line
-        cout << error.line_num << endl;
         error.line_num++;
         if (!getline(inFile, line))
             end_reached = true;
