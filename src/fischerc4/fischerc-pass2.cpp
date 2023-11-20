@@ -91,12 +91,12 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
         //Search for operation in OT
         opcode_t operation = OT::Search(line_data.operation);
         //If instruction
-        if (operation.opcode != 0)
+        if (operation.format != 0)
         {
             //Parse the operand
             exp_eval exp_out;
             extrn_exp external_symbols;
-            switch (operation.opcode)
+            switch (operation.format)
             {
             case 2:
                 //Parse Expression
@@ -166,7 +166,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
         if (line_data.operation == "end")
         {
             end_reached = true;
-            listingFile << createListingLine(line_data, "");
+            listingFile << createListingLine(line_data, "") << endl;
             //Dump Literals
             //Determine if starting address
             int first_instr_adr = -1;
