@@ -91,13 +91,13 @@ public:
     *** FUNCTION CalculateAddresses ***
     *********************************************************************
     *** DESCRIPTION : Calculates the addresses of the literals given the
-                      program's end address ***
+                        program's end address ***
     *** INPUT ARGS : @param end_adr The end address ***
     *** OUTPUT ARGS : NA ***
     *** IN/OUT ARGS : NA ***
-    *** RETURN : void ***
+    *** RETURN : int - Address after last literal ***
     ********************************************************************/
-    void CalculateAddresses(int end_adr);
+    int LT::CalculateAddresses(int end_adr);
 
     /********************************************************************
     *** FUNCTION LiteralTable ***

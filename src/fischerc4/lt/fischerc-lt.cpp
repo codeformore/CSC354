@@ -162,9 +162,9 @@ void LT::DisplayList(string delimiter)
 *** INPUT ARGS : @param end_adr The end address ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : NA ***
-*** RETURN : void ***
+*** RETURN : int - Address after last literal ***
 ********************************************************************/
-void LT::CalculateAddresses(int end_adr)
+int LT::CalculateAddresses(int end_adr)
 {
     LTNode* current_node = head;
 
@@ -176,6 +176,8 @@ void LT::CalculateAddresses(int end_adr)
         current_node = current_node->next;
 
     }
+
+    return end_adr;
 }
 
 /********************************************************************
