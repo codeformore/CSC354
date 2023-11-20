@@ -21,6 +21,7 @@
 #include "fischerc-oft.hpp"
 #include <fstream>
 #include <string>
+using namespace std;
 
 struct line_parse_data_p2_t
 {
