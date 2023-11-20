@@ -109,7 +109,7 @@ int main(int argc, char* argv[])
         if (!pass2_fail)
         {
             cout << "Pass 2 Complete" << endl;
-            remove(change_extension(argv[file_num], ".int").c_str());
+            //remove(change_extension(argv[file_num], ".int").c_str());
         }
     }
 

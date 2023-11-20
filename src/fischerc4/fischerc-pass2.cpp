@@ -96,6 +96,8 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
             //Parse the operand
             exp_eval exp_out;
             extrn_exp external_symbols;
+            int adr;
+            bool baseUsed;
             switch (operation.format)
             {
             case 2:
@@ -109,6 +111,9 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                 else
                     error |= non_literal_parse(line_data.expression, st, &exp_out, &external_symbols);
                 
+                //Calculate Address Field
+                error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, adr, baseUsed);
+
                 //External Symbols not allowed in format 3 instruction
                 if (external_symbols.extrn1)
                     error |= set_err(error, "External symbols are not allowed in a format 3 instruction.");
@@ -119,6 +124,9 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                     lt.AdrLookup(line_data.expression, exp_out.value);
                 else
                     error |= non_literal_parse(line_data.expression, st, &exp_out, &external_symbols);
+
+                //Calculate Address Field
+                error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, adr, baseUsed);
                 
                 //Create Modification Records if External Symbols Used
                 if (external_symbols.extrn1)
@@ -129,11 +137,6 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
             default:
                 break;
             }
-
-            //Calculate Address Field
-            int adr;
-            bool baseUsed;
-            error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, adr, baseUsed);
 
             //Assemble Instruction
             error |= assembleInstruction(operation, exp_out.adrMode, exp_out.index, baseUsed, adr, objCode);
@@ -258,18 +261,23 @@ err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, int& adr, b
     err_t error;
 
     baseUsed = false;
-    adr = expEval.value - adrNextInstr;
-    if (adr < -2048 || adr > 2047)
+    if (expEval.adrMode == AddressMode::immediate)
+        adr = expEval.value;
+    else
     {
-        if (base != -1)
+        adr = expEval.value - adrNextInstr;
+        if (adr < -2048 || adr > 2047)
         {
-            adr = expEval.value - base;
-            baseUsed = true;
-            if (adr < 0 || adr > 4095)
-                error = set_err(error, "Out of range of Base and PC. Consider using format 4 instruction.");
+            if (base != -1)
+            {
+                adr = expEval.value - base;
+                baseUsed = true;
+                if (adr < 0 || adr > 4095)
+                    error = set_err(error, "Out of range of Base and PC. Consider using format 4 instruction.");
+            }
+            else
+                error = set_err(error, "Out of range of PC. Consider using base register.");
         }
-        else
-            error = set_err(error, "Out of range of PC. Consider using base register.");
     }
 
     return error;
@@ -300,15 +308,21 @@ err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing
         objCodeMaker << setw(2) << operation.opcode << setw(2) << adr;
     else if (operation.format == 3)
     {
-        objCodeMaker << setw(2) << (operation.opcode << 2) + adrMode;
-        objCodeMaker << setw(1) << (indexing * 8) + (baseUsed * 2) + 2;
-        objCodeMaker << setw(3) << adr;
+        objCodeMaker << setw(2) << operation.opcode + adrMode;
+        objCodeMaker << setw(1) << (indexing * 8) + (baseUsed * 2) + (adrMode == AddressMode::immediate ? 0 : 2);
+        stringstream hexConverter;
+        hexConverter << setfill('0') << hex << right << adr;
+        string hexVal = hexConverter.str();
+        objCodeMaker << setw(3) << (hexVal.length() > 3 ? hexVal.substr(hexVal.length()-3,hexVal.length()) : hexVal);
     }
     else
     {
-        objCodeMaker << setw(2) << (operation.opcode << 2) + adrMode;
+        objCodeMaker << setw(2) << operation.opcode + adrMode;
         objCodeMaker << setw(1) << (indexing * 8) + 1;
-        objCodeMaker << setw(5) << adr;
+        stringstream hexConverter;
+        hexConverter << setfill('0') << hex << right << adr;
+        string hexVal = hexConverter.str();
+        objCodeMaker << setw(5) << (hexVal.length() > 5 ? hexVal.substr(hexVal.length()-5,hexVal.length()) : hexVal);
     }
     objCode = objCodeMaker.str();
     return error;
