@@ -175,7 +175,7 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
 
     }
 
-    return error.err_flag;
+    return error_occurred;
 }
 
 /********************************************************************
