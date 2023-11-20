@@ -38,7 +38,8 @@ struct line_parse_data_p2_t
 *** FUNCTION pass2 ***
 *********************************************************************
 *** DESCRIPTION : Pass 2 of the assembly process ***
-*** INPUT ARGS : string file_name - The name of the file to process ***
+*** INPUT ARGS : string file_name - The name of the file to process
+                 int prog_length - The length of the program ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : ifstream & inFile - The input file handle
                   ofstream & listingFile - The listing file handle
@@ -47,7 +48,7 @@ struct line_parse_data_p2_t
                   LT& lt - The literal table ***
 *** RETURN : bool ***
 ********************************************************************/
-bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, LT& lt, string file_name);
+bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, LT& lt, string file_name, int prog_length);
 
 /********************************************************************
 *** FUNCTION resolve_assembly_directive_p2 ***

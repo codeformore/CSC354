@@ -97,7 +97,7 @@ public:
     *** IN/OUT ARGS : NA ***
     *** RETURN : int - Address after last literal ***
     ********************************************************************/
-    int LT::CalculateAddresses(int end_adr);
+    int CalculateAddresses(int end_adr);
 
     /********************************************************************
     *** FUNCTION LiteralTable ***

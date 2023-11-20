@@ -65,7 +65,8 @@ int main(int argc, char* argv[])
         LT lt;
 
         //Start pass 1
-        bool pass1_fail = pass1(inFile, outFile, st, lt, argv[file_num]);
+        int prog_length;
+        bool pass1_fail = pass1(inFile, outFile, st, lt, argv[file_num], prog_length);
         if (!pass1_fail)
             cout << "Pass 1 Complete" << endl;
 
@@ -79,37 +80,37 @@ int main(int argc, char* argv[])
         if (!intFile.is_open())
             cerr << change_extension(argv[file_num], ".int") << " was not found." << endl;
 
-        //Print the intermediate file for debug
-        cout << endl << "INTERMEDIATE FILE" << endl;
-        string line;
-        while (getline(intFile, line))
-            cout << line << endl;
+        // //Print the intermediate file for debug
+        // cout << endl << "INTERMEDIATE FILE" << endl;
+        // string line;
+        // while (getline(intFile, line))
+        //     cout << line << endl;
 
-        //Output Pass 1
-        cout << endl << "SYMBOL TABLE" << endl;
-        st.Traverse();
-        cout << endl << "LITERAL TABLE" << endl;
-        lt.DisplayList();
-        cout << endl;
+        // //Output Pass 1
+        // cout << endl << "SYMBOL TABLE" << endl;
+        // st.Traverse();
+        // cout << endl << "LITERAL TABLE" << endl;
+        // lt.DisplayList();
+        // cout << endl;
 
-        // //Create the listing file
-        // ofstream listingFile;
-        // outFile.open(change_extension(argv[file_num], ".lst"));
-        // if (!outFile.is_open())
-        //     cerr << change_extension(argv[file_num], ".lst") << " was not able to be created." << endl;
+        //Create the listing file
+        ofstream listingFile;
+        outFile.open(change_extension(argv[file_num], ".lst"));
+        if (!outFile.is_open())
+            cerr << change_extension(argv[file_num], ".lst") << " was not able to be created." << endl;
 
-        // //Start pass 2
-        // bool pass2_fail = pass2(intFile, listingFile, change_extension(argv[file_num], ".obj"), st, lt, change_extension(argv[file_num], ".int"));
+        //Start pass 2
+        bool pass2_fail = pass2(intFile, listingFile, change_extension(argv[file_num], ".obj"), st, lt, change_extension(argv[file_num], ".int"), prog_length);
         
-        // //Close files
-        // intFile.close();
-        // listingFile.close();
+        //Close files
+        intFile.close();
+        listingFile.close();
 
-        // if (!pass2_fail)
-        // {
-        //     cout << "Pass 2 Complete" << endl;
-        //     remove(change_extension(argv[file_num], ".int").c_str());
-        // }
+        if (!pass2_fail)
+        {
+            cout << "Pass 2 Complete" << endl;
+            remove(change_extension(argv[file_num], ".int").c_str());
+        }
     }
 
 }
