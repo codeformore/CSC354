@@ -103,6 +103,32 @@ void LT::AppendNode(lt_entry new_value)
 }
 
 /********************************************************************
+*** FUNCTION AdrLookup ***
+*********************************************************************
+*** DESCRIPTION : Perform a lt lookup. ***
+*** INPUT ARGS : @param name The literal to lookup. ***
+*** OUTPUT ARGS : @param outAdr The address of literal. ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : bool ***
+********************************************************************/
+bool LT::AdrLookup(string name, int& adr)
+{
+    bool found = false;
+    LTNode* current_node = head;
+
+    while (current_node != nullptr && current_node->value.literal_name != name)
+        current_node = current_node->next;
+    
+    if (current_node->value.literal_name == name)
+    {
+        found = true;
+        adr = current_node->value.address;
+    }
+
+    return found;
+}
+
+/********************************************************************
 *** FUNCTION DisplayList ***
 *********************************************************************
 *** DESCRIPTION : Displays the values of the list in normal order. Separates each value with the specified delimiter. ***

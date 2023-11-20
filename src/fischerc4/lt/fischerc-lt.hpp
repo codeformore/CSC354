@@ -66,6 +66,17 @@ public:
 	void AppendNode(lt_entry new_value);
 
     /********************************************************************
+    *** FUNCTION AdrLookup ***
+    *********************************************************************
+    *** DESCRIPTION : Perform a lt lookup. ***
+    *** INPUT ARGS : @param name The literal to lookup. ***
+    *** OUTPUT ARGS : @param outAdr The address of literal. ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : bool ***
+    ********************************************************************/
+	bool AdrLookup(string name, int& adr);
+
+    /********************************************************************
     *** FUNCTION DisplayList ***
     *********************************************************************
     *** DESCRIPTION : Displays the values of the list in normal order. Separates each value with the specified delimiter. ***
