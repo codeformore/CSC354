@@ -33,14 +33,14 @@ struct line_parse_data_p1_t
 *********************************************************************
 *** DESCRIPTION : Pass 1 of the assembly process ***
 *** INPUT ARGS : string file_name - The name of the file to process ***
-*** OUTPUT ARGS : NA ***
+*** OUTPUT ARGS : int& prog_length - The length of the program ***
 *** IN/OUT ARGS : ifstream inFile - The input file handle
                   ofstream outFile - The output file handle
                   ST& st - The symbol table
                   LT& lt - The literal table ***
 *** RETURN : bool ***
 ********************************************************************/
-bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name);
+bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name, int& prog_length);
 
 /********************************************************************
 *** FUNCTION resolve_assembly_directive_p1 ***

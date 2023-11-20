@@ -24,14 +24,14 @@ using namespace std;
 *********************************************************************
 *** DESCRIPTION : Pass 1 of the assembly process ***
 *** INPUT ARGS : string file_name - The name of the file to process ***
-*** OUTPUT ARGS : NA ***
+*** OUTPUT ARGS : int& prog_length - The length of the program ***
 *** IN/OUT ARGS : ifstream inFile - The input file handle
                   ofstream outFile - The output file handle
                   ST& st - The symbol table
                   LT& lt - The literal table ***
 *** RETURN : bool ***
 ********************************************************************/
-bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name)
+bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name, int& prog_length)
 {
     err_t error;
     error.file_name = file_name;
@@ -170,7 +170,8 @@ bool pass1(ifstream& inFile, ofstream& outFile, ST& st, LT& lt, string file_name
         {
             end_reached = true;
             outFile << setfill('0') << setw(3) << dec << error.line_num << "   " << setw(5) << hex << loc_ctr << "   " << line << endl;
-            lt.CalculateAddresses(loc_ctr);
+            loc_ctr = lt.CalculateAddresses(loc_ctr);
+            prog_length = loc_ctr - start_address;
         }
 
     }
