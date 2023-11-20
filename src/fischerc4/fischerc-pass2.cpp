@@ -340,8 +340,8 @@ err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing
 ********************************************************************/
 err_t parse_line_p2(string line, line_parse_data_p2_t* line_data)
 {
-    parse_integer_operand(line.substr(0,3), line_data->line_num); //Get line number
-    parse_integer_operand(line.substr(6,5), line_data->loc_ctr); //Get loc_ctr value
+    line_data->line_num = stoi(line.substr(0,3)); //Get line number
+    line_data->loc_ctr = stoi(line.substr(6,5),0,16); //Get loc_ctr value
     
     line_parse_data_p1_t rest_of_line;
     err_t error = parse_line_p1(line.substr(11), &rest_of_line); //Get rest of line
