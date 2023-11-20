@@ -86,21 +86,21 @@ int main(int argc, char* argv[])
         // while (getline(intFile, line))
         //     cout << line << endl;
 
-        // //Output Pass 1
-        // cout << endl << "SYMBOL TABLE" << endl;
-        // st.Traverse();
-        // cout << endl << "LITERAL TABLE" << endl;
-        // lt.DisplayList();
-        // cout << endl;
+        //Output Pass 1
+        cout << endl << "SYMBOL TABLE" << endl;
+        st.Traverse();
+        cout << endl << "LITERAL TABLE" << endl;
+        lt.DisplayList();
+        cout << endl;
 
         //Create the listing file
         ofstream listingFile;
-        outFile.open(change_extension(argv[file_num], ".lst"));
-        if (!outFile.is_open())
+        listingFile.open(change_extension(argv[file_num], ".lst"));
+        if (!listingFile.is_open())
             cerr << change_extension(argv[file_num], ".lst") << " was not able to be created." << endl;
 
         //Start pass 2
-        bool pass2_fail = pass2(intFile, listingFile, change_extension(argv[file_num], ".obj"), st, lt, change_extension(argv[file_num], ".int"), prog_length);
+        bool pass2_fail = pass2(intFile, listingFile, change_extension(argv[file_num], ".obj"), st, lt, argv[file_num], prog_length);
         
         //Close files
         intFile.close();
