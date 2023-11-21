@@ -170,6 +170,7 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
 ********************************************************************/
 void OFT::CreateHeaderRecord(string name, int start_adr, int prog_length)
 {
+    if (name.length() > 5) name = name.substr(0,5);
     objFile << "H^" << setfill(' ') << setw(6) << left << name << "^";
     objFile << right  << hex << setfill('0') << setw(6) << start_adr << "^";
     objFile << setw(6) << prog_length << endl;
