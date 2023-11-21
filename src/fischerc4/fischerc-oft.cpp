@@ -43,7 +43,7 @@ OFT::OFT(string objFileName)
 ********************************************************************/
 void OFT::AppendTextRecord(string objCode, int start_adr)
 {
-    if (textRecordStartAdr + textRecordLength != start_adr || textRecordLength + objCode.length() > 60) //Max Length of text record
+    if (textRecordStartAdr + textRecordLength != start_adr || numInstructs == 10) //Max Length of text record
     {
         objFile << "T^" << right << setfill('0') << setw(6) << hex << textRecordStartAdr << "^";
         objFile << setw(2) << textRecordLength << "^" << textRecordContent << endl;
@@ -52,6 +52,7 @@ void OFT::AppendTextRecord(string objCode, int start_adr)
         textRecordContent = "";
     }
     textRecordLength += objCode.length() / 2;
+    numInstructs++;
     textRecordContent += objCode + "^";
 }
 

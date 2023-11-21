@@ -25,6 +25,7 @@ class OFT
 private:
     ofstream objFile;
     int textRecordLength = 0;
+    int numInstructs = 0;
     string textRecordContent = "";
     int textRecordStartAdr = 0;
     MRT mrt;
