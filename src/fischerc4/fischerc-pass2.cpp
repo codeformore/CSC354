@@ -173,7 +173,13 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
             //Dump Literals
             //Determine if starting address
             int first_instr_adr = -1;
-            parse_integer_operand(line_data.expression, first_instr_adr);
+            exp_eval out;
+            extrn_exp external_symbols;
+            if (line_data.expression != "")
+            {
+                error |= non_literal_parse(line_data.expression, st, &out, &external_symbols);
+                first_instr_adr = out.value;
+            }
             objFile.Finalize(first_instr_adr);
         }
 
