@@ -149,11 +149,11 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
 
             if (!error.err_flag)
                 objFile.AppendTextRecord(objCode, line_data.loc_ctr);
+            listingFile << createListingLine(line_data, objCode) << endl;
         }
         //If not instruction
         else
             error |= resolve_assembly_directive_p2(line_data, objFile, listingFile, st, base);
-        listingFile << createListingLine(line_data, objCode) << endl;
         //End Line Processing
 
         //Report error if there is one.
@@ -215,6 +215,7 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
         string objCode = "";
         error = literal_operand_parse(line_data.expression, objCode);
         objFile.AppendTextRecord(objCode, line_data.loc_ctr);
+        listingFile << createListingLine(line_data, objCode) << endl;
     }
 
     else if (line_data.operation == "word")
@@ -226,6 +227,7 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
         stringstream objCode;
         objCode << setfill('0') << setw(6) << right << hex << out.value;
         objFile.AppendTextRecord(objCode.str(), line_data.loc_ctr);
+        listingFile << createListingLine(line_data, objCode.str()) << endl;
 
         if (external_symbols.extrn1)
             objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol1.symbol, false, true);
@@ -238,6 +240,7 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
         exp_eval out;
         extrn_exp external_symbols;
         error = non_literal_parse(line_data.expression, st, &out, &external_symbols);
+        listingFile << createListingLine(line_data, "") << endl;
 
         base = out.value;
         if (external_symbols.extrn1)
@@ -245,13 +248,22 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
     }
 
     else if (line_data.operation == "extdef")
+    {
         error = objFile.CreateDefineRecord(line_data.expression, st);
+        listingFile << createListingLine(line_data, "") << endl;
+    }
     
     else if (line_data.operation == "extref")
+    {
         error = objFile.CreateReferenceRecord(line_data.expression, st);
+        listingFile << createListingLine(line_data, "") << endl;
+    }
     
     else if (line_data.operation != "resb" && line_data.operation != "resw" && line_data.operation != "equ")
+    {
         error = set_err(error, line_data.operation + " is not a defined assembly directive or instruction.");
+        listingFile << createListingLine(line_data, "") << endl;
+    }
 
     return error;
 }
