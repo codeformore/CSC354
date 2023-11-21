@@ -89,7 +89,13 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
     {
         string objCode = "";
         //Search for operation in OT
-        opcode_t operation = OT::Search(line_data.operation);
+        bool f4_type = line_data.operation[0] == '+';
+        string search = f4_type ? line_data.operation.substr(1) : line_data.operation; //If type 4, remove + for search
+        opcode_t operation = OT::Search(search);
+        if (f4_type && operation.format != 3) //If found, but not a type 4 instruction, throw error
+            error |= set_err(error, search + " is not a valid format 4 instruction.", line);
+        if (f4_type)
+            operation.format = 4;
         //If instruction
         if (operation.format != 0)
         {
