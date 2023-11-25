@@ -122,3 +122,18 @@ void ST::Traverse()
     cout << "Symbol\t|RFlag\t|Value\t|EFlag" << endl;
     bst.Print(false);
 }
+
+/********************************************************************
+*** FUNCTION Dump ***
+*********************************************************************
+*** DESCRIPTION : Dumps the ST to the given ofstream ***
+*** INPUT ARGS : ofstream& outFile - The file to print to. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : NA ***
+********************************************************************/
+void ST::Dump(ofstream& outFile)
+{
+    outFile << "Symbol\t|RFlag\t|Value\t|EFlag" << endl;
+    bst.Dump(outFile);
+}

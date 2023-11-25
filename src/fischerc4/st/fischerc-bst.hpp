@@ -38,6 +38,7 @@ private:
     void removeNode(node*& root, T key);
     void printAscending(node* root);
     void printParenthetical(node* root);
+    void dumpAscending(node* root, ofstream& outFile);
     node* searchNode(node* root, T key);
     T findSmallest(node* root);
     T findLargest(node* root);
@@ -111,6 +112,17 @@ public:
     *** RETURN : NA ***
     ********************************************************************/
     void Print(bool parenthetical);
+
+    /********************************************************************
+    *** FUNCTION Dump ***
+    *********************************************************************
+    *** DESCRIPTION : Dumps the BST to the given ofstream ***
+    *** INPUT ARGS : @param outFile The file to print to ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
+    void Dump(ofstream& outFile);
 
     /********************************************************************
     *** FUNCTION SearchNode ***

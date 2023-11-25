@@ -18,6 +18,7 @@
 #include "fischerc-bst.hpp"
 #include "err.hpp"
 #include <string>
+#include <fstream>
 using namespace std;
 
 const unsigned int NUM_OF_CHAR_IN_SYMBOL = 5;
@@ -73,6 +74,17 @@ public:
     *** RETURN : NA ***
     ********************************************************************/
     void Traverse();
+
+    /********************************************************************
+    *** FUNCTION Dump ***
+    *********************************************************************
+    *** DESCRIPTION : Dumps the ST to the given ofstream ***
+    *** INPUT ARGS : ofstream& outFile - The file to print to. ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : NA ***
+    ********************************************************************/
+    void Dump(ofstream& outFile);
 };
 
 #endif

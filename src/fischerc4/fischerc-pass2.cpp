@@ -194,6 +194,9 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                 objFile.AppendTextRecord(current_node->value.value, current_node->value.address);
                 current_node = current_node->next;
             }
+            //Dump Symbol Table to Listing File
+            listingFile << endl << "SYMBOL TABLE" << endl;
+            st.Dump(listingFile);
             //Determine if starting address
             int first_instr_adr = -1;
             exp_eval out;

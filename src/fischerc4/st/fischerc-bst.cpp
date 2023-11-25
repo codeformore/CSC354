@@ -21,6 +21,7 @@ data type to be used must have the following operators available:
 
 #include "fischerc-bst.hpp"
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 /********************************************************************
@@ -170,6 +171,26 @@ template <typename T> void BST<T>::printParenthetical(node* root)
 }
 
 /********************************************************************
+*** FUNCTION dumpAscending ***
+*********************************************************************
+*** DESCRIPTION : Dumps the contents of the Binary Search Tree in ascending order. ***
+*** INPUT ARGS : @param root The root of the tree.
+                 @param outFile The file to print to. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : NA ***
+********************************************************************/
+template <typename T> void BST<T>::dumpAscending(node* root, ofstream& outFile)
+{
+    if(root != nullptr)
+    { 
+        dumpAscending(root->left, outFile);
+        outFile << to_string(root->data) << endl;
+        dumpAscending(root->right, outFile);
+    }
+}
+
+/********************************************************************
 *** FUNCTION searchNode ***
 *********************************************************************
 *** DESCRIPTION : Finds the given node in the Binary Search Tree. ***
@@ -302,6 +323,20 @@ template <typename T> void BST<T>::Print(bool parenthetical)
 {
     if (parenthetical == true) printParenthetical(root);
     else printAscending(root);
+}
+
+/********************************************************************
+*** FUNCTION Dump ***
+*********************************************************************
+*** DESCRIPTION : Dumps the BST to the given ofstream ***
+*** INPUT ARGS : @param outFile The file to print to ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : NA ***
+********************************************************************/
+template <typename T> void BST<T>::Dump(ofstream& outFile)
+{
+    dumpAscending(root, outFile);
 }
 
 /********************************************************************
