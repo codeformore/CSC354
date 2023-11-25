@@ -132,6 +132,7 @@ err_t OFT::CreateDefineRecord(string symbols, ST& st)
     {
         //Lookup parsed symbol
         st_entry out_symbol;
+        if (symbolOut.length() >= 6) symbolOut = symbolOut.substr(0, 5);
         bool found = st.Lookup(symbolOut, &out_symbol);
         
         //If found, add the content to record. Otherwise, set undefined error
