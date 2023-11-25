@@ -55,7 +55,8 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
 *** FUNCTION resolve_assembly_directive_p2 ***
 *********************************************************************
 *** DESCRIPTION : Resolves an assembly directive in pass 2. ***
-*** INPUT ARGS : line_parse_data_p2_t line_data - The line data ***
+*** INPUT ARGS : line_parse_data_p2_t line_data - The line data
+                 string prog_name - The name of the program ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : OFT& objFile - The object file handle
                   ofstream& listingFile - The listing file handle
@@ -63,7 +64,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                   int& base - The value of the base register ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile, ofstream& listingFile, ST& st, int& base);
+err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, string prog_name, OFT& objFile, ofstream& listingFile, ST& st, int& base);
 
 /********************************************************************
 *** FUNCTION calculateAddress ***
@@ -71,13 +72,14 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
 *** DESCRIPTION : Calculates the address for the instruction ***
 *** INPUT ARGS : exp_eval expEval - The expression eval data
                  int adrNextInstr - loc_ctr + format or the address of the next instruction
-                 int base - The current base value ***
+                 int base - The current base value
+                 bool format4 - Is it a format 4 instruction ***
 *** OUTPUT ARGS : int& adr - The address calculated
                   bool& baseUsed - True if base relative was used ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, int& adr, bool& baseUsed);
+err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, bool format4,  int& adr, bool& baseUsed);
 
 /********************************************************************
 *** FUNCTION assembleInstruction ***

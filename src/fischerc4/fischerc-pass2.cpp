@@ -118,7 +118,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                     error |= non_literal_parse(line_data.expression, st, &exp_out, &external_symbols);
                 
                 //Calculate Address Field
-                error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, adr, baseUsed);
+                error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, f4_type, adr, baseUsed);
 
                 //External Symbols not allowed in format 3 instruction
                 if (external_symbols.extrn1)
@@ -132,13 +132,15 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                     error |= non_literal_parse(line_data.expression, st, &exp_out, &external_symbols);
 
                 //Calculate Address Field
-                error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, adr, baseUsed);
+                error |= calculateAddress(exp_out, line_data.loc_ctr + operation.format, base, f4_type, adr, baseUsed);
                 
                 //Create Modification Records if External Symbols Used
                 if (external_symbols.extrn1)
                     objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol1.symbol, true, true);
                 if (external_symbols.extrn2)
                     objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol2.symbol, true, external_symbols.extrn2Add);
+                if (exp_out.rflag)
+                    objFile.CreateModificationRecord(line_data.loc_ctr, progName, true, true);
                 break;
             default:
                 break;
@@ -153,7 +155,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
         }
         //If not instruction
         else
-            error |= resolve_assembly_directive_p2(line_data, objFile, listingFile, st, base);
+            error |= resolve_assembly_directive_p2(line_data, progName, objFile, listingFile, st, base);
         //End Line Processing
 
         //Report error if there is one.
@@ -198,7 +200,8 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
 *** FUNCTION resolve_assembly_directive_p2 ***
 *********************************************************************
 *** DESCRIPTION : Resolves an assembly directive in pass 2. ***
-*** INPUT ARGS : line_parse_data_p2_t line_data - The line data ***
+*** INPUT ARGS : line_parse_data_p2_t line_data - The line data
+                 string prog_name - The name of the program ***
 *** OUTPUT ARGS : NA ***
 *** IN/OUT ARGS : OFT& objFile - The object file handle
                   ofstream& listingFile - The listing file handle
@@ -206,7 +209,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                   int& base - The value of the base register ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile, ofstream& listingFile, ST& st, int& base)
+err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, string prog_name, OFT& objFile, ofstream& listingFile, ST& st, int& base)
 {
     err_t error;
 
@@ -233,6 +236,8 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
             objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol1.symbol, false, true);
         if (external_symbols.extrn2)
             objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol2.symbol, false, external_symbols.extrn2Add);
+        if (out.rflag)
+            objFile.CreateModificationRecord(line_data.loc_ctr, prog_name, false, true);
     }
 
     else if (line_data.operation == "base")
@@ -274,18 +279,19 @@ err_t resolve_assembly_directive_p2(line_parse_data_p2_t line_data, OFT& objFile
 *** DESCRIPTION : Calculates the address for the instruction ***
 *** INPUT ARGS : exp_eval expEval - The expression eval data
                  int adrNextInstr - loc_ctr + format or the address of the next instruction
-                 int base - The current base value ***
+                 int base - The current base value
+                 bool format4 - Is it a format 4 instruction ***
 *** OUTPUT ARGS : int& adr - The address calculated
                   bool& baseUsed - True if base relative was used ***
 *** IN/OUT ARGS : NA ***
 *** RETURN : err_t ***
 ********************************************************************/
-err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, int& adr, bool& baseUsed)
+err_t calculateAddress(exp_eval expEval, int adrNextInstr, int base, bool format4,  int& adr, bool& baseUsed)
 {
     err_t error;
 
     baseUsed = false;
-    if (expEval.adrMode == AddressMode::immediate)
+    if (expEval.adrMode == AddressMode::immediate || format4)
         adr = expEval.value;
     else
     {
