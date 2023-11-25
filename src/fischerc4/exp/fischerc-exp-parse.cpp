@@ -300,7 +300,7 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, extrn_e
     error |= parse_subexpression(exp_str, st, evaluated_exp, &index, extrn_symbols);
 
     //If the next character is a , followed by an X and we are at the end of the string. Set indexing to true.
-    if (exp_str[index] == ',' && exp_str[index+1] == 'X')
+    if (exp_str[index] == ',' && exp_str[index+1] == 'x')
     {
         evaluated_exp->index = true;
     }
@@ -316,7 +316,7 @@ err_t non_literal_parse(string exp_str, ST& st, exp_eval* evaluated_exp, extrn_e
         error |= combineExpressions(sub_exp, evaluated_exp, add);
 
         //Check if index to set true
-        if (exp_str[index] == ',' && exp_str[index+1] == 'X')
+        if (exp_str[index] == ',' && exp_str[index+1] == 'x')
         {
             evaluated_exp->index = true;
         }
