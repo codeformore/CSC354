@@ -109,6 +109,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
             case 2:
                 //Parse Expression
                 error |= format2_parse(line_data.expression, rst, &exp_out);
+                adr = exp_out.value;
                 break;
             case 3:
                 //Parse Expression
@@ -333,9 +334,9 @@ err_t assembleInstruction(opcode_t operation, AddressMode adrMode, bool indexing
     objCodeMaker << setfill('0') << hex << right;
 
     if (operation.format == 1)
-        objCodeMaker << setw(2) << operation.opcode;
+        objCodeMaker << setw(2) << (int)operation.opcode;
     else if (operation.format == 2)
-        objCodeMaker << setw(2) << operation.opcode << setw(2) << adr;
+        objCodeMaker << setw(2) << (int)operation.opcode << setw(2) << adr;
     else if (operation.format == 3)
     {
         objCodeMaker << setw(2) << operation.opcode + adrMode;

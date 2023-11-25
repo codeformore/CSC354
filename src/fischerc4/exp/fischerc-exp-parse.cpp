@@ -416,10 +416,18 @@ err_t parse_subexpression(string exp_str, ST& st, exp_eval* evaluated_exp, int* 
 err_t format2_parse(string exp_str, ST& rst, exp_eval* evaluated_exp)
 {
     err_t error;
+    evaluated_exp->value = 0;
     int comma_location = exp_str.find(',');
 
-    string leftExp = exp_str.substr(0,comma_location);
-    string rightExp = exp_str.substr(comma_location+1);
+    string leftExp, rightExp;
+    bool commaHere = comma_location != string::npos;
+    if (commaHere)
+    {
+        leftExp = exp_str.substr(0,comma_location);
+        rightExp = exp_str.substr(comma_location+1);
+    }
+    else
+        leftExp = exp_str;
 
     st_entry out;
     if (!rst.Lookup(leftExp, &out))
@@ -427,9 +435,9 @@ err_t format2_parse(string exp_str, ST& rst, exp_eval* evaluated_exp)
     else
         evaluated_exp->value = (out.value << 4);
     
-    if (!rst.Lookup(rightExp, &out))
+    if (commaHere && !rst.Lookup(rightExp, &out))
         error = set_err(error, rightExp + " is not a register.");
-    else
+    else if (commaHere)
         evaluated_exp->value += out.value;
 
     return error;
