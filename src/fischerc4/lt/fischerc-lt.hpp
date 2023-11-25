@@ -100,6 +100,17 @@ public:
     int CalculateAddresses(int end_adr);
 
     /********************************************************************
+    *** FUNCTION GetHead ***
+    *********************************************************************
+    *** DESCRIPTION : Gets the head of the linked list. ***
+    *** INPUT ARGS : NA ***
+    *** OUTPUT ARGS : NA ***
+    *** IN/OUT ARGS : NA ***
+    *** RETURN : LTNode* ***
+    ********************************************************************/
+    LTNode* GetHead() {return head;}
+
+    /********************************************************************
     *** FUNCTION LiteralTable ***
     *********************************************************************
     *** DESCRIPTION : (Destructor) Frees the memory allocated for the list. ***

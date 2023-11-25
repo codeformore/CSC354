@@ -180,6 +180,20 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
             end_reached = true;
             listingFile << createListingLine(line_data, "") << endl;
             //Dump Literals
+            LTNode* current_node = lt.GetHead();
+            while (current_node != nullptr)
+            {
+                line_parse_data_p2_t literal_line_data;
+                literal_line_data.has_label = true; literal_line_data.label = "*"; literal_line_data.expression = "";
+                literal_line_data.operation = current_node->value.literal_name;
+                literal_line_data.loc_ctr = current_node->value.address;
+                error.line_num++;
+                literal_line_data.line_num = error.line_num;
+
+                listingFile << createListingLine(literal_line_data, current_node->value.value) << endl;
+                objFile.AppendTextRecord(current_node->value.value, current_node->value.address);
+                current_node = current_node->next;
+            }
             //Determine if starting address
             int first_instr_adr = -1;
             exp_eval out;
