@@ -119,7 +119,7 @@ err_t ST::IsValidSymbol(string symbolStr, string* symbol)
 ********************************************************************/
 void ST::Traverse()
 {
-    cout << "Symbol\t|RFlag\t|Value\t|EFlag" << endl;
+    cout << "Symbol |RFlag|Value  |EFlag" << endl;
     bst.Print(false);
 }
 
@@ -134,6 +134,6 @@ void ST::Traverse()
 ********************************************************************/
 void ST::Dump(ofstream& outFile)
 {
-    outFile << "Symbol\t|RFlag\t|Value\t|EFlag" << endl;
+    outFile << "Symbol |RFlag|Value  |EFlag" << endl;
     bst.Dump(outFile);
 }

@@ -13,6 +13,8 @@
 
 #include "fischerc-st-entry.hpp"
 #include <iostream>
+#include <iomanip>
+#include <sstream>
 using namespace std;
 
 /********************************************************************
@@ -26,7 +28,12 @@ using namespace std;
 ********************************************************************/
 string to_string(st_entry entry)
 {
-    return entry.symbol + "\t| " + to_string(entry.rflag) + "\t| " + to_string(entry.value) + "\t| " + to_string(entry.eFlag);
+    stringstream outStream;
+    outStream << setw(7) << entry.symbol << "|";
+    outStream << right << setw(5) << to_string(entry.rflag) << "|";
+    outStream << hex << setw(7) << to_string(entry.value) << "|";
+    outStream << setw(5) << to_string(entry.eFlag);
+    return outStream.str();
 }
 
 /********************************************************************
