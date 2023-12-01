@@ -140,7 +140,7 @@ bool pass2(ifstream& inFile, ofstream& listingFile, string objFileName, ST& st, 
                     objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol1.symbol, true, true);
                 if (external_symbols.extrn2)
                     objFile.CreateModificationRecord(line_data.loc_ctr, external_symbols.extrnSymbol2.symbol, true, external_symbols.extrn2Add);
-                if (exp_out.rflag)
+                if (!external_symbols.extrn1 && exp_out.rflag)
                     objFile.CreateModificationRecord(line_data.loc_ctr, progName, true, true);
                 break;
             default:
