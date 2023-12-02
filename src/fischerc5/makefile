@@ -19,11 +19,12 @@ run : all
 .PHONY: all
 all : fischerc5.exe
 
-fischerc5.exe : fischerc5.cpp st
-	g++ ${GPP_OPTIONS} -o fischerc5.exe fischerc5.cpp ${st_OBJ_DIR}/*
+fischerc5.exe : fischerc5.cpp ${OBJ_DIR}/fischerc-pass1.o st err
+	g++ ${GPP_OPTIONS} -o fischerc5.exe fischerc5.cpp ${OBJ_DIR}/fischerc-pass1.o ${st_OBJ_DIR}/* ${err_OBJ_DIR}/*
 
 ${OBJ_DIR}/fischerc-pass1.o : fischerc-pass1.cpp
-	g++ -c -o $@ $^
+	${MKDIR}
+	g++ -c ${GPP_OPTIONS} -o $@ $^
 
 #clean
 .PHONY: clean

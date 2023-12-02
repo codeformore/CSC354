@@ -8,9 +8,11 @@
 *** DESCRIPTION : Links and loads object code into memory ***
 ********************************************************************/
 
+#include "fischerc-pass1.hpp"
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <fstream>
 using namespace std;
 
 const string TITLE = 
@@ -32,6 +34,22 @@ int main(int argc, char* argv[])
         cout << setfill('=') << setw(92) << '=' << endl;
         cout << "File " + to_string(file_num) + ": " + argv[file_num] << endl;
 
-        //Open file
+        //Get Prog Address from OS
+        int progAddr = 0x2200;
+        int csaddr = progAddr;
+
+        //Create estab
+        ST estab;
+
+        //Open the file
+        ifstream inFile;
+        inFile.open(argv[file_num]);
+        if (!inFile.is_open())
+            cerr << argv[file_num] << " was not found." << endl;
+        
+        //Pass 1
+        pass1(csaddr, estab, inFile);
+
+        estab.Traverse();
     }
 }
