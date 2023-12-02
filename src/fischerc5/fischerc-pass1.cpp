@@ -33,7 +33,7 @@ void pass1(int& csaddr, ST& estab, ifstream& inFile)
         if (line[0] == 'D' || line[0] == 'd')
         {
             int index = 1;
-            while (index < line.length())
+            while (index < line.length() - 1)
             {
                 st_entry new_symbol = parseDefineRecord(line, csaddr, index);
                 st_entry out_symbol;
