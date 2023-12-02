@@ -29,17 +29,17 @@ int main(int argc, char* argv[])
 {
     cout << TITLE << endl;
 
+    //Get Prog Address from OS
+    int progAddr = 0x2200;
+    int csaddr = progAddr;
+    
+    //Create estab
+    ST estab;
+
     for (int file_num = 1; file_num < argc; file_num++)
     {
         cout << setfill('=') << setw(92) << '=' << endl;
         cout << "File " + to_string(file_num) + ": " + argv[file_num] << endl;
-
-        //Get Prog Address from OS
-        int progAddr = 0x2200;
-        int csaddr = progAddr;
-
-        //Create estab
-        ST estab;
 
         //Open the file
         ifstream inFile;
@@ -47,9 +47,17 @@ int main(int argc, char* argv[])
         if (!inFile.is_open())
             cerr << argv[file_num] << " was not found." << endl;
         
+        //Read H record
+        string line;
+        getline(inFile, line);
+        int cslth = stoi(line.substr(13,6), 0 , 16);
+        
         //Pass 1
         pass1(csaddr, estab, inFile);
 
+        csaddr += cslth;
+
         estab.Traverse();
+        cout << endl;
     }
 }
