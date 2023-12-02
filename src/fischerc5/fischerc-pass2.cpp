@@ -56,7 +56,7 @@ int pass2(int progAddr, int csaddr, ST& estab, ifstream& inFile, string& mem)
 
                 //Convert back to characters
                 stringstream hexConverter;
-                hexConverter << setfill('0') << hex << right << new_value;
+                hexConverter << setfill('0') << hex << right << setw(length) << new_value;
                 string hexVal = hexConverter.str();
                 mem.replace(start_index, length, hexVal.length() > length ? hexVal.substr(hexVal.length()-length,hexVal.length()) : hexVal);
             }
