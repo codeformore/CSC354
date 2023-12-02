@@ -61,10 +61,28 @@ st_entry parseDefineRecord(string line, int csaddr, int& index)
 {
     //Get symbol name
     st_entry new_symbol;
-    new_symbol.symbol = line.substr(index, 5);
+    new_symbol.symbol = trim_whitespace(line.substr(index, 5));
     index += 6;
     //Get value
     new_symbol.value = csaddr + stoi(line.substr(index, 6), 0, 16);
     index += 6;
     return new_symbol;
+}
+
+/********************************************************************
+*** FUNCTION trim_whitespace ***
+*********************************************************************
+*** DESCRIPTION : Removes whitespace characters on ends of string. ***
+*** INPUT ARGS : @param s The string to trim. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : string ***
+********************************************************************/
+string trim_whitespace(string s)
+{
+    int begin = 0;
+    int end = s.length() - 1;
+    while (begin < end && isspace(s[begin])) begin++;
+    while (begin < end && isspace(s[end])) end--;
+    return s.substr(begin, end-begin+1);
 }

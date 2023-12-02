@@ -42,4 +42,15 @@ void pass1(int& csaddr, ST& estab, ifstream& inFile);
 ********************************************************************/
 st_entry parseDefineRecord(string line, int csaddr, int& index);
 
+/********************************************************************
+*** FUNCTION trim_whitespace ***
+*********************************************************************
+*** DESCRIPTION : Removes whitespace characters on ends of string. ***
+*** INPUT ARGS : @param s The string to trim. ***
+*** OUTPUT ARGS : NA ***
+*** IN/OUT ARGS : NA ***
+*** RETURN : string ***
+********************************************************************/
+string trim_whitespace(string s);
+
 #endif

@@ -9,6 +9,7 @@
 ********************************************************************/
 
 #include "fischerc-pass1.hpp"
+#include "fischerc-pass2.hpp"
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -24,7 +25,7 @@ R"(  _____ _____ _____     ____   ________   _      _       _    _              
 |_____/|_____\_____/_/    /_/ \_\______| |______|_|_| |_|_|\_\_|_| |_|\__, | |______\___/ \__,_|\__,_|\___|_|   
                                                                        __/ |                                    
                                                                       |___/                                     )";
-const int MEMORY_LENGTH = 1600;
+const int MEMORY_LENGTH = 7000;
 
 /********************************************************************
 *** FUNCTION printMemory ***
@@ -51,6 +52,7 @@ int main(int argc, char* argv[])
     ST estab;
 
     //Pass 1
+    cout << "PASS 1" << endl;
     for (int file_num = 1; file_num < argc; file_num++)
     {
         cout << setfill('=') << setw(92) << '=' << endl;
@@ -66,6 +68,10 @@ int main(int argc, char* argv[])
         string line;
         getline(inFile, line);
         int cslth = stoi(line.substr(13,6), 0 , 16);
+        st_entry prog_symbol;
+        prog_symbol.value = csaddr;
+        prog_symbol.symbol = trim_whitespace(line.substr(1,5));
+        estab.Insert(prog_symbol);
         
         //Pass 1
         pass1(csaddr, estab, inFile);
@@ -73,6 +79,7 @@ int main(int argc, char* argv[])
 
         csaddr += cslth;
 
+        cout << "Current ESTAB" << endl;
         estab.Traverse();
         cout << endl;
     }
@@ -82,7 +89,9 @@ int main(int argc, char* argv[])
     mem.resize(MEMORY_LENGTH, '?');
 
     //Pass 2
+    cout << "PASS 2" << endl;
     csaddr = progAddr;
+    int execStart = progAddr;
     for (int file_num = 1; file_num < argc; file_num++)
     {
         cout << setfill('=') << setw(92) << '=' << endl;
@@ -100,10 +109,16 @@ int main(int argc, char* argv[])
         int cslth = stoi(line.substr(13,6), 0 , 16);
         
         //Pass 2
-        pass1(csaddr, estab, inFile);
+        int startAddr = pass2(progAddr, csaddr, estab, inFile, mem);
+        if (startAddr != -1)
+            execStart = startAddr;
 
         csaddr += cslth;
     }
+
+    cout << endl << "LINKER/LOADER COMPLETE" << endl << "Memory:" << endl;
+    printMemory(mem, progAddr);
+    cout << endl << "Execution begins at address " << hex << right << setfill('0') << setw(5) << execStart << endl;
 }
 
 /********************************************************************
@@ -125,7 +140,7 @@ void printMemory(string mem, int progAddr)
         //Print line number
         cout << setfill('0') << hex << right << setw(5) << lineAddr << "  ";
         for (int col = 0; col < 16; col++)
-            cout << mem.substr(mem[row*32 + col*2],2) << " ";
+            cout << mem.substr(row*32 + col*2,2) << " ";
         cout << endl;
         lineAddr += 16;
     }
